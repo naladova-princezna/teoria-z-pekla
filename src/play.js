@@ -2,8 +2,6 @@
 const GAMES = DATA.games, GI = Object.fromEntries(GAMES.map(g=>[g.id,g]));
 const dayKey = () => { const d=new Date(); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`; };
 function markDay(){ const d=dayKey(); if(!S.days.includes(d)){ S.days.push(d); save(); } }
-const lv = l => S.l[l.id]===1 ? 9 : (S.m[l.id]||0);
-const maxLv = l => l.d ? 3 : 2;
 const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 const plural = (n,a,b,c) => n===1?a:(n>1&&n<5?b:c);
 
@@ -22,109 +20,45 @@ function myGraph(fresh){
     <p class="legend center">Tvůj graf: ${n} ${plural(n,"vrchol","vrcholy","vrcholů")}, ${E.length} ${plural(E.length,"hrana","hrany","hran")}</p>`;
 }
 
-/* ---------- mise ---------- */
-let M=null;
-function pickLesson(){
-  const open=k=>LS.filter(l=>lv(l)===k && k<maxLv(l));
-  if(open(2).length>=3) return open(2)[0];
-  if(open(1).length>=3) return open(1)[0];
-  return open(0)[0] || open(1)[0] || open(2)[0] || null;
-}
-function nextLevel(gid){ const g=GI[gid]; const i=g.levels.findIndex((_,i)=>!S.won[gid+i]); return i<0?0:i; }
-const paras = s => s.split("\n\n").filter(x=>x.trim());
-function buildMission(){
-  const l=pickLesson(); if(!l) return null;
-  const level=lv(l), q=[];
-  const seen=LS.filter(x=>x!==l&&lv(x)>0).flatMap(x=>x.c).filter(c=>c!=="LV");
-  if(seen.length){ const weak=seen.filter(c=>S.c[c]===0); const pool=weak.length?weak:seen; q.push({t:"card",id:pool[Math.floor(Math.random()*pool.length)],warm:true}); }
-  if(level===0){
-    const g=GAMES.find(g=>g.lesson===l.id);
-    if(g) q.push({t:"game",g:g.id,i:nextLevel(g.id)});
-    else if(!S.v) q.push({t:"game",g:"euler",i:0});  /* úplně první kolo začíná hrou */
-    paras(l.l).forEach((p,i)=>q.push({t:"text",html:md(p),figs:i===0?l.f:[]}));
-    q.push({t:"quiz"});
-  } else if(level===1){
-    const cards=l.c.filter(c=>c!=="LV"&&S.c[c]!==1).slice(0,3);
-    cards.forEach(id=>q.push({t:"card",id}));
-    if(l.x) q.push({t:"text",head:"Příklad",html:md(l.x),figs:l.f.slice(0,2)});
-    q.push({t:"quiz"});
-  } else {
-    paras(l.d).forEach(p=>q.push({t:"text",head:"Proč to platí",html:md(p),figs:[]}));
-    q.push({t:"quiz"});
-  }
-  return {l,level,q,i:0,ans:null,shown:false,retried:false};
-}
-function startMission(){
-  M=buildMission(); if(!M){ view="today"; return render(); }
-  view="mission"; clearTimer(); enterStep(); render(); window.scrollTo(0,0);
-}
-function enterStep(){ const s=M.q[M.i]; M.ans=null; M.shown=false; if(s&&s.t==="game") newGame(s.g,s.i); }
-function nextStep(){ M.i++; if(M.i>=M.q.length) return finishMission(); enterStep(); render(); window.scrollTo(0,0); }
-function finishMission(){
-  const l=M.l;
-  const cardsLeft = M.level===1 && l.c.some(c=>c!=="LV"&&S.c[c]!==1);
-  if(!cardsLeft){ S.m[l.id]=M.level+1; if(M.level+1>=maxLv(l)) S.l[l.id]=1; }
-  S.v++; markDay(); save(); view="done"; render(); window.scrollTo(0,0);
-}
-const ROUND=["Poznej","Řekni přesně","Dokaž"];
-function vMission(){
-  const s=M.q[M.i];
-  const head=`<div class="mtop"><button class="quiet" data-a="quit" aria-label="Skončit">✕</button>
-    <div class="pips" role="img" aria-label="krok ${M.i+1} z ${M.q.length}">${M.q.map((_,i)=>`<i class="${i<M.i?"on":i===M.i?"now":""}"></i>`).join("")}</div></div>
-    <p class="legend">${ROUND[M.level]}: ${inline(M.l.title)}</p>`;
-  if(s.t==="text"){
-    h(`${head}${s.head?`<h2>${s.head}</h2>`:""}<div class="read big">${s.html}</div>${s.figs.length?`<div class="figs">${s.figs.map(figure).join("")}</div>`:""}`);
-    dock(`<button class="primary grow" data-a="mnext">Dál<kbd>mezerník</kbd></button>`);
-  } else if(s.t==="card"){
-    const t=TI[s.id];
-    h(`${head}<h2>${s.warm?"Na rozehřátí. Nevadí, když nevíš.":"Zkus to říct nahlas vlastními slovy."}</h2>
-      <div class="sheet flash"><p class="name">${inline(title(t))}</p>${M.shown?`<hr>${md(t.s)}`:""}</div>`);
-    dock(M.shown?`<button class="g g1" data-mk="0">Ještě ne<kbd>1</kbd></button><button class="g g2" data-mk="1">Mám to<kbd>2</kbd></button>`
-                :`<button class="primary grow" data-a="mshow">Ukázat<kbd>mezerník</kbd></button>`);
-  } else if(s.t==="quiz"){
-    const l=M.l;
-    h(`${head}<h2>${M.retried?"Ještě jednou, už víš":"Otázka"}</h2><div class="sheet"><p>${inline(l.q)}</p><div class="opts">${l.a.map(([txt,ok],i)=>`<button data-mans="${i}" class="${M.ans===null?"":ok?"right":M.ans===i?"wrong":""}" ${M.ans===null?"":"disabled"}>${inline(txt)}</button>`).join("")}</div></div>
-      ${M.ans===null?"":`<div class="note" role="status"><h2>${l.a[M.ans][1]?"Sedí.":"Tentokrát ne."}</h2>${md(l.w)}</div>`}`);
-    dock(M.ans===null?'<span class="legend">Tipnout si je v pořádku.</span>':`<button class="primary grow" data-a="mnext">Dál<kbd>mezerník</kbd></button>`);
-  } else {
-    h(`${head}${gameHTML()}`);
-    dock(game.won?`<button class="primary grow" data-a="mnext">Dál<kbd>mezerník</kbd></button>`:`${gameButtons()}<button class="quiet" data-a="mnext">Přeskočit</button>`);
-    bindBoard();
-  }
+function vOneCard(){
+  const t=TI[M.card];
+  h(`<div class="donebox"><p>Zkus to říct nahlas. Nevadí, když nevíš.</p><div class="sheet flash"><p class="name">${inline(title(t))}</p>${M.shown?`<hr>${md(t.s)}`:""}</div></div>`);
+  dock(M.shown?`<button class="g g1" data-mk="0">Ještě ne<kbd>1</kbd></button><button class="g g2" data-mk="1">Mám to<kbd>2</kbd></button>`
+              :`<button class="primary grow" data-a="mshow">Ukázat<kbd>mezerník</kbd></button>`);
 }
 const WHEN=["po ranní kávě","po obědě","cestou v tramvaji","večer před spaním"];
 function vDone(){
   dock("");
-  const more=!!pickLesson();
+  const more=!!nextOpen();
   h(`<div class="donebox"><h2 class="big-h">Hotovo. Teď můžeš klidně skončit.</h2>${myGraph(true)}
-    ${S.when?"":`<p>Kdy si dáš příště jedno kolo?</p><div class="row center">${WHEN.map(w=>`<button class="chip" data-when="${w}">${w}</button>`).join("")}</div>`}
-    <div class="stack"><button class="primary big" data-a="home0">Stačí</button>${more?'<button data-a="mission">Ještě jedno kolo</button>':""}<button class="quiet" data-a="rnd">Jedna hra na rozloučenou</button></div></div>`);
+    ${S.when?"":`<p>Kdy si dáš další úroveň?</p><div class="row center">${WHEN.map(w=>`<button class="chip" data-when="${w}">${w}</button>`).join("")}</div>`}
+    <div class="stack"><button class="primary big" data-a="home0">Stačí</button>${more?'<button data-a="mission">Ještě jednu úroveň</button>':""}<button class="quiet" data-a="rnd">Jedna hra na rozloučenou</button></div></div>`);
 }
 let nope=false, bye=false;
 function vToday(){
   dock("");
-  const l=pickLesson(), days=S.days.length, today=S.days.includes(dayKey());
+  const l=nextOpen(), days=S.days.length, today=S.days.includes(dayKey());
   if(bye) return h(`<div class="donebox"><h2 class="big-h">V pořádku.</h2><p>Nic se ti nesmazalo a nic nedoháníš. Až se vrátíš, bude zase stačit jedno malé kolo.</p><button data-a="home0">Zpět</button></div>`);
   if(nope) return h(`<div class="donebox"><h2 class="big-h">Jasně. Zmenšíme to.</h2><p>Vyber jen jednu věc. Po ní můžeš zavřít.</p>
     <div class="stack"><button class="primary big" data-a="rnd">Jedna hra, žádná teorie</button><button data-a="onecard">Jedna kartička</button><button data-a="onepic">Jen se podívat na obrázek</button><button class="quiet" data-a="bye">Dnes opravdu ne</button></div></div>`);
   h(`<div class="donebox">
     <h2 class="big-h">${today?"Dnešek už se počítá.":days?"Dobře, že jsi tady.":"Nemusíš to mít ráda."}</h2>
-    <p>${l?`Stačí jedno krátké kolo, pár obrazovek. ${S.v?"":"Začneme hrou, ne definicí."}`:"Všechna kola máš hotová. Teď losuj příklady."}</p>
-    <div class="stack">${l?`<button class="primary big" data-a="mission">${today?"Další kolo":"Začít"}<small>${ROUND[lv(l)]}: ${inline(l.title)}</small></button>`:`<button class="primary big" data-v="exam">Losovat příklad</button>`}
+    <p>${l?`Stačí jedna úroveň, pár minut. ${S.v?"":"Začneme hrou, ne definicí."}`:"Všechny úrovně máš dobyté. Teď losuj příklady."}</p>
+    <div class="stack">${l?`<button class="primary big" data-a="mission">${S.at[l.id]?"Pokračovat":"Hrát"}<small>${inline(l.title)}</small></button>`:`<button class="primary big" data-v="exam">Losovat příklad</button>`}
     <button class="quiet" data-a="nope">Nechce se mi</button></div>
     ${myGraph()}
-    <p class="legend center">${days?`Učila ses v ${days} ${plural(days,"dni","dnech","dnech")}. Vynechaný den nic nemaže.`:"Za každé dokončené kolo nebo hru přibude vrchol."}${S.when?`<br>Tvůj čas: ${S.when}. <button class="link" data-a="nowhen">změnit</button>`:""}</p></div>`);
+    <p class="legend center">${days?`Učila ses v ${days} ${plural(days,"dni","dnech","dnech")}. Vynechaný den nic nemaže.`:"Za každou dobytou úroveň nebo hru přibude vrchol."}${S.when?`<br>Tvůj čas: ${S.when}. <button class="link" data-a="nowhen">změnit</button>`:""}</p></div>`);
 }
+const paras = s => s.split("\n\n").filter(x=>x.trim());
 function vPic(){
   const pool=LS.filter(l=>l.f.length), l=pool[Math.floor(Math.random()*pool.length)];
   view="pic"; markDay(); document.getElementById("nav").innerHTML="";
   h(`<div class="donebox"><h2>${inline(l.title)}</h2><div class="figs">${l.f.map(figure).join("")}</div><div class="read big">${md(paras(l.l)[0])}</div><div class="stack"><button class="primary" data-a="home0">Stačí</button></div></div>`);
   dock("");
 }
-function vCardOne(){
+function openCard(){
   const t=T.filter(t=>t.k==="def"&&S.c[t.id]!==1)[0]||T[0];
-  M={l:LS.find(l=>l.c.includes(t.id)),level:0,q:[{t:"card",id:t.id}],i:0,ans:null,shown:false,retried:false,single:true};
-  view="mission"; render();
+  M={card:t.id,shown:false}; view="onecard"; render();
 }
 
 /* ---------- hry ---------- */
@@ -146,7 +80,7 @@ function bestMatching(){
   go(0,new Set(),0); return best;
 }
 function crossings(){
-  const P2=game.pos, E=game.L.e, bad=new Set(); let count=0;
+  const P2=game.pos, E=game.L.e, bad=new Set(); let count=0, touch=0;
   const o=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
   for(let i=0;i<E.length;i++) for(let j=i+1;j<E.length;j++){
     const [a,b]=E[i],[c,d]=E[j]; if(a===c||a===d||b===c||b===d) continue;
@@ -155,8 +89,8 @@ function crossings(){
   /* vrchol ležící na cizí hraně taky nepočítáme jako rozmotané */
   E.forEach(([a,b],k)=>P2.forEach((p,v)=>{ if(v===a||v===b) return;
     const A=P2[a],B=P2[b], dx=B[0]-A[0], dy=B[1]-A[1], t=Math.max(0,Math.min(1,((p[0]-A[0])*dx+(p[1]-A[1])*dy)/(dx*dx+dy*dy||1)));
-    if(Math.hypot(p[0]-A[0]-t*dx,p[1]-A[1]-t*dy)<4){ count++; bad.add(k); } }));
-  return {count,bad};
+    if(Math.hypot(p[0]-A[0]-t*dx,p[1]-A[1]-t*dy)<4){ count++; touch++; bad.add(k); } }));
+  return {count,bad,touch};
 }
 function win(){
   if(game.won) return; game.won=true; game.msg="";
@@ -293,16 +227,19 @@ function vMore(){
 /* ovládání nových obrazovek */
 function playClick(b){
   const d=b.dataset;
+  if(levelClick(b)) return true;
   if(d.game){ openGame(d.game); return true; }
   if(d.when){ S.when=d.when; save(); render(); return true; }
-  if(d.mk!==undefined){ const s=M.q[M.i]; S.c[s.id]=+d.mk; save(); M.single?(S.v++,markDay(),save(),view="done",render()):nextStep(); return true; }
-  if(d.mans!==undefined){ M.ans=+d.mans; if(!M.l.a[M.ans][1]&&!M.retried){ M.retried=true; M.q.push({t:"quiz"}); } render(); return true; }
+  if(d.les){ startLevel(d.les); return true; }
+  if(d.mk!==undefined){ S.c[M.card]=+d.mk; S.v++; markDay(); save(); view="done"; render(); return true; }
   const a={
-    mission:startMission, mnext:nextStep, mshow:()=>{ M.shown=true; render(); },
+    mission:()=>{ const l=nextOpen(); if(l) startLevel(l.id); }, mnext:nextStep, tcheck:check, tshow:giveUp,
+    treset:()=>{ enterStep(); render(); },
+    tno:()=>{ if(task().impossible) return giveUp(); M.fails++; M.msg="Jde to. Zkus to jinak."; render(); }, mshow:()=>{ M.shown=true; render(); },
     quit:()=>{ view="today"; nope=bye=false; render(); window.scrollTo(0,0); },
     home0:()=>{ view="today"; nope=bye=false; render(); window.scrollTo(0,0); },
     nope:()=>{ nope=true; render(); }, bye:()=>{ bye=true; render(); },
-    rnd:()=>{ nope=false; randomGame(); }, onepic:()=>{ nope=false; vPic(); }, onecard:()=>{ nope=false; vCardOne(); },
+    rnd:()=>{ nope=false; randomGame(); }, onepic:()=>{ nope=false; vPic(); }, onecard:()=>{ nope=false; openCard(); },
     nowhen:()=>{ S.when=WHEN[(WHEN.indexOf(S.when)+1)%WHEN.length]; save(); render(); },
     greset:()=>{ newGame(game.id,game.i); render(); },
     gnext:()=>{ openGame(game.id,game.i+1); },
