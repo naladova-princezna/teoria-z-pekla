@@ -1,0 +1,412 @@
+@@ 3.1 | Vrchol, který není artikulací
+Z: Dokažte, že každý netriviální souvislý graf obsahuje vrchol, který není artikulací.
+H: List kostry.
+S:
+Souvislý graf má kostru $T$ (V2.3). $T$ má aspoň dva vrcholy, tedy list $\ell$ (L2.1). $T-\ell$ je strom, a to kostra grafu $G-\ell$. Proto je $G-\ell$ souvislý a $\ell$ není artikulace. $\qquad\blacksquare$
+U: V2.3, L2.1, L3.6
+
+@@ 3.2 | Kostra obsahuje všechny mosty
+Z: Dokažte, že každá kostra grafu obsahuje všechny jeho mosty.
+H: Kostra je souvislá, $G-e$ ne.
+S:
+Nechť $e$ je most souvislého grafu $G$ a $T$ kostra s $e\notin T$. Pak $T\subseteq G-e$ a $T$ je souvislý faktorový podgraf, takže $G-e$ je souvislý. To je spor s definicí mostu. $\qquad\blacksquare$
+U: D-most, D-kostra
+
+@@ 3.3 | Regulární graf sudého stupně a 2-souvislost
+Z: Rozhodněte, zda je každý souvislý regulární graf sudého stupně 2-souvislý.
+H: Slepte dva bloky v jednom vrcholu.
+S:
+**Neplatí.**
+
+Protipříklad (4-regulární): vezměme dvě kopie $K_5-e$. V každé mají dva vrcholy stupeň 3. Přidejme vrchol $w$ spojený se všemi čtyřmi těmito vrcholy. Všechny stupně jsou 4, graf je souvislý a $w$ je artikulace, protože $G-w$ se rozpadne na dvě kopie $K_5-e$.
+
+Pro stupeň 2 (kružnice) tvrzení platí. Od stupně 4 ne. Most ale takový graf mít nemůže (je eulerovský, viz 4.1).
+U: D-art, D-reg
+
+@@ 3.4 | Hranově k-souvislý graf a počet hran
+Z: Dokažte: je-li $G$ hranově $k$-souvislý, pak $|E|\ge\frac{k|V|}{2}$.
+H: $\delta\ge k$.
+S:
+(Pro $|V|\ge2$.) Kdyby měl vrchol $v$ stupeň menší než $k$, odstranění všech hran u $v$ (nejvýše $k-1$) by $v$ oddělilo, což je spor s hranovou $k$-souvislostí. Tedy $\delta\ge k$ a
+$$2|E|=\sum\deg v\ge k|V|.\qquad\blacksquare$$
+U: V1.1, D-kappa
+
+@@ 3.5 | Kubické grafy: κ = κ'
+Z: Dokažte, že pro každý 3-regulární graf platí $\kappa(G)=\kappa'(G)$.
+H: Stačí $\kappa'\le\kappa$: pro každý vrchol separátoru smažte jednu vhodnou hranu.
+S:
+Podle V3.1 je $\kappa\le\kappa'$. Dokážeme $\kappa'\le\kappa$. Je-li $G$ nesouvislý, jsou obě nuly. $K_4$ má $\kappa=\kappa'=3$.
+
+Jinak nechť $S$ je nejmenší vrcholový řez, $|S|=\kappa\le 3$, $H_1$ jedna komponenta $G-S$ a $H_2$ sjednocení ostatních. Z minimality má každý $v\in S$ souseda v $H_1$ i v $H_2$. Protože $\deg v=3$, má $v$ **na některé straně právě jednoho** souseda.
+
+Pro každý $v\in S$ smažeme jednu hranu:
+- nemá-li $v$ souseda v $S$, smažeme jeho jedinou hranu na tu stranu, kde má jediného souseda,
+- má-li souseda $u\in S$, má $v$ po jednom sousedu v $H_1$ i $H_2$; stejně $u$. U obou smažeme hranu do $H_1$.
+
+(Vrchol z $S$ nemůže mít dva sousedy v $S$, takže hrany uvnitř $S$ tvoří párování a pravidlo je jednoznačné.)
+
+**Smazaných $\kappa$ hran odděluje $H_1$ od $H_2$.** Cesta z $H_1$ do $H_2$ prochází úsekem v $S$. Je-li to jeden vrchol, potřebuje hranu na obě strany, ale na jedné jsme jedinou smazali. Jsou-li to $u,v$, potřebuje hranu z $u$ (nebo $v$) do $H_1$, ta je smazána.
+
+Tedy $\kappa'\le\kappa$. $\qquad\blacksquare$
+U: V3.1, D-kappa, D-reg
+P: Chyba u zkoušky: smazat libovolnou hranu z každého vrcholu $S$ nestačí, u sousedních vrcholů v $S$ musí být strana zvolena **stejně**.
+
+@@ 3.6 | Artikulace v G není artikulací v doplňku
+Z: Nechť $v$ je artikulace v $G$. Dokažte, že $v$ není artikulace v $\overline G$.
+H: $\overline G-v=\overline{G-v}$ a příklad 1.25.
+S:
+$G-v$ má alespoň dvě komponenty, je-li $G$ souvislý. Obecně: $v$ je artikulace komponenty $K$ a $K-v$ je nesouvislá, tedy i $G-v$ je nesouvislý. Podle 1.25 je doplněk nesouvislého grafu souvislý, takže $\overline{G-v}=\overline G-v$ je souvislý.
+
+Graf $\overline G-v$ má jedinou komponentu, takže $k(\overline G-v)=1\le k(\overline G)$, a $v$ není artikulací $\overline G$. $\qquad\blacksquare$
+U: D-art, D-komplement
+
+@@ 3.7 | 2-souvislý graf má aspoň |V| hran
+Z: Dokažte, že 2-souvislý graf má alespoň $|V|$ hran.
+H: $\delta\ge2$.
+S:
+2-souvislý graf je souvislý a má aspoň 3 vrcholy. Kdyby měl vrchol $v$ stupeň 1 se sousedem $u$, pak by $G-u$ byl nesouvislý ($v$ izolovaný a zbývá ještě další vrchol). Tedy $\delta\ge2$ a $2|E|\ge2|V|$. $\qquad\blacksquare$
+U: V1.1, D-kappa
+
+@@ 3.8 | Odhady počtu artikulací
+Z: Nechť $\mathrm{ar}(G)$ je počet artikulací. Pro souvislý $G$ s $|V|\ge2$ dokažte: a) $\mathrm{ar}(G)\le\mathrm{ar}(G-e)$ pro hranu $e$ na kružnici, b) $\mathrm{ar}(G)\le\mathrm{ar}(T)$ pro každou kostru $T$, c) $\mathrm{ar}(G)\le|V|-2$.
+H: Ukažte, že každá artikulace $G$ zůstane artikulací v podgrafu.
+S:
+**a)** $e$ leží na kružnici, takže není most (V3.3) a $G-e$ je souvislý. Je-li $v$ artikulace $G$, pak $(G-e)-v$ je faktorový podgraf nesouvislého $G-v$, tedy nesouvislý. Každá artikulace $G$ je artikulací $G-e$.
+
+**b)** Je-li $v$ artikulace $G$, pak $T-v\subseteq G-v$ se stejnými vrcholy, tedy nesouvislý.
+
+**c)** Kostra $T$ má alespoň dva listy (L2.1), ty nejsou artikulacemi $T$. Proto $\mathrm{ar}(T)\le|V|-2$ a podle b) i $\mathrm{ar}(G)\le|V|-2$. $\qquad\blacksquare$
+U: V3.3, L2.1, D-art
+
+@@ 3.9 | Artikulace v hranovém grafu
+Z: Najděte nutnou a postačující podmínku, aby $L(G)$ obsahoval artikulaci.
+H: $L(G)-e=L(G-e)$.
+S:
+**Odpověď:** $L(G)$ má artikulaci právě tehdy, když $G$ má most $e=uv$ s $\deg u\ge2$ a $\deg v\ge2$.
+
+Podle 1.34 je $L(G)-v_e=L(G-e)$. Komponenty hranového grafu odpovídají komponentám původního grafu, které mají aspoň jednu hranu (1.33). Vrchol $v_e$ je tedy artikulací právě tehdy, když má $G-e$ více komponent s hranami než $G$.
+
+- Není-li $e$ most, komponenty se nerozpadnou a počet nevzroste.
+- Je-li $e$ most, komponenta se rozpadne na část s $u$ a část s $v$. Počet komponent s hranami vzroste právě tehdy, když obě části mají hranu, tedy $\deg u,\deg v\ge2$. $\qquad\blacksquare$
+U: D-hranovy, D-most, D-art
+
+@@ 3.10 | L(G) nemá most při δ ≥ 3
+Z: Nechť $G$ je souvislý s $\delta\ge3$. Dokažte, že $L(G)$ neobsahuje most.
+H: Každá hrana $L(G)$ leží v trojúhelníku.
+S:
+Nechť $\{e,f\}$ je hrana $L(G)$, tedy $e,f$ sdílejí vrchol $v$. Protože $\deg v\ge3$, existuje třetí hrana $g$ u $v$. Potom $e,f,g$ tvoří v $L(G)$ trojúhelník. Hrana $ef$ leží na kružnici, takže podle V3.3 není mostem. $\qquad\blacksquare$
+U: V3.3, D-hranovy
+
+@@ 3.11 | Artikulace po vypuštění hrany
+Z: Nechť $e$ inciduje s $v$ a $v$ není artikulace v $G$. Dokažte, že $v$ není artikulace ani v $G-e$.
+H: $(G-e)-v=G-v$.
+S:
+Vypuštěním vrcholu $v$ zmizí i hrana $e$, proto $(G-e)-v=G-v$. Protože $v$ není artikulace, $k(G-v)\le k(G)$. Vypuštěním hrany počet komponent neklesne: $k(G)\le k(G-e)$. Dohromady
+$$k\big((G-e)-v\big)=k(G-v)\le k(G)\le k(G-e),$$
+takže $v$ není artikulací $G-e$. $\qquad\blacksquare$
+U: D-art
+
+@@ 3.12 | Regulární graf s artikulací
+Z: Dokažte: je-li $G$ $r$-regulární s artikulací, pak $\kappa'(G)\le\lfloor r/2\rfloor$.
+H: Některá komponenta $G-v$ dostane nejvýše polovinu hran z $v$.
+S:
+Je-li $G$ nesouvislý, $\kappa'=0$. Nechť je souvislý a $v$ artikulace, $C_1,\dots,C_p$ ($p\ge2$) komponenty $G-v$. Označme $d_i$ počet hran z $v$ do $C_i$. Platí $\sum d_i=r$ a $d_i\ge1$. Pro některé $i$ je $d_i\le\lfloor r/p\rfloor\le\lfloor r/2\rfloor$. Odstraněním těchto $d_i$ hran se $C_i$ oddělí od zbytku. $\qquad\blacksquare$
+U: D-kappa, D-art
+
+@@ 3.13 | Bipartitní graf s velkým δ
+Z: Dokažte: je-li $G$ bipartitní a $\delta\ge\frac{|V|}{4}+1$, pak $\kappa'=\delta$.
+H: Menší strana řezu: $\delta s-\frac{s^2}{2}\le|F|$.
+S:
+Vždy $\kappa'\le\delta$ (V3.1). Sporem nechť $F$ je hranový řez s $|F|\le\delta-1$, $S$ menší strana, $s=|S|\le n/2$. Graf $G[S]$ je bipartitní, takže $|E(G[S])|\le s^2/4$ (1.21). Proto
+$$\delta s\le\sum_{x\in S}\deg x=2|E(G[S])|+|F|\le\frac{s^2}{2}+\delta-1,$$
+tedy $f(s)=\delta(s-1)-\frac{s^2}{2}+1\le0$.
+
+Ukážeme $f>0$ na $[1,n/2]$. Funkce je konkávní, stačí krajní body:
+- $f(1)=\tfrac12>0$,
+- $f(n/2)=\delta\big(\tfrac n2-1\big)-\tfrac{n^2}{8}+1\ge\big(\tfrac n4+1\big)\big(\tfrac n2-1\big)-\tfrac{n^2}{8}+1=\tfrac n4>0$.
+
+Spor, tedy $\kappa'=\delta$. $\qquad\blacksquare$
+U: V3.1, D-bip, D-kappa
+
+@@ 3.14 | δ ≥ (n+k−2)/2 dává k-souvislost
+Z: Dokažte: je-li $\delta(G)\ge\frac{|V|+k-2}{2}$, pak je $G$ $k$-souvislý.
+H: Po odebrání $k-1$ vrcholů mají nesousední vrcholy společného souseda.
+S:
+Nechť $n=|V|\ge k+1$ (to vyžaduje definice $k$-souvislosti). Vezměme $X$, $|X|\le k-1$, a nesousední $u,v\in G-X$. V $G-X$ má každý z nich stupeň alespoň $\delta-|X|$, takže
+$$\deg_{G-X}u+\deg_{G-X}v\ge n+k-2-2|X|.$$
+Ostatních vrcholů v $G-X$ je $n-|X|-2$. Rozdíl je $k-|X|\ge1$, takže $u,v$ mají společného souseda. $G-X$ je souvislý. $\qquad\blacksquare$
+U: D-kappa
+P: V zadání chybí $|V|\ge k+1$. Pro $n=k$ splňuje $K_k$ předpoklad, ale $k$-souvislý není.
+
+@@ 3.15 | δ ≥ n/2 dává κ' = δ
+Z: Dokažte: je-li $\delta\ge|V|/2$, pak $\kappa'=\delta$.
+H: Malá strana řezu posílá ven mnoho hran.
+S:
+$\kappa'\le\delta$ podle V3.1. Sporem nechť hranový řez $F$ má $|F|<\delta$ a $S$ je menší strana, $s\le n/2$. Vrchol z $S$ má v $S$ nejvýše $s-1$ sousedů, takže
+$$|F|\ge s(\delta-s+1).$$
+Pro $1\le s\le\delta$ je $s(\delta-s+1)-\delta=(s-1)(\delta-s)\ge0$, tedy $|F|\ge\delta$. Proto $s\ge\delta+1>n/2$. Spor. $\qquad\blacksquare$
+U: V3.1, D-kappa
+
+@@ 3.16 | Regulární bipartitní graf nemá most
+Z: Ukažte, že $k$-regulární bipartitní graf, $k\ge2$, neobsahuje most.
+H: Spočítejte hrany v jedné části po odstranění mostu.
+S:
+Sporem nechť $e=uv$ je most a $C$ komponenta $G-e$ obsahující $u$. $C$ je bipartitní s partiemi velikosti $a,b$, nechť $u$ leží v první. Hrany $C$ spočítáme z obou stran:
+$$ka-1=kb.$$
+Pak $k(a-b)=1$, takže $k\mid 1$, spor s $k\ge2$. $\qquad\blacksquare$
+U: D-most, D-bip, D-reg
+
+@@ 4.1 | Graf s mostem není eulerovský
+Z: Dokažte, že graf s mostem není eulerovský.
+H: Most neleží na kružnici, nebo parita.
+S:
+Sporem: nechť $G$ je eulerovský s mostem $e=uv$. Podle V4.1 jsou všechny stupně sudé. V komponentě $G-e$ obsahující $u$ má $u$ lichý stupeň a všechny ostatní vrcholy sudý (vrchol $v$ v ní neleží). Komponenta má právě jeden vrchol lichého stupně, spor s 1.5. $\qquad\blacksquare$
+U: V4.1, V1.1, D-most
+
+@@ 4.2 | Doplnění na eulerovský graf
+Z: Nechť $G$ je souvislý. Dokažte, že existuje eulerovský graf $H$ s $|V(H)|\le|V(G)|+1$, v němž je $G$ indukovaným podgrafem.
+H: Nový vrchol spojte s vrcholy lichého stupně.
+S:
+Nechť $L$ je množina vrcholů lichého stupně. Je-li $L=\emptyset$, je $G$ eulerovský (V4.1), $H=G$.
+
+Jinak přidejme vrchol $w$ spojený právě s vrcholy z $L$. Vrcholy z $L$ dostanou sudý stupeň a $\deg w=|L|$ je sudé (1.5). $H$ je souvislý, protože $G$ je souvislý a $L\ne\emptyset$. Podle V4.1 je $H$ eulerovský. Nové hrany všechny obsahují $w$, takže $H[V(G)]=G$. $\qquad\blacksquare$
+U: V4.1, D-indukovany
+
+@@ 4.3 | Uzavřený sled přes každou hranu dvakrát
+Z: Nechť $G$ je souvislý. Dokažte, že existuje uzavřený sled obsahující každou hranu právě dvakrát.
+H: Zdvojte hrany. Aby vznikl jednoduchý graf, každou kopii podrozdělte.
+S:
+Pro $E=\emptyset$ stačí triviální sled. Jinak sestrojme $H$: každou hranu $uv$ nahradíme dvěma cestami $u\,x_{uv}\,v$ a $u\,y_{uv}\,v$ s novými vrcholy.
+
+$H$ je souvislý jednoduchý graf, nové vrcholy mají stupeň 2 a původní stupeň $2\deg_G v$. Všechny stupně jsou sudé, podle V4.1 má $H$ eulerovský tah. Protože nový vrchol má stupeň 2, projde tah každou cestu $u\,x\,v$ vcelku. Nahradíme-li každý takový úsek hranou $uv$, dostaneme uzavřený sled v $G$, který každou hranu použije dvakrát. $\qquad\blacksquare$
+U: V4.1, D-sled
+P: V4.1 je vyslovena pro grafy, ne multigrafy. Podrozdělení to řeší čistě.
+
+@@ 4.4 | Dvě kružnice přes hranu e
+Z: Nechť hranou $e$ procházejí dvě různé kružnice. Dokažte, že existuje kružnice neobsahující $e$.
+H: Symetrický rozdíl hran.
+S:
+Nechť $C_1\ne C_2$ obsahují $e$ a $F=E(C_1)\triangle E(C_2)$. Platí $F\ne\emptyset$ a $e\notin F$. V grafu s hranami $F$ má každý vrchol stupeň
+$$\deg_{C_1}+\deg_{C_2}-2\cdot|\text{společné hrany u }v|,$$
+což je sudé. Po vynechání izolovaných vrcholů dostaneme neprázdný graf s $\delta\ge2$, ten obsahuje kružnici (1.16). Ta neobsahuje $e$. $\qquad\blacksquare$
+U: D-kruznice
+
+@@ 4.5 | Eulerovský graf: sudý řád, lichý počet hran
+Z: Sestrojte eulerovský graf se sudým počtem vrcholů a lichým počtem hran, nebo dokažte, že neexistuje.
+H: Dvě kružnice se společným vrcholem.
+S:
+**Existuje.** $C_3$ a $C_4$ se společným vrcholem: $6$ vrcholů, $7$ hran. Graf je souvislý a stupně jsou $2,2,2,2,2,4$, tedy sudé. Podle V4.1 je eulerovský.
+U: V4.1
+
+@@ 4.6 | Kdy je G □ G eulerovský
+Z: Nechť $G$ je souvislý. Za jakých podmínek je $G\square G$ eulerovský?
+H: $\deg(u,v)=\deg u+\deg v$.
+S:
+**Odpověď:** právě když mají všechny stupně v $G$ stejnou paritu.
+
+$G\square G$ je souvislý (1.27) a $\deg(u,v)=\deg u+\deg v$. Podle V4.1 potřebujeme, aby tento součet byl sudý pro **všechny** dvojice $(u,v)$, tedy $\deg u\equiv\deg v\pmod 2$ pro všechna $u,v$. $\qquad\blacksquare$
+U: V4.1, D-souciny
+P: Nestačí „všechny stupně sudé“, vyhovují i grafy se všemi stupni lichými (např. $K_2\square K_2=C_4$).
+
+@@ 4.7 | Eulerovský bipartitní graf
+Z: Dokažte nebo vyvraťte: každý eulerovský bipartitní graf má sudý počet vrcholů.
+H: Dvě čtyřkružnice.
+S:
+**Neplatí.** Dvě kružnice $C_4$ se společným vrcholem: 7 vrcholů, souvislý graf, stupně $2$ a $4$, tedy eulerovský. Neobsahuje lichou kružnici, takže je bipartitní (V1.4).
+U: V4.1, V1.4
+P: Platí naopak tvrzení o **hranách**: eulerovský bipartitní graf má sudý počet hran (hrany se rozloží na sudé kružnice, viz 4.14).
+
+@@ 4.8 | Kdy je L(G) eulerovský
+Z: Nechť $G$ je souvislý, $G\ne K_2$. Za jakých podmínek je $L(G)$ eulerovský?
+H: $\deg_{L(G)}(uv)=\deg u+\deg v-2$.
+S:
+**Odpověď:** právě když mají všechny vrcholy $G$ stupně stejné parity.
+
+$L(G)$ je souvislý (1.33) a stupeň vrcholu $uv$ v $L(G)$ je $\deg u+\deg v-2$. Podle V4.1 musí být pro každou hranu $uv$ číslo $\deg u+\deg v$ sudé, tedy sousední vrcholy mají stejnou paritu stupně. Ze souvislosti $G$ se to přenese na všechny vrcholy. Opačný směr je zřejmý. $\qquad\blacksquare$
+U: V4.1, D-hranovy
+
+@@ 4.9 | Parita počtu hran eulerovského grafu
+Z: Dokažte: eulerovský graf má sudý počet hran právě tehdy, když má sudý počet vrcholů se stupněm $\equiv2\pmod4$.
+H: Sečtěte stupně modulo 4.
+S:
+Stupně jsou sudé (V4.1), tedy každý je $\equiv0$ nebo $2\pmod4$. Nechť $t$ je počet vrcholů se stupněm $\equiv2$. Pak
+$$2|E|=\sum\deg v\equiv 2t\pmod 4,$$
+takže $|E|\equiv t\pmod2$. $\qquad\blacksquare$
+U: V4.1, V1.1
+
+@@ 4.10 | Hyperkrychle: Euler a Hamilton
+Z: Pro která $n$ je $Q_n$ eulerovský a pro která hamiltonovský?
+H: $Q_n$ je $n$-regulární; Grayův kód.
+S:
+**Odpověď:** eulerovský právě pro $n$ sudé, hamiltonovský právě pro $n\ge2$.
+
+**Euler.** $Q_n$ je souvislý (1.27) a $n$-regulární, podle V4.1 je eulerovský právě pro sudé $n$.
+
+**Hamilton.** $Q_1=K_2$ kružnici nemá. $Q_2=C_4$. Indukční krok: $Q_{n+1}=Q_n\square K_2$ jsou dvě kopie $Q_n$. Nechť $C$ je hamiltonovská kružnice v $Q_n$ a $uv$ její hrana. Vezmeme $C-uv$ v obou kopiích a spojíme hranami $(u,0)(u,1)$ a $(v,0)(v,1)$. Vznikne hamiltonovská kružnice v $Q_{n+1}$. $\qquad\blacksquare$
+U: V4.1, D-ham, D-krychle
+
+@@ 4.11 | G i doplněk hamiltonovské
+Z: Pro která $n$ existuje graf $G$ na $n$ vrcholech takový, že $G$ i $\overline G$ jsou hamiltonovské?
+H: Spočítejte hrany; pro $n\ge5$ vezměte $C_n$.
+S:
+**Odpověď:** právě pro $n\ge5$.
+
+**Nutnost.** Potřebujeme dvě hranově disjunktní hamiltonovské kružnice, tedy $2n\le\binom n2$, čili $n\ge5$.
+
+**Konstrukce.** Vezměme $G=C_n$.
+- $n=5$: $\overline{C_5}\cong C_5$.
+- $n\ge6$: $\overline{C_n}$ je $(n-3)$-regulární a $n-3\ge n/2$, podle Diracovy věty (D4.7) je hamiltonovský. $\qquad\blacksquare$
+U: D4.7, D-komplement
+
+@@ 4.12 | Každé tři vrcholy indukují aspoň dvě hrany
+Z: $G$ má alespoň 4 vrcholy a každá trojice vrcholů indukuje alespoň 2 hrany. Dokažte, že $G$ je hamiltonovský.
+H: Doplněk je párování.
+S:
+Kdyby měl vrchol $x$ v $\overline G$ dva sousedy $y,z$, indukoval by $G[\{x,y,z\}]$ nejvýše 1 hranu. Proto $\Delta(\overline G)\le1$, tedy $\delta(G)\ge n-2$. Pro $n\ge4$ je $n-2\ge n/2$ a $G$ je hamiltonovský podle Diraca (D4.7). $\qquad\blacksquare$
+U: D4.7
+
+@@ 4.13 | Součin hamiltonovských grafů
+Z: Dokažte nebo vyvraťte: jsou-li $G,H$ hamiltonovské, je $G\square H$ hamiltonovský.
+H: Stačí $C_m\square C_n$. Sudé $m$: hřeben. Obě lichá: procházet řádky cyklicky oběma směry.
+S:
+**Platí.** $G,H$ obsahují hamiltonovské kružnice, takže $C_m\square C_n$ ($m,n\ge3$) je faktorový podgraf $G\square H$. Stačí najít kružnici v něm. Vrcholy značme $(i,j)\in\mathbb Z_m\times\mathbb Z_n$.
+
+**Případ 1: $m$ sudé** (analogicky $n$ sudé). Projdeme sloupec $j=0$: $(0,0),(1,0),\dots,(m-1,0)$. Pak hadovitě: řádek $m-1$ přes $j=1..n-1$, řádek $m-2$ přes $j=n-1..1$, a tak dál. Protože $m$ je sudé, skončíme v řádku 0 v bodě $(0,1)$, ten sousedí s $(0,0)$.
+
+**Případ 2: $m,n$ liché**, bez újmy na obecnosti $m\ge n$. Řádek $i$ projdeme celý (všech $n$ vrcholů) v kružnici $C_n$ buď „vpřed“, nebo „vzad“, a přejdeme do řádku $i+1$ ve stejném sloupci. Začneme-li ve sloupci $s$, průchod vpřed končí v $s-1$, průchod vzad v $s+1$. Po $m$ řádcích je posun roven součtu $m$ čísel $\pm1$ (s opačným znaménkem). Zvolíme $\frac{m+n}{2}$ průchodů vpřed a $\frac{m-n}{2}$ vzad (obě čísla jsou celá, $m-n$ je sudé). Posun je $\pm n\equiv0\pmod n$, takže skončíme ve sloupci, kde jsme začali, a hranou z řádku $m-1$ do řádku $0$ kružnici uzavřeme. $\qquad\blacksquare$
+U: D-ham, D-souciny
+
+@@ 4.14 | Veblenova charakterizace eulerovských grafů
+Z: Nechť $G$ je souvislý. Dokažte: $G$ je eulerovský právě tehdy, když lze $E(G)$ rozdělit na množiny hran kružnic.
+H: (⇒) indukcí odeberte kružnici. (⇐) stupně.
+S:
+**(⇐)** Každá kružnice přispívá ke stupni vrcholu 0 nebo 2. Rozklad hran na kružnice dává sudé stupně a podle V4.1 je $G$ eulerovský.
+
+**(⇒)** Stupně jsou sudé. Dokážeme silnější tvrzení pro libovolný graf se sudými stupni, indukcí podle $|E|$. Pro $E=\emptyset$ zřejmé. Jinak graf neizolovaných vrcholů má $\delta\ge2$, obsahuje tedy kružnici $C$ (1.16). Graf $G-E(C)$ má opět všechny stupně sudé a méně hran, podle IP se rozloží na kružnice. Přidáme $C$. $\qquad\blacksquare$
+U: V4.1
+P: Indukci veďte pro grafy **se sudými stupni**, ne pro eulerovské: po odebrání kružnice může být graf nesouvislý.
+
+@@ 4.15 | Kdy je druhá mocnina stromu eulerovská
+Z: Nechť $G$ je strom. Za jakých podmínek je $G^2$ eulerovský?
+H: $\deg_{G^2}v=\sum_{u\in N(v)}\deg u$.
+S:
+**Odpověď:** právě když má každý vrchol stromu **sudý počet sousedů lichého stupně**.
+
+$G^2$ je souvislý (obsahuje $G$). Sousedé $v$ v $G^2$ jsou vrcholy ve vzdálenosti 1 a 2. Ve stromu jsou cesty jednoznačné, takže
+$$\deg_{G^2}v=\deg v+\sum_{u\in N(v)}(\deg u-1)=\sum_{u\in N(v)}\deg u.$$
+Tento součet je sudý právě tehdy, když je mezi sousedy sudý počet vrcholů lichého stupně. Použijeme V4.1. $\qquad\blacksquare$
+
+**Příklad:** $P_3$, zde $P_3^2=K_3$.
+
+**Důsledek:** vrcholy lichého stupně tvoří nezávislou množinu (indukovaný les se všemi stupni sudými nemá hrany) a soused každého listu má sudý stupeň.
+U: V4.1, D-mocnina, V2.2
+
+@@ 5.1 | Maximální, ale ne nejpočetnější párování
+Z: Najděte maximální párování, které není nejpočetnější.
+H: $P_4$.
+S:
+V cestě $abcd$ je $M=\{bc\}$ maximální (nelze přidat žádnou hranu, $ab$ i $cd$ sdílejí vrchol s $bc$), ale $\{ab,cd\}$ má dvě hrany.
+U: D-parovani
+P: Ve skriptech „maximální“ znamená vzhledem k inkluzi, „nejpočetnější“ vzhledem k mohutnosti. Nezaměňujte.
+
+@@ 5.2 | Perfektní párování ve stromu
+Z: Dokažte: strom $T$ má perfektní párování právě tehdy, když pro každý vrchol $v$ má $T-v$ právě jednu lichou komponentu.
+H: (⇒) Tutte. (⇐) spárujte $v$ se sousedem v liché komponentě.
+S:
+**(⇒)** $|V(T)|$ je sudé, takže $T-v$ má lichý počet vrcholů a tedy aspoň jednu lichou komponentu. Podle Tutteovy věty (V5.7) pro $S=\{v\}$ je jich nejvýše jedna.
+
+**(⇐)** Pro každé $v$ nechť $C_v$ je lichá komponenta $T-v$ a $f(v)$ soused $v$ v ní. Komponenty jsou $C_v$ a sudé, takže $|V(T)|=1+\text{liché}+\text{sudé}$ je sudé.
+
+Ukážeme $f(f(v))=v$. Nechť $u=f(v)$. Hrana $uv$ dělí $T$ na dvě části: $C_v$ (lichá, obsahuje $u$) a zbytek, který má tedy sudý minus lichý, tj. lichý počet vrcholů. Zbytek je právě komponenta $T-u$ obsahující $v$. Proto $f(u)=v$.
+
+Hrany $\{v f(v)\}$ tak tvoří párování pokrývající všechny vrcholy. $\qquad\blacksquare$
+U: V5.7, D-parovani
+
+@@ 5.3 | Strom má nejvýše jedno perfektní párování
+Z: Dokažte, že každý strom má nejvýše jedno perfektní párování.
+H: Symetrický rozdíl dvou párování.
+S:
+Nechť $M_1\ne M_2$ jsou perfektní a $H$ je graf s hranami $M_1\triangle M_2$ (bez izolovaných vrcholů). Každý vrchol má v $M_1$ i $M_2$ právě jednu hranu; jsou-li různé, má v $H$ stupeň 2, jsou-li stejné, stupeň 0. Tedy $H$ je neprázdný 2-regulární graf a obsahuje kružnici. To je spor, $T$ nemá kružnice. $\qquad\blacksquare$
+U: D-parovani, D-strom
+
+@@ 5.4 | Dolní odhad maximálního párování
+Z: Nechť $M$ je maximální párování. Dokažte $\lfloor\delta(G)/2\rfloor\le|M|$.
+H: Nepokrytý vrchol má všechny sousedy pokryté.
+S:
+Pokrývá-li $M$ všechny vrcholy, pak $2|M|=|V|\ge\delta+1$.
+
+Jinak nechť $x$ je nepokrytý. Každý jeho soused je pokryt, jinak by šlo hranu k němu přidat do $M$, což odporuje maximalitě. Proto $2|M|\ge\deg x\ge\delta$.
+
+V obou případech $|M|\ge\delta/2\ge\lfloor\delta/2\rfloor$. $\qquad\blacksquare$
+U: D-parovani
+
+@@ 5.5 | Párování lze rozšířit na kostru
+Z: Nechť $M$ je párování v souvislém grafu. Dokažte, že existuje kostra $T$ s $M\subseteq E(T)$.
+H: $M$ je les; lesy se doplňují na kostru.
+S:
+Graf $(V,M)$ má stupně nejvýše 1, neobsahuje tedy kružnici. Vezměme maximální (vzhledem k inkluzi) acyklický podgraf $T$ obsahující $M$. Kdyby nebyl souvislý, ze souvislosti $G$ existuje hrana mezi dvěma jeho komponentami. Její přidání kružnici nevytvoří, spor s maximalitou. $T$ je tedy kostra. $\qquad\blacksquare$
+U: D-kostra, D-parovani
+P: Lze použít i Kruskalův algoritmus s vahou 0 na $M$ a 1 jinde.
+
+@@ 5.6 | Párování pokrývající vrcholy maximálního stupně
+Z: Dokažte, že v bipartitním grafu existuje párování pokrývající všechny vrcholy maximálního stupně.
+H: König: hranové obarvení $\Delta$ barvami.
+S:
+Předpokládejme $\Delta\ge1$ (tj. graf má hranu). Podle Königovy věty (V6.20) má $G$ hranové obarvení $\Delta$ barvami. Vrchol stupně $\Delta$ má $\Delta$ hran různých barev, tedy od **každé** barvy právě jednu. Barevná třída barvy 1 je párování pokrývající všechny vrcholy maximálního stupně. $\qquad\blacksquare$
+U: V6.20, D-parovani
+P: Zkoušející může chtít i důkaz Königovy věty, ten je v 5.7.
+
+@@ 5.7 | Rozklad hran na Δ párování
+Z: Ukažte, že množinu hran bipartitního grafu lze rozložit na $\Delta(G)$ párování.
+H: Vnořte do $\Delta$-regulárního bipartitního multigrafu pomocí dvou kopií.
+S:
+Nechť $G[X,Y]$, $\Delta\ge1$. Vezměme kopii $G'[X',Y']$ a pro každý vrchol $v$ spojme $v$ s jeho kopií $v'$ pomocí $\Delta-\deg v$ rovnoběžných hran. Vznikne $\Delta$-regulární bipartitní multigraf $H$ s partiemi $X\cup Y'$ a $Y\cup X'$.
+
+**$H$ má perfektní párování.** Pro $S$ z jedné partie vychází $\Delta|S|$ hran, všechny končí v $N(S)$, který jich přijme nejvýše $\Delta|N(S)|$. Tedy $|N(S)|\ge|S|$ a podle Hallovy věty (V5.2) existuje párování pokrývající partii, partie jsou stejně velké, takže je perfektní.
+
+Odebráním párování dostaneme $(\Delta-1)$-regulární bipartitní multigraf. Opakováním získáme rozklad $E(H)$ na $\Delta$ perfektních párování. Jejich průniky s $E(G)$ jsou párování a tvoří rozklad $E(G)$. Méně párování nestačí, protože vrchol stupně $\Delta$ potřebuje $\Delta$ různých. $\qquad\blacksquare$
+U: V5.2, D5.4, V6.20
+P: Hallova věta je ve skriptech pro grafy; na rovnoběžných hranách existence párování nezávisí, tak to řekněte.
+
+@@ 5.8 | Binární matice jako součet permutačních
+Z: Čtvercová matice z 0 a 1 má v každém řádku i sloupci právě $k$ jedniček. Dokažte, že je součtem $k$ permutačních matic.
+H: Regulární bipartitní graf řádků a sloupců.
+S:
+Bipartitní graf: partie jsou řádky a sloupce, hrana $r_is_j$ právě tehdy, když $a_{ij}=1$. Graf je $k$-regulární.
+
+Indukcí podle $k$. Pro $k=0$ prázdný součet. Pro $k\ge1$ existuje perfektní párování (D5.4), kterému odpovídá permutační matice $P$ s $P\le A$. Matice $A-P$ je binární s $k-1$ jedničkami v každém řádku a sloupci. Podle IP je součtem $k-1$ permutačních matic. $\qquad\blacksquare$
+U: D5.4, V5.6
+
+@@ 5.9 | δ ≥ n na 2n vrcholech
+Z: $G$ má $2n$ vrcholů a $\delta\ge n$. Dokažte, že má perfektní párování.
+H: Dirac.
+S:
+Pro $n=1$ je $G=K_2$. Pro $n\ge2$ má $G$ řád $2n\ge3$ a $\delta\ge\frac{2n}{2}$, podle Diraca (D4.7) obsahuje hamiltonovskou kružnici délky $2n$. Každá druhá její hrana dá $n$ disjunktních hran, tedy perfektní párování. $\qquad\blacksquare$
+U: D4.7, D-parovani
+
+@@ 5.10 | Mosty v perfektním párování
+Z: $M$ je perfektní párování $r$-regulárního grafu, $r$ liché. Dokažte, že $M$ obsahuje všechny mosty.
+H: Strana mostu má lichý počet vrcholů.
+S:
+Nechť $e=uv$ je most a $C$ komponenta $G-e$ obsahující $u$. Součet stupňů v $C$ je $r|C|-1$ a musí být sudý (V1.1). Tedy $r|C|$ je liché a $|C|$ je liché.
+
+Vrcholy $C$ se v $M$ nemohou všechny spárovat mezi sebou (lichý počet), některý je spárován ven z $C$. Jediná hrana z $C$ ven je $e$, proto $e\in M$. $\qquad\blacksquare$
+U: V1.1, D-most, D-parovani
+
+@@ 5.11 | Počet perfektních párování
+Z: Kolik perfektních párování má $K_{n,n}$ a kolik $K_{2m}$?
+H: Vybírejte partnera postupně.
+S:
+**$K_{n,n}$: $n!$.** Perfektní párování je právě bijekce mezi partiemi.
+
+**$K_{2m}$: $(2m-1)!!=\dfrac{(2m)!}{2^m m!}$.** První vrchol má $2m-1$ možných partnerů, první z nespárovaných pak $2m-3$, a tak dál až po 1. Každé párování vznikne právě jednou.
+U: D-parovani
+
+@@ 5.12 | Různé stupně v jedné partii
+Z: $G[X,Y]$ je souvislý bipartitní graf, $|X|=|Y|=k\ge2$, a vrcholy z $X$ mají navzájem různé stupně. Dokažte, že má perfektní párování.
+H: Stupně v $X$ jsou přesně $1,\dots,k$; ověřte Halla.
+S:
+Ze souvislosti je stupeň vrcholu z $X$ alespoň 1 a nejvýše $k=|Y|$. Protože jich je $k$ a jsou různé, nabývají právě hodnot $1,\dots,k$.
+
+Nechť $S\subseteq X$, $S\ne\emptyset$. Mezi $|S|$ různými stupni je alespoň jeden $\ge|S|$, takže $|N(S)|\ge|S|$. Podle Hallovy věty (V5.2) existuje párování pokrývající $X$, a protože $|X|=|Y|$, je perfektní. $\qquad\blacksquare$
+U: V5.2, D5.3

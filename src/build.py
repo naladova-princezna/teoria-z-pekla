@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Sestaví index.html z p*.txt, theory.txt a template.html."""
+import json, pathlib, re, sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "index.html"
+
+
+def blocks(path):
+    for chunk in re.split(r"(?m)^@@ ", path.read_text(encoding="utf-8"))[1:]:
+        head, _, body = chunk.partition("\n")
+        ident, name = (x.strip() for x in head.split("|", 1))
+        fields, key = {}, None
+        for line in body.split("\n"):
+            m = re.match(r"^([ZHSUPKD]):(?: (.*))?$", line)
+            if m:
+                key = m.group(1)
+                fields[key] = [m.group(2)] if m.group(2) else []
+            elif key:
+                fields[key].append(line)
+        yield ident, name, {k: "\n".join(v).strip() for k, v in fields.items()}
+
+
+theory = [{"id": i, "name": n, "k": f.get("K", "def"), "s": f["S"], "d": f.get("D", "")}
+          for i, n, f in blocks(HERE / "theory.txt")]
+problems = []
+for path in sorted(HERE.glob("p?.txt")):
+    for i, n, f in blocks(path):
+        problems.append({
+            "id": i, "ch": int(i.split(".")[0]), "title": n, "z": f["Z"], "h": f["H"],
+            "s": [s for s in f["S"].split("\n\n") if s.strip()],
+            "u": [u.strip() for u in f.get("U", "").split(",") if u.strip()],
+            "p": f.get("P", ""),
+        })
+
+counts = [35, 19, 16, 15, 12, 32, 17]
+want = [f"{c}.{i}" for c, n in enumerate(counts, 1) for i in range(1, n + 1)]
+got = [p["id"] for p in problems]
+assert got == want, ("chybí/přebývá", set(want) - set(got), set(got) - set(want))
+ids = [t["id"] for t in theory]
+assert len(ids) == len(set(ids)), "duplicitní kartička"
+missing = {(p["id"], u) for p in problems for u in p["u"] if u not in ids}
+assert not missing, ("neznámý odkaz", sorted(missing))
+
+data = json.dumps({"problems": problems, "theory": theory}, ensure_ascii=False).replace("</", "<\\/")
+html = (HERE / "template.html").read_text(encoding="utf-8").replace("/*DATA*/null", data)
+OUT.write_text(html, encoding="utf-8")
+print(f"OK: {len(problems)} příkladů, {len(theory)} kartiček, {len(html.encode()) // 1024} kB -> {OUT}")

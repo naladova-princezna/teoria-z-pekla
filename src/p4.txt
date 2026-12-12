@@ -1,0 +1,449 @@
+@@ 6.1 | Velký rozdíl Δ − χ
+Z: Pro každé $k\in\mathbb N$ najděte graf s $\Delta(G)-\chi(G)\ge k$.
+H: Hvězda.
+S:
+$G=K_{1,k+2}$. Je $\Delta=k+2$ a $\chi=2$ (bipartitní s hranou), takže $\Delta-\chi=k$. $\qquad\blacksquare$
+U: D-chi
+
+@@ 6.2 | χ regulárního grafu
+Z: Dokažte: pro $r$-regulární graf na $n$ vrcholech platí $\chi\ge\dfrac{n}{n-r}$.
+H: $\alpha\le n-r$.
+S:
+Nechť $S$ je nezávislá, $S\ne\emptyset$, a $v\in S$. Žádný z $r$ sousedů $v$ neleží v $S$, takže $|S|\le n-r$. Tedy $\alpha(G)\le n-r$. Podle T6.6 je
+$$\chi\ge\frac{n}{\alpha}\ge\frac{n}{n-r}.\qquad\blacksquare$$
+U: T6.6
+
+@@ 6.3 | Počet hran a chromatické číslo
+Z: Dokažte, že $|E(G)|\ge\dfrac{\chi(G)(\chi(G)-1)}{2}$.
+H: Mezi každými dvěma barevnými třídami vede hrana.
+S:
+Nechť $k=\chi(G)$ a $V_1,\dots,V_k$ jsou barevné třídy optimálního obarvení. Kdyby mezi $V_i$ a $V_j$ nebyla hrana, šly by obě obarvit jednou barvou a stačilo by $k-1$ barev. Ke každé z $\binom k2$ dvojic tříd tedy existuje hrana a tyto hrany jsou různé. $\qquad\blacksquare$
+U: T6.1
+
+@@ 6.4 | χ kartézského součinu
+Z: Dokažte $\chi(G_1\square G_2)=\max\{\chi(G_1),\chi(G_2)\}$.
+H: Barva $c_1(u)+c_2(v)$ modulo $k$.
+S:
+Nechť $k=\max\{\chi(G_1),\chi(G_2)\}$.
+
+**Dolní odhad.** $G_1\square G_2$ obsahuje kopie $G_1$ i $G_2$, podle T6.2 je $\chi\ge k$.
+
+**Horní odhad.** Vezměme obarvení $c_i:V(G_i)\to\mathbb Z_k$ a položme $c(u,v)=c_1(u)+c_2(v)\pmod k$. Na hraně se mění právě jedna souřadnice, např. $u\to u'$ s $uu'\in E(G_1)$. Pak $c(u,v)-c(u',v)=c_1(u)-c_1(u')\not\equiv0$. Obarvení je vlastní. $\qquad\blacksquare$
+U: T6.2, D-souciny
+
+@@ 6.5 | χ tenzorového součinu
+Z: Dokažte $\chi(G_1\times G_2)\le\min\{\chi(G_1),\chi(G_2)\}$.
+H: Obarvěte podle jedné souřadnice.
+S:
+Nechť $c_1$ je optimální obarvení $G_1$. Položme $c(u,v)=c_1(u)$. Je-li $(u,v)(u',v')$ hrana součinu, je $uu'\in E(G_1)$, takže $c_1(u)\ne c_1(u')$. Tedy $\chi(G_1\times G_2)\le\chi(G_1)$. Symetricky pro $G_2$. $\qquad\blacksquare$
+U: D-souciny
+P: Rovnost obecně neplatí (Hedetniemiho domněnka byla vyvrácena roku 2019, Shitov).
+
+@@ 6.6 | Obarvení jako homomorfismus
+Z: Dokažte: $\chi(G)\le n$ právě tehdy, když existuje homomorfismus $G\to K_n$.
+H: Homomorfismus do $K_n$ je vlastní obarvení.
+S:
+Vrcholy $K_n$ označme $1,\dots,n$.
+
+**(⇒)** Vlastní obarvení $c:V\to\{1..n\}$: pro $uv\in E$ je $c(u)\ne c(v)$, tedy $c(u)c(v)\in E(K_n)$. $c$ je homomorfismus.
+
+**(⇐)** Homomorfismus $f:G\to K_n$: pro $uv\in E$ je $f(u)f(v)\in E(K_n)$, speciálně $f(u)\ne f(v)$. $f$ je vlastní $n$-obarvení. $\qquad\blacksquare$
+U: D-homo, D-chi
+
+@@ 6.7 | Vrchol malého stupně
+Z: Je pravda, že je-li $\deg v<\chi(G)-1$, pak $\chi(G)=\chi(G-v)$?
+H: Zbude volná barva.
+S:
+**Ano.**
+
+$\chi(G-v)\le\chi(G)$ (T6.2). Sporem nechť $\chi(G-v)\le\chi(G)-1$. Obarvěme $G-v$ pomocí $\chi(G)-1$ barev. Sousedé $v$ použijí nejvýše $\deg v\le\chi(G)-2$ barev, takže pro $v$ zbude volná. Dostali jsme $(\chi(G)-1)$-obarvení $G$. Spor. $\qquad\blacksquare$
+U: T6.2
+
+@@ 6.8 | Rozklad s aditivním χ
+Z: Dokažte, že existuje rozklad $V=V_1\cup V_2$ s $\chi(G[V_1])+\chi(G[V_2])=\chi(G)$.
+H: Oddělte jednu barevnou třídu.
+S:
+Nechť $k=\chi(G)$. Pro $k=1$ vezměme $V_1=V$, $V_2=\emptyset$ (prázdný graf má $\chi=0$).
+
+Pro $k\ge2$ nechť $V_1$ je jedna barevná třída optimálního obarvení a $V_2=V\setminus V_1$. $\chi(G[V_1])=1$. $G[V_2]$ je obarven zbylými $k-1$ barvami, takže $\chi(G[V_2])\le k-1$. Kdyby $\chi(G[V_2])\le k-2$, přidáním jedné barvy na $V_1$ dostaneme $\chi(G)\le k-1$. Spor. $\qquad\blacksquare$
+U: D-chi
+
+@@ 6.9 | χ ≤ délka nejdelší cesty + 1
+Z: Dokažte $\chi(G)\le l+1$, kde $l$ je délka nejdelší cesty.
+H: Degenerace.
+S:
+Nechť $H$ je indukovaný podgraf. Podle 1.17 obsahuje $H$ cestu délky $\delta(H)$, ta je i cestou v $G$, takže $\delta(H)\le l$. Proto $\max_{H}\delta(H)\le l$ a podle V6.10 je $\chi(G)\le1+l$. $\qquad\blacksquare$
+U: V6.10, L6.8
+
+@@ 6.10 | χ + α ≤ n + 1
+Z: Dokažte $\chi(G)+\alpha(G)\le|V|+1$.
+H: Největší nezávislou množinu obarvěte jednou barvou.
+S:
+Nechť $S$ je nezávislá, $|S|=\alpha$. Obarvíme $S$ jednou barvou a zbylých $n-\alpha$ vrcholů každý jinou barvou. Je to vlastní obarvení, proto $\chi\le1+n-\alpha$. $\qquad\blacksquare$
+U: D-chi
+
+@@ 6.11 | Podrozdělení všech hran
+Z: $G$ je neprázdný graf s $\chi(G)=k$, $H$ vznikne podrozdělením každé hrany. Je-li $\chi(G)=\chi(H)$, čemu je rovno $k$?
+H: $H$ je bipartitní.
+S:
+**Odpověď:** $k=2$.
+
+„Neprázdný“ znamená, že $G$ má hranu. $H$ je bipartitní: jedna partie jsou původní vrcholy, druhá nové. Každá hrana $H$ spojuje původní vrchol s novým. $H$ má hranu, takže $\chi(H)=2$. $\qquad\blacksquare$
+U: V1.4, D-podrozdeleni
+
+@@ 6.12 | k² + 1 hran
+Z: Dokažte: graf na $n=2k$ vrcholech s alespoň $k^2+1$ hranami má $\chi\ge3$.
+H: Bipartitní graf má nejvýše $n^2/4$ hran.
+S:
+Kdyby $\chi(G)\le2$, byl by $G$ bipartitní a podle 1.21 by měl $|E|\le(2k)^2/4=k^2$. Spor. $\qquad\blacksquare$
+U: D-bip
+
+@@ 6.13 | χ = n − 1 vynucuje ω = n − 1
+Z: Nechť $n\ge2$ a $\chi(G)=n-1$. Dokažte $\omega(G)=n-1$.
+H: Hrany doplňku tvoří hvězdu.
+S:
+$\chi=n-1<n$, takže $G\ne K_n$ a $\overline G$ má hranu. V $\overline G$:
+- **nejsou dvě disjunktní hrany:** jinak bychom obě dvojice obarvili po jedné barvě a $\chi\le n-2$,
+- **není trojúhelník:** jinak by tři vrcholy byly v $G$ nezávislé a $\chi\le n-2$.
+
+Hrany $\overline G$ se tedy po dvou protínají a netvoří trojúhelník, proto mají společný vrchol $x$ (hvězda). $G-x$ je úplný graf na $n-1$ vrcholech, $\omega\ge n-1$. Zároveň $\omega\le\chi=n-1$. $\qquad\blacksquare$
+U: T6.4, D-komplement
+
+@@ 6.14 | Reedova domněnka pro velké ω
+Z: Dokažte, že $\chi\le\big\lceil\frac{\omega+\Delta+1}{2}\big\rceil$ platí, je-li $\omega\in\{\Delta-1,\Delta,\Delta+1\}$.
+H: Tři případy; v posledním Brooks.
+S:
+- $\omega=\Delta+1$: mez je $\Delta+1$ a $\chi\le\Delta+1$ (D6.9).
+- $\omega=\Delta$: mez je $\lceil\Delta+\tfrac12\rceil=\Delta+1$, opět D6.9.
+- $\omega=\Delta-1$: mez je $\Delta$. Pro $\Delta\ge3$ graf neobsahuje $K_{\Delta+1}$, takže podle V6.16 je $\chi\le\Delta$. Pro $\Delta\le2$ tento případ nenastává: graf s $\Delta\ge1$ má hranu, tedy $\omega\ge2$, a pro $\Delta=0$ je $\omega\ge1$. $\qquad\blacksquare$
+U: D6.9, V6.16
+P: V6.16 nevyžaduje souvislost, V6.11 (Brooks) ano. Odkazujte na V6.16.
+
+@@ 6.15 | Chromatický index úplného grafu
+Z: Určete $\chi'(K_n)$ pro $n\ge2$.
+H: Sudé $n$: $n-1$, liché: $n$. Kruhová konstrukce.
+S:
+**Odpověď:** $n-1$ pro $n$ sudé, $n$ pro $n$ liché.
+
+**$n$ liché** ($n\ge3$). Párování má nejvýše $\frac{n-1}{2}$ hran, hran je $\frac{n(n-1)}{2}$, barev tedy aspoň $n$. Podle Vizinga $\chi'\le\Delta+1=n$.
+
+**$n$ sudé.** Dolní odhad $\Delta=n-1$. Konstrukce: vrcholy $\mathbb Z_{n-1}\cup\{\infty\}$. Barva $i\in\mathbb Z_{n-1}$ obsahuje hrany
+$$\{\infty,i\}\quad\text{a}\quad\{i-j,\,i+j\},\ j=1,\dots,\tfrac{n-2}{2}.$$
+Každá barva je perfektní párování. Hrana $\{a,b\}$ v $\mathbb Z_{n-1}$ má jedinou barvu $i$ s $2i=a+b$ (2 je invertibilní, $n-1$ je liché), hrana k $\infty$ také. $\qquad\blacksquare$
+U: V6.18, D-chiprime
+
+@@ 6.16 | Grafy s χ' ≤ 2
+Z: Popište všechny grafy s $\chi'(G)\le2$.
+H: $\Delta\le2$ a žádná lichá kružnice.
+S:
+**Odpověď:** grafy, jejichž každá komponenta je cesta (i jednovrcholová) nebo sudá kružnice.
+
+**Nutnost.** $\Delta\le\chi'\le2$, komponenty jsou tedy cesty a kružnice. Lichá kružnice má $\chi'=3$: barvy by se musely střídat, což při liché délce nejde.
+
+**Postačitelnost.** Na cestě i sudé kružnici hrany barvíme střídavě. $\qquad\blacksquare$
+U: V6.18
+
+@@ 6.17 | χ' a hranový graf
+Z: Platí a) $\chi'(G)=\chi(L(G))$, b) $\chi(G)=\chi'(L(G))$?
+H: a) z definice, b) malý protipříklad.
+S:
+**a) Platí.** Vrcholy $L(G)$ jsou hrany $G$ a sousedí právě sousední hrany. Vlastní hranové obarvení $G$ je tedy totéž co vlastní vrcholové obarvení $L(G)$.
+
+**b) Neplatí.** Pro $G=K_2$ je $\chi(G)=2$, ale $L(G)=K_1$ a $\chi'(K_1)=0$. (Jiný příklad: $K_{1,3}$ má $\chi=2$, $L(G)=K_3$ a $\chi'(K_3)=3$.)
+U: D-hranovy, D-chiprime
+
+@@ 6.18 | χ' ≤ 2Δ − 1 konstruktivně
+Z: Dokažte $\chi'(G)\le2\Delta(G)-1$ pro grafy s hranou. Popište algoritmus.
+H: Hladové barvení hran.
+S:
+**Algoritmus.** Seřaďte hrany $e_1,\dots,e_m$. Postupně dejte $e_i$ nejmenší barvu z $\{1,\dots,2\Delta-1\}$, kterou nemá žádná dříve obarvená sousední hrana.
+
+**Korektnost.** Hrana $uv$ sousedí nejvýše s $(\deg u-1)+(\deg v-1)\le2\Delta-2$ hranami. Z $2\Delta-1$ barev je tedy vždy aspoň jedna volná. Sousední hrany dostanou různé barvy. $\qquad\blacksquare$
+U: D-chiprime
+
+@@ 6.19 | Izochromatické grafy
+Z: Najděte všechny grafy s $\chi=\chi'$ mezi a) úplnými, b) bipartitními grafy.
+H: Použijte 6.15 a Königovu větu.
+S:
+**a)** $\chi(K_n)=n$. Podle 6.15 je $\chi'=n-1$ pro sudé a $n$ pro liché $n\ge3$. Pro $n=1$ je $\chi=1$, $\chi'=0$. **Vyhovují $K_n$ s lichým $n\ge3$.**
+
+**b)** Bipartitní graf bez hran má $\chi\le1$ a $\chi'=0$. S hranou je $\chi=2$ a podle Königa $\chi'=\Delta$. **Vyhovují bipartitní grafy s $\Delta=2$**, tj. disjunktní sjednocení cest a sudých kružnic, kde aspoň jedna komponenta má aspoň 3 vrcholy. (Prázdný graf bez vrcholů triviálně.)
+U: V6.20, T6.2
+
+@@ 6.20 | χ'(G □ K₂) = Δ(G □ K₂)
+Z: Pomocí Vizingovy věty dokažte $\chi'(G\square K_2)=\Delta(G\square K_2)$.
+H: Obě kopie obarvěte stejně; spojovací hraně zbude chybějící barva.
+S:
+$\Delta(G\square K_2)=\Delta(G)+1=:d$, takže $\chi'\ge d$.
+
+Podle Vizinga (V6.18) lze $G$ hranově obarvit $\Delta(G)+1=d$ barvami. Obě kopie obarvíme **stejně**. U vrcholu $v$ je použito nejvýše $\Delta(G)$ barev, některá barva $c_v$ tedy chybí, a to u $(v,1)$ i $(v,2)$. Spojovací hraně $(v,1)(v,2)$ dáme $c_v$. Spojovací hrany spolu nesousedí, obarvení je vlastní a používá $d$ barev. $\qquad\blacksquare$
+U: V6.18, D-souciny
+
+@@ 6.21 | Vrcholy maximálního stupně tvoří les
+Z: Nechť vrcholy stupně $\Delta$ indukují les. Dokažte $\chi'(G)=\Delta$.
+H: Indukce podle hran a Vizingův vějíř se středem v listu toho lesa (Fournier).
+S:
+$\chi'\ge\Delta$ vždy. Dokážeme: každý graf s maximálním stupněm **nejvýše** $\Delta$, jehož vrcholy stupně $\Delta$ indukují les, má hranové $\Delta$-obarvení. Indukcí podle počtu hran.
+
+Není-li vrchol stupně $\Delta$, stačí Vizing ($\le(\Delta-1)+1$ barev). Jinak les $F$ na vrcholech stupně $\Delta$ má vrchol $u$ s $\deg_F u\le1$. Zvolme hranu $uv_0$: je-li $\deg_F u=1$, nechť $v_0$ je ten soused v $F$. Potom **všichni ostatní sousedé $u$ mají stupeň $<\Delta$**.
+
+Graf $G-uv_0$ podmínku stále splňuje, podle IP ho obarvíme $\Delta$ barvami. Teď:
+- u $u$ chybí barva (má v $G-uv_0$ stupeň $\le\Delta-1$),
+- u $v_0$ chybí barva (totéž),
+- u každého jiného souseda $u$ chybí barva (stupeň $<\Delta$).
+
+To jsou přesně předpoklady lemmatu o vějíři (tlačítko pod řešením), které hranu $uv_0$ dobarví bez nové barvy. $\qquad\blacksquare$
+U: LV, V6.18
+P: Nejtěžší příklad z 6. kapitoly. Lemma o vějíři umějte odříkat celé, bez něj důkaz nestojí.
+
+@@ 6.22 | Regulární grafy a 1-faktorizace
+Z: Dokažte: pro regulární $G$ je $\chi'=\Delta$ právě tehdy, když lze $E(G)$ rozložit na $\Delta$ perfektních párování.
+H: Barevná třída = párování.
+S:
+Nechť $G$ je $r$-regulární, $r=\Delta$.
+
+**(⇒)** V $r$-obarvení má každý vrchol $r$ hran různých barev, tedy od každé barvy právě jednu. Každá barevná třída je perfektní párování.
+
+**(⇐)** Rozklad na $r$ perfektních párování dává $r$-obarvení, takže $\chi'\le r$, a vždy $\chi'\ge r$. $\qquad\blacksquare$
+U: D-chiprime, D-parovani
+
+@@ 6.23 | Regulární graf lichého řádu
+Z: Dokažte, že neprázdný regulární graf s lichým počtem vrcholů má $\chi'=\Delta+1$.
+H: Perfektní párování v lichém grafu neexistuje.
+S:
+Kdyby $\chi'=\Delta$, rozložil by se podle 6.22 na perfektní párování ($\Delta\ge1$, graf je neprázdný). Graf s lichým počtem vrcholů perfektní párování nemá. Tedy $\chi'\ne\Delta$ a podle Vizinga $\chi'=\Delta+1$. $\qquad\blacksquare$
+U: V6.18
+
+@@ 6.24 | Regulární graf s artikulací
+Z: Dokažte: regulární graf s artikulací má $\chi'>\Delta$.
+H: Lichá komponenta $G-v$ „spolkne“ všechny barvy u $v$.
+S:
+Sporem nechť $G$ je $r$-regulární s $\chi'=r$, $v$ artikulace. Barevné třídy jsou perfektní párování $M_1,\dots,M_r$ (6.22). Komponenta $K$ obsahující $v$ má tedy sudý počet vrcholů, takže $K-v$ má lichý počet. $K-v$ má aspoň dvě komponenty a aspoň jedna z nich, $C$, je lichá.
+
+Protože $|C|$ je liché, každé $M_i$ spojuje některý vrchol $C$ ven z $C$, a ven vede cesta jen přes $v$. Tedy **všech $r$ barev** u $v$ vede do $C$. Vrchol $v$ má jen $r$ hran, takže do ostatních komponent $K-v$ z něj nevede žádná. To je spor se souvislostí $K$. $\qquad\blacksquare$
+U: D-art, D-chiprime
+
+@@ 6.25 | Přeplněný graf
+Z: Nechť $|V|=2m+1$ a $|E|>m\Delta$. Dokažte $\chi'>\Delta$.
+H: Velikost párování.
+S:
+Párování má nejvýše $m$ hran (lichý počet vrcholů). $\Delta$ barevných tříd by tedy pokrylo nejvýše $m\Delta<|E|$ hran. $\Delta$ barev nestačí. $\qquad\blacksquare$
+U: D-chiprime
+
+@@ 6.26 | Vymazání méně než k/2 hran
+Z: $G$ vznikne z $k$-regulárního grafu na $2m+1$ vrcholech vymazáním méně než $k/2$ hran. Dokažte $\chi'>\Delta$.
+H: Ověřte $\Delta(G)=k$ a použijte 6.25.
+S:
+Nechť je vymazáno $t<k/2$ hran. Ty se dotýkají nejvýše $2t\le k-1$ vrcholů, ale graf má $2m+1\ge k+1$ vrcholů. Některý vrchol si tedy stupeň $k$ ponechal, $\Delta(G)=k$. Dále
+$$|E(G)|=\frac{k(2m+1)}{2}-t=km+\Big(\frac k2-t\Big)>km=m\Delta.$$
+Podle 6.25 je $\chi'>\Delta$. $\qquad\blacksquare$
+U: V1.1, D-chiprime
+
+@@ 6.27 | Podrozdělení hrany regulárního grafu
+Z: $G$ vznikne podrozdělením jedné hrany $k$-regulárního grafu na $2m$ vrcholech, $k\ge2$. Dokažte $\chi'>\Delta$.
+H: Opět 6.25.
+S:
+$G$ má $2m+1$ vrcholů, $\Delta=k$ (nový vrchol má stupeň $2\le k$) a
+$$|E(G)|=km+1>km=m\Delta.$$
+Podle 6.25 je $\chi'>\Delta$. $\qquad\blacksquare$
+U: D-podrozdeleni, D-chiprime
+
+@@ 6.28 | Seznamové číslo stromu
+Z: Dokažte $\chi_\ell(T)=2$ pro strom s alespoň dvěma vrcholy.
+H: Indukce přes list.
+S:
+**Dolní odhad.** $\chi_\ell\ge\chi=2$ (V6.21).
+
+**Horní odhad** indukcí: strom se seznamy velikosti $\ge2$ lze obarvit. Pro jeden vrchol zřejmé. Jinak nechť $\ell$ je list se sousedem $p$. $T-\ell$ obarvíme podle IP. V $L(\ell)$ jsou aspoň dvě barvy, zakázaná je jen $c(p)$. Zbývá volná. $\qquad\blacksquare$
+U: V6.21, L2.1
+
+@@ 6.29 | Seznamový chromatický index
+Z: Pro neprázdný $G$ dokažte hladovým algoritmem $\chi'_\ell(G)\le2\Delta-1$.
+H: Jako 6.18, jen ze seznamů.
+S:
+Nechť má každá hrana seznam $L(e)$, $|L(e)|\ge2\Delta-1$. Hrany procházíme v libovolném pořadí a hraně $e$ dáme barvu z $L(e)$, kterou nemá žádná dříve obarvená sousední hrana. Sousedních hran je nejvýše $2\Delta-2<|L(e)|$, volná barva vždy existuje. $\qquad\blacksquare$
+U: D-list
+
+@@ 6.30 | Totální chromatické číslo K_n a C_n
+Z: Určete $\chi''(K_n)$ a $\chi''(C_n)$ pro $n\ge3$.
+H: $K_n$: podle parity. $C_n$: cyklická posloupnost vrchol, hrana, vrchol, …
+S:
+**Odpověď:** $\chi''(K_n)=n$ pro liché a $n+1$ pro sudé $n$. $\chi''(C_n)=3$ pro $3\mid n$, jinak $4$.
+
+**$K_n$, $n$ liché.** Dolní mez $\Delta+1=n$. Vrcholy $\mathbb Z_n$, vrchol $i$ dostane barvu $2i$, hrana $ij$ barvu $i+j$. Vrcholy mají různé barvy (2 je invertibilní), hrany u $i$ mají různé $i+j$ a žádná nemá $2i$, protože $j\ne i$.
+
+**$K_n$, $n$ sudé.** $K_n\subseteq K_{n+1}$, takže $\chi''\le n+1$. Kdyby stačilo $n$ barev: prvků je $n+\binom n2=\frac{n(n+1)}{2}$. Jedna barva obsahuje nejvýše jeden vrchol a párování na zbytku: s vrcholem nejvýše $1+\frac{n-2}{2}=\frac n2$ prvků, bez něj také $\le\frac n2$. $n$ barev pokryje nejvýše $\frac{n^2}{2}<\frac{n(n+1)}{2}$. Spor.
+
+**$C_n$.** Seřaďme prvky $v_1,e_1,v_2,e_2,\dots,v_n,e_n$ cyklicky ($2n$ prvků). Dva prvky sousedí nebo incidují právě tehdy, když je jejich cyklická vzdálenost 1 nebo 2. Potřebujeme tedy, aby každé tři po sobě jdoucí měly různé barvy.
+- Se 3 barvami musí být posloupnost periodická s periodou 3, to jde právě když $3\mid 2n$, tj. $3\mid n$.
+- Jinak 4 barvy: $2n\ge6$ sudé lze psát jako $3a+4b$. Řadíme bloky $123$ a $1234$; libovolné tři po sobě jdoucí jsou různé i přes hranice bloků. $\qquad\blacksquare$
+U: D-total
+
+@@ 6.31 | χ'' ≤ χ + χ'
+Z: Dokažte $\chi''(G)\le\chi(G)+\chi'(G)$.
+H: Disjunktní palety.
+S:
+Obarvěme vrcholy $\chi$ barvami a hrany $\chi'$ barvami z jiné, disjunktní palety. Sousední vrcholy se liší, sousední hrany se liší a vrchol má vždy jinou barvu než incidentní hrana (jiné palety). Je to totální obarvení s $\chi+\chi'$ barvami. $\qquad\blacksquare$
+U: D-total
+
+@@ 6.32 | Rovnost χ'' = χ + χ'
+Z: Najděte souvislý graf s $\chi''=\chi+\chi'$.
+H: Nejmenší netriviální graf.
+S:
+$G=K_2$: $\chi=2$, $\chi'=1$, a $\chi''=3$, protože oba vrcholy i hrana se musí navzájem lišit. $\qquad\blacksquare$
+U: D-total
+
+@@ 7.1 | Planární úplné bipartitní grafy
+Z: Určete $r,s$, pro která je $K_{r,s}$ planární.
+H: $K_{3,3}$ je hranice.
+S:
+**Odpověď:** právě když $\min\{r,s\}\le2$.
+
+$\min=1$: hvězda je strom. $\min=2$: dva vrcholy partie dáme na osu $y$ nad a pod počátek, ostatní na osu $x$ a spojíme úsečkami, nic se nekříží. Pro $r,s\ge3$ graf obsahuje $K_{3,3}$, který planární není (D7.6). $\qquad\blacksquare$
+U: D7.6
+
+@@ 7.2 | Neexistuje planární 6-souvislý graf
+Z: Dokažte, že neexistuje planární 6-souvislý graf.
+H: Planární graf má vrchol stupně $\le5$.
+S:
+6-souvislý graf má $\delta\ge\kappa\ge6$ (V3.1). Každý planární graf má ale vrchol stupně nejvýše 5 (D7.7). Spor. $\qquad\blacksquare$
+U: D7.7, V3.1
+
+@@ 7.3 | k-regulární rovinný graf s 8 stěnami
+Z: Souvislý $k$-regulární rovinný graf má 8 stěn. Jaké je $k$?
+H: Euler dá $n(k-2)=12$. Řešení není jediné.
+S:
+**Odpověď:** $k=3$ (12 vrcholů) **nebo** $k=4$ (6 vrcholů).
+
+Z $n-m+8=2$ je $m=n+6$, z regularity $m=\frac{kn}{2}$. Tedy $n(k-2)=12$. Možnosti $(k,n)$: $(3,12),(4,6),(5,4),(6,3),(8,2),(14,1)$. V jednoduchém grafu musí být $k\le n-1$, vyhovují jen první dvě. Obě se realizují:
+- $k=3$: šestiboký hranol $C_6\square K_2$ (12 vrcholů, 18 hran),
+- $k=4$: osmistěn (6 vrcholů, 12 hran). $\qquad\blacksquare$
+U: V7.3, V1.1
+P: Zadání vypadá, že má jedinou odpověď, ale má dvě. Uveďte obě i s příklady.
+
+@@ 7.4 | Planární 5-souvislý graf
+Z: Dokažte, že planární 5-souvislý graf má alespoň 12 vrcholů.
+H: $\delta\ge5$ a $m\le3n-6$.
+S:
+Z V3.1 je $\delta\ge\kappa\ge5$. Proto $5n\le2m$. Z planarity $2m\le6n-12$ (D7.5). Dohromady $5n\le6n-12$, tedy $n\ge12$. $\qquad\blacksquare$
+
+Mez je ostrá: dvacetistěn.
+U: D7.5, V3.1
+
+@@ 7.5 | Planární regulární grafy
+Z: Pro jaké $r$ existuje planární $r$-regulární graf?
+H: $r\le5$ a příklad pro každé.
+S:
+**Odpověď:** $r\in\{0,1,2,3,4,5\}$.
+
+Planární graf má vrchol stupně $\le5$ (D7.7), takže $r\le5$. Příklady: $r=0$: $K_1$; $1$: $K_2$; $2$: $C_3$; $3$: $K_4$; $4$: osmistěn; $5$: dvacetistěn. $\qquad\blacksquare$
+U: D7.7, V7.8
+
+@@ 7.6 | Planární hyperkrychle
+Z: Pro která $k$ je $Q_k$ planární?
+H: $Q_4$ porušuje $m\le2n-4$.
+S:
+**Odpověď:** pro $k\le3$.
+
+$Q_1=K_2$, $Q_2=C_4$, $Q_3$ (krychle) lze nakreslit rovinně jako dva vnořené čtverce. $Q_4$ je bipartitní (bez trojúhelníku), má $n=16$ a $m=32>2\cdot16-4=28$, podle D7.5(ii) není planární. Pro $k\ge4$ obsahuje $Q_k$ podgraf $Q_4$. $\qquad\blacksquare$
+U: D7.5, D-krychle
+
+@@ 7.7 | G nebo doplněk neplanární pro n ≥ 11
+Z: Dokažte: je-li $|V|\ge11$, pak $G$ nebo $\overline G$ není planární.
+H: Součet hran.
+S:
+Sporem: jsou-li oba planární, pak
+$$\binom n2=|E(G)|+|E(\overline G)|\le2(3n-6),$$
+tedy $n^2-13n+24\le0$. Kořeny jsou $\frac{13\pm\sqrt{73}}{2}$, větší je $\approx10{,}77$. Pro $n\ge11$ nerovnost neplatí. $\qquad\blacksquare$
+U: D7.5, D-komplement
+
+@@ 7.8 | Hrany planárního bipartitního grafu
+Z: $G[X,Y]$ je planární bipartitní, $|X|,|Y|\ge2$. Dokažte $|E|\le2(|X|+|Y|-2)$.
+H: D7.5(ii).
+S:
+$n=|X|+|Y|\ge4\ge3$ a bipartitní graf nemá trojúhelník, takže podle D7.5(ii) je $m\le2n-4$. $\qquad\blacksquare$
+
+**Jádro D7.5(ii):** pro souvislý rovinný graf s kružnicí má každá stěna aspoň 4 hrany, $4f\le2m$, a z Eulera $m\le2n-4$. Je-li graf les, je $m\le n-1\le 2n-4$ pro $n\ge3$.
+U: D7.5, V7.3
+
+@@ 7.9 | Kdy je C_n² planární
+Z: Pro která $n\ge3$ je graf $C_n^2$ planární?
+H: Sudá $n$: antiprizma. Lichá: krátké tětivy se musí střídat uvnitř a vně.
+S:
+**Odpověď:** pro $n=3$ a pro všechna sudá $n$.
+
+**Planární případy.** $C_3^2=K_3$, $C_4^2=K_4$. Pro $n=2k\ge6$: liché vrcholy tvoří vnitřní $k$-úhelník, sudé vnější (hrany vzdálenosti 2), hrany vzdálenosti 1 tvoří cik-cak pás mezi nimi. Je to graf antiprizmy, nakreslený bez křížení.
+
+**Lichá $n\ge5$ neplanární.** Sporem. V rovinném nakreslení je $C=v_0v_1\dots v_{n-1}$ jednoduchá uzavřená křivka. Každá tětiva $t_i=v_{i-1}v_{i+1}$ (indexy mod $n$) leží celá uvnitř, nebo vně (Jordan). Konce tětiv $t_i$ a $t_{i+1}$, tj. $v_{i-1},v_i,v_{i+1},v_{i+2}$, se na $C$ střídají, takže na stejné straně by se $t_i,t_{i+1}$ křížily. Strany se tedy střídají pro $t_0,t_1,\dots,t_{n-1},t_0$. Střídání na cyklu liché délky není možné. $\qquad\blacksquare$
+U: V7.1, D-mocnina
+
+@@ 7.10 | δ planárního bipartitního grafu
+Z: Platí, že planární bipartitní graf má $\delta\le3$?
+H: $m\le2n-4$.
+S:
+**Ano.** Pro $n\le2$ zřejmé. Pro $n\ge3$: kdyby $\delta\ge4$, pak $m\ge2n$, ale podle D7.5(ii) je $m\le2n-4$. Spor. $\qquad\blacksquare$
+U: D7.5, V1.1
+
+@@ 7.11 | Planarita hranového grafu
+Z: Je pravda, že je-li $G$ planární, je i $L(G)$ planární?
+H: Hvězda.
+S:
+**Ne.** $K_{1,5}$ je planární (strom), ale $L(K_{1,5})=K_5$, který planární není (V7.2). $\qquad\blacksquare$
+U: V7.2, D-hranovy
+
+@@ 7.12 | Eulerova rovnost pro triangulace
+Z: Nechť $G$ je triangulace a $n_i$ počet vrcholů stupně $i$. Dokažte $\sum_{i=2}^{\Delta}(6-i)n_i=12$.
+H: $m=3n-6$.
+S:
+Pro triangulaci platí $m=3n-6$ (D7.5(i)). Dále $\sum n_i=n$ a $\sum in_i=2m$. Proto
+$$\sum(6-i)n_i=6n-2m=6n-6n+12=12.\qquad\blacksquare$$
+U: D7.5, V1.1
+
+@@ 7.13 | Tři disjunktní kostry
+Z: Souvislý graf s $n\ge6$ vrcholy má tři kostry takové, že každá hrana patří právě do jedné. Dokažte, že není planární.
+H: Spočítejte hrany.
+S:
+Hrany jsou rozloženy do tří koster, takže $m=3(n-1)=3n-3>3n-6$. Podle D7.5(i) graf není planární. $\qquad\blacksquare$
+U: D7.5, D-kostra
+
+@@ 7.14 | Čtyři tvrzení o planaritě
+Z: Dokažte nebo vyvraťte: a) Neplanární graf obsahuje vlastní neplanární podgraf. b) Neobsahuje-li $G$ podgraf $K_5$ nebo $K_{3,3}$, je planární. c) Je-li $m\le3n-6$, je $G$ planární. d) Má-li $G$ trojúhelník a neobsahuje podrozdělení $K_5$, je planární.
+H: Všechna čtyři jsou nepravdivá.
+S:
+**a) Neplatí:** $K_5$ je neplanární, ale $K_5-e$ je planární, tedy i každý vlastní podgraf.
+
+**b) Neplatí:** podrozdělení $K_5$ (podrozdělte jednu hranu) neobsahuje $K_5$ ani $K_{3,3}$ jako podgraf, a přitom je neplanární (V7.9).
+
+**c) Neplatí:** $K_{3,3}$ má $9\le3\cdot6-6=12$ hran a planární není.
+
+**d) Neplatí:** $G=K_{3,3}+a_1a_2$ (přidaná hrana uvnitř jedné partie) má trojúhelník $a_1a_2b_1$. Podrozdělení $K_5$ potřebuje pět vrcholů stupně $\ge4$, ale $G$ má takové jen dva. Přitom $G\supseteq K_{3,3}$ není planární. $\qquad\blacksquare$
+U: V7.9, V7.2, D7.6
+
+@@ 7.15 | Libovolná stěna jako vnější
+Z: $G$ je rovinný graf a $f$ jeho stěna. Dokažte, že existuje vnoření, v němž $f$ je vnější stěnou.
+H: Stereografická projekce.
+S:
+Stereografickou projekcí přeneseme nakreslení na sféru. Je to homeomorfismus roviny na sféru bez jednoho bodu (severního pólu), takže se hrany nekříží a stěny se zachovají; vnější stěna obsahuje pól.
+
+Sféru otočíme tak, aby severní pól ležel uvnitř stěny odpovídající $f$. Pól neleží na žádném vrcholu ani hraně. Zpětnou projekcí dostaneme rovinné nakreslení téhož grafu, ve kterém je $f$ (obsahuje pól, tedy „nekonečno“) neomezená stěna. $\qquad\blacksquare$
+U: V7.1
+
+@@ 7.16 | Průměrný stupeň planárního grafu
+Z: Dokažte, že průměrný stupeň planárního grafu je menší než 6.
+H: $m\le3n-6$.
+S:
+Pro $n\le2$ je stupeň nejvýše 1. Pro $n\ge3$ je podle D7.5
+$$\frac{2m}{n}\le\frac{6n-12}{n}=6-\frac{12}{n}<6.\qquad\blacksquare$$
+U: D7.5, V1.1
+
+@@ 7.17 | Čtyři vrcholy stupně nejvýše 5
+Z: Dokažte, že planární graf obsahuje alespoň 4 vrcholy stupně nejvýše 5.
+H: Doplňte na triangulaci a použijte $\sum(6-d)=12$.
+S:
+Předpokládáme $n\ge4$ (jinak graf 4 vrcholy nemá). Přidávejme hrany, dokud je graf planární. Dostaneme rovinnou triangulaci $G^*$; stupně jen rostou, takže stačí tvrzení pro $G^*$.
+
+V triangulaci s $n\ge4$ je $\delta\ge3$. Podle 7.12
+$$\sum_{v}(6-\deg v)=12.$$
+Kladně přispívají jen vrcholy stupně $\le5$, a každý nejvýše $6-3=3$. Takových vrcholů je proto alespoň $12/3=4$. $\qquad\blacksquare$
+U: D7.5, V1.1
+P: Zadání potřebuje $n\ge4$.

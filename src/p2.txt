@@ -1,0 +1,193 @@
+@@ 2.1 | Stromy na 4, 5 a 6 vrcholech
+Z: Najděte všechny stromy na množině $\{a,b,c,d\}$ a všechny neizomorfní stromy na 5 a na 6 vrcholech.
+H: Třiďte podle posloupnosti stupňů (součet $2n-2$).
+S:
+**Na $\{a,b,c,d\}$: 16 stromů.** Buď hvězda (4 volby středu), nebo cesta $P_4$ ($4!/2=12$ pořadí). Souhlasí s Cayleyho vzorcem $n^{n-2}=16$.
+
+**5 vrcholů: 3 stromy.** Stupně (součet 8):
+- $(2,2,2,1,1)$: cesta $P_5$,
+- $(3,2,1,1,1)$: hvězda $K_{1,3}$ s jednou prodlouženou hranou,
+- $(4,1,1,1,1)$: hvězda $K_{1,4}$.
+
+**6 vrcholů: 6 stromů.** Stupně (součet 10):
+- $(2,2,2,2,1,1)$: $P_6$,
+- $(5,1,1,1,1,1)$: $K_{1,5}$,
+- $(4,2,1,1,1,1)$: $K_{1,4}$ s jednou prodlouženou hranou,
+- $(3,3,1,1,1,1)$: dvojhvězda (dva sousední vrcholy, každý se dvěma listy),
+- $(3,2,2,1,1,1)$: **dva** stromy. Z vrcholu stupně 3 vedou tři větve s celkem 5 vrcholy, délky buď $(3,1,1)$, nebo $(2,2,1)$.
+U: D-strom, V2.2
+P: U posloupnosti $(3,2,2,1,1,1)$ se snadno zapomene druhý strom.
+
+@@ 2.2 | |V| = |E| + 1 a bez kružnic
+Z: Dokažte: graf bez kružnic s $|V|=|E|+1$ je strom.
+H: Spočítejte hrany lesa po komponentách.
+S:
+Graf je les s komponentami $T_1,\dots,T_c$. Každá je strom, takže podle V2.2(v) je $|E(T_i)|=|V(T_i)|-1$. Sečtením $|E|=|V|-c$. Z předpokladu $|E|=|V|-1$ plyne $c=1$, graf je souvislý, tedy strom. $\qquad\blacksquare$
+U: V2.2
+P: Pozor: V2.2(v) předpokládá souvislost, tady ji máte teprve dokázat.
+
+@@ 2.3 | Graf s l komponentami má aspoň n − l hran
+Z: Dokažte, že graf na $n$ vrcholech s $l$ komponentami má alespoň $n-l$ hran.
+H: Kostra každé komponenty.
+S:
+Nechť komponenty mají $n_1,\dots,n_l$ vrcholů. Komponenta je souvislá, má tedy kostru (V2.3) a ta má $n_i-1$ hran (V2.2). Proto
+$$|E|\ge\sum_{i=1}^{l}(n_i-1)=n-l.\qquad\blacksquare$$
+U: V2.3, V2.2
+
+@@ 2.4 | Strom plus hrana
+Z: Nechť $T$ je strom a $uv\notin E(T)$, $u\ne v$. Dokažte, že $T+uv$ obsahuje právě jednu kružnici.
+H: Jednoznačnost cesty.
+S:
+**Existence.** Ve $T$ existuje cesta $P$ z $u$ do $v$ délky $\ge2$. $P+uv$ je kružnice.
+
+**Jednoznačnost.** Každá kružnice $C$ v $T+uv$ musí obsahovat hranu $uv$, protože $T$ kružnice nemá. $C-uv$ je cesta z $u$ do $v$ ve $T$, a ta je podle V2.2(ii) jediná. Tedy $C=P+uv$. $\qquad\blacksquare$
+U: V2.2
+
+@@ 2.5 | Vrchol stupně k dává k listů
+Z: Dokažte: má-li strom vrchol stupně $k$, má alespoň $k$ listů.
+H: Z každé hrany u $v$ prodlužujte cestu až do listu.
+S:
+Nechť $\deg v=k$ a $u_1,\dots,u_k$ jsou sousedé $v$. Pro každé $i$ vezměme nejdelší cestu začínající $v,u_i,\dots$ a její konec $\ell_i$. Konec je list: kdyby měl dalšího souseda, buď by šla cesta prodloužit, nebo by vznikla kružnice.
+
+Listy jsou různé: $T-v$ má podle 2.10 $k$ komponent a $\ell_i$ leží v komponentě s $u_i$. $\qquad\blacksquare$
+
+**Alternativa počítáním:** podle 2.8 je $p_1=2+\sum_{i\ge3}(i-2)p_i\ge 2+(k-2)=k$ pro $k\ge2$.
+U: V2.2, L2.1
+
+@@ 2.6 | Hrany lesa
+Z: Les má 2020 vrcholů a 7 komponent. Kolik má hran?
+H: $|E|=|V|-c$.
+S:
+**Odpověď:** $2013$.
+
+Komponenta $T_i$ je strom s $|E(T_i)|=|V(T_i)|-1$. Sečtením přes 7 komponent $|E|=2020-7=2013$.
+U: V2.2
+
+@@ 2.7 | Komponenty lesa
+Z: Kolik komponent má les s 5085 vrcholy a 4998 hranami?
+H: $c=|V|-|E|$.
+S:
+**Odpověď:** $87$.
+
+Pro les platí $|E|=|V|-c$ (součet $|E(T_i)|=|V(T_i)|-1$ přes komponenty), tedy $c=5085-4998=87$.
+U: V2.2
+
+@@ 2.8 | Počet listů stromu
+Z: Nechť $p_i$ je počet vrcholů stupně $i$ ve stromu s $n\ge2$ vrcholy. Dokažte $p_1-\sum_{i=3}^{n-1}(i-2)p_i=2$.
+H: Spočítejte $\sum p_i$ a $\sum ip_i$.
+S:
+Strom je souvislý a $n\ge2$, takže $p_0=0$ a $\sum_{i=1}^{n-1}p_i=n$. Podle V1.1 a V2.2(v) je $\sum_{i=1}^{n-1}ip_i=2(n-1)$. Proto
+$$\sum_{i=1}^{n-1}(i-2)p_i=(2n-2)-2n=-2.$$
+Člen pro $i=1$ je $-p_1$, pro $i=2$ nula, odtud $p_1-\sum_{i\ge3}(i-2)p_i=2$. $\qquad\blacksquare$
+U: V1.1, V2.2
+
+@@ 2.9 | Posloupnost stupňů stromu
+Z: Dokažte: jsou-li $d_1,\dots,d_n$ kladná celá čísla se součtem $2n-2$, existuje strom s touto posloupností stupňů.
+H: Indukce: existuje člen 1 i člen $\ge2$.
+S:
+Indukcí podle $n\ge2$. Pro $n=2$ je $d_1=d_2=1$, strom $K_2$.
+
+Nechť $n\ge3$. Průměr $\frac{2n-2}{n}<2$, takže některé $d_i=1$. Kdyby byly všechny rovny 1, byl by součet $n<2n-2$, takže některé $d_j\ge2$. Vypusťme $d_i$ a zmenšeme $d_j$ o 1. Dostaneme $n-1$ kladných čísel se součtem
+$$2n-2-2=2(n-1)-2.$$
+Podle indukčního předpokladu k nim existuje strom $T'$. Přidáním listu k vrcholu s upraveným stupněm $d_j-1$ vznikne strom s danými stupni. $\qquad\blacksquare$
+U: V2.2
+
+@@ 2.10 | Strom a komponenty G − v
+Z: Dokažte: $G$ je strom právě tehdy, když pro každý vrchol $v$ má $G-v$ právě $\deg v$ komponent.
+H: (⇒) sousedé padnou do různých komponent. (⇐) nutná souvislost!
+S:
+**Předpoklad:** $G$ musí být souvislý. Bez něj (⇐) neplatí: pro $G=C_3\cup C_3$ má $G-v$ dvě komponenty a $\deg v=2$.
+
+**(⇒)** $G$ strom. Každá komponenta $G-v$ obsahuje souseda $v$ (ze souvislosti $G$). Dva sousedé $a,b$ nemohou být v téže komponentě, jinak cesta $a\to b$ v $G-v$ s hranami $va,vb$ dá kružnici. Komponent je tedy právě $\deg v$.
+
+**(⇐)** $G$ souvislý s uvedenou vlastností. Kdyby měl kružnici a $v$ na ní, dva sousedé $v$ z kružnice by v $G-v$ souviseli. Protože každá komponenta $G-v$ obsahuje souseda $v$, bylo by komponent nejvýše $\deg v-1$. Spor. $G$ je souvislý a acyklický. $\qquad\blacksquare$
+U: D-strom, V2.2
+P: **Zadání je bez předpokladu souvislosti nepravdivé.** Upozorněte na to zkoušejícího a uveďte protipříklad.
+
+@@ 2.11 | Jediná minimální kostra
+Z: Najděte hranově ohodnocený graf s jedinou minimální kostrou.
+H: Různé váhy.
+S:
+Trojúhelník s váhami $1,2,3$. Kostry mají váhy $3$, $4$, $5$, minimální je jediná (hrany s váhami 1 a 2).
+
+**Obecně:** jsou-li všechny váhy různé, je minimální kostra jediná. Kdyby byly dvě, $T_1\ne T_2$, vezměme nejlehčí hranu $e$ z $E(T_1)\triangle E(T_2)$, nechť $e\in T_1$. $T_2+e$ má kružnici, na ní hranu $f\notin T_1$, a $w(f)>w(e)$. Pak $T_2+e-f$ je lehčí kostra. Spor.
+U: D-kostra, V2.4
+
+@@ 2.12 | Každá hrana v nějaké kostře
+Z: Rozhodněte, zda každá hrana souvislého grafu patří do některé jeho kostry.
+H: Začněte hranou a doplňujte.
+S:
+**Platí.**
+
+Nechť $e$ je hrana a $T$ libovolná kostra (V2.3). Je-li $e\in T$, hotovo. Jinak $T+e$ obsahuje kružnici (V2.2(iv)), která má alespoň 3 hrany. Zvolme na ní $f\ne e$. Graf $T+e-f$ je souvislý (vypustili jsme hranu kružnice) a má $|V|-1$ hran, je to tedy kostra obsahující $e$. $\qquad\blacksquare$
+U: V2.3, V2.2
+
+@@ 2.13 | Dvě hranově disjunktní kostry
+Z: Dokažte, že pro každé $n\ge4$ existuje graf na $n$ vrcholech se dvěma kostrami bez společné hrany.
+H: $K_4$ je sjednocení dvou cest; pak přidávejte vrcholy.
+S:
+Indukcí. Pro $n=4$ vezměme $K_4$ na $a,b,c,d$. Kostry $T_1=\{ab,bc,cd\}$ a $T_2=\{bd,da,ac\}$ jsou hranově disjunktní.
+
+Krok: mějme graf $G_n$ s disjunktními kostrami $T_1,T_2$. Přidejme vrchol $w$ spojený se dvěma různými vrcholy $x,y$. Pak $T_1+wx$ a $T_2+wy$ jsou hranově disjunktní kostry nového grafu (přidání listu zachová stromovost). $\qquad\blacksquare$
+U: D-kostra
+
+@@ 2.14 | Regulární stromy
+Z: Charakterizujte stromy, které jsou regulární.
+H: Strom má list.
+S:
+**Odpověď:** $K_1$ a $K_2$.
+
+Strom s aspoň dvěma vrcholy má list (L2.1), regulární strom je tedy 1-regulární. Souvislý 1-regulární graf je $K_2$. Jednovrcholový strom je 0-regulární. $\qquad\blacksquare$
+U: L2.1, D-reg
+
+@@ 2.15 | Listy stromu se stejnými vnitřními stupni
+Z: Najděte vzorec pro počet listů stromu s $n$ vrcholy, jehož všechny vnitřní vrcholy mají stejný stupeň.
+H: Dvě rovnice pro dvě neznámé.
+S:
+Nechť vnitřní stupeň je $k\ge2$, $p$ počet listů, $q$ počet vnitřních vrcholů. Pak
+$$p+q=n,\qquad p+kq=2n-2.$$
+Odečtením $(k-1)q=n-2$, tedy
+$$q=\frac{n-2}{k-1},\qquad p=n-\frac{n-2}{k-1}=\frac{(k-2)n+2}{k-1}.$$
+Takový strom existuje právě tehdy, když $(k-1)\mid(n-2)$ (pro $n\ge3$): „housenka“ s $q$ vnitřními vrcholy.
+U: V1.1, V2.2
+
+@@ 2.16 | Právě dvě kostry
+Z: Existuje graf s právě dvěma kostrami?
+H: Kružnice délky $\ell$ dá alespoň $\ell$ koster.
+S:
+**Odpověď: neexistuje.**
+
+Nesouvislý graf nemá žádnou kostru, strom právě jednu. Souvislý graf, který není strom, má kružnici $C$ s hranami $e_1,\dots,e_\ell$, $\ell\ge3$. Pro každé $i$ je $C-e_i$ cesta, tedy les, a lze ho rozšířit na kostru $T_i$. Ta neobsahuje $e_i$ (jinak by obsahovala celé $C$), ale obsahuje ostatní $e_j$. Kostry $T_1,\dots,T_\ell$ jsou tedy různé a je jich alespoň 3. $\qquad\blacksquare$
+U: D-kostra
+P: Platí pro (jednoduché) grafy. Multigraf se dvěma rovnoběžnými hranami má právě dvě kostry.
+
+@@ 2.17 | Součin koster
+Z: $T_1$ je kostra $G_1$, $T_2$ kostra $G_2$. Je $T_1\square T_2$ kostrou $G_1\square G_2$? Jak je to s tenzorovým součinem?
+H: Spočítejte hrany.
+S:
+Nechť $n_i=|V(G_i)|$.
+
+**Kartézský součin.** $T_1\square T_2$ je souvislý faktorový podgraf (1.27), ale má
+$$(n_1-1)n_2+n_1(n_2-1)$$
+hran. Od požadovaných $n_1n_2-1$ se liší o $(n_1-1)(n_2-1)$. **Je kostrou právě tehdy, když $n_1=1$ nebo $n_2=1$.**
+
+**Tenzorový součin.** Pro $n_1,n_2\ge2$ jsou $T_1,T_2$ bipartitní. Je-li $c_i$ jejich 2-obarvení, pak na hraně $T_1\times T_2$ se mění obě barvy, takže $c_1(u)+c_2(v)\bmod 2$ se zachovává a nabývá obou hodnot. Součin je nesouvislý. Je-li $n_1=1$, nemá hrany. **Kostrou je jen v triviálním případě $n_1=n_2=1$.**
+U: D-souciny, D-kostra, V2.2
+
+@@ 2.18 | Strom se stromovým doplňkem
+Z: Určete všechny stromy $T$, jejichž doplněk je také strom.
+H: Počet hran.
+S:
+**Odpověď:** $K_1$ a $P_4$.
+
+Oba mají $n-1$ hran a dohromady $\binom n2$: $2(n-1)=\frac{n(n-1)}{2}$, tedy $(n-1)(n-4)=0$. Pro $n=1$: $K_1$. Pro $n=4$ jsou stromy $P_4$ a $K_{1,3}$. Doplněk $P_4$ je $P_4$, doplněk $K_{1,3}$ je $K_3\cup K_1$, což strom není. $\qquad\blacksquare$
+U: V2.2, D-komplement
+
+@@ 2.19 | Strom jako podgraf
+Z: $T$ je strom na $n$ vrcholech a $\delta(G)\ge n-1$. Dokažte, že $T$ je izomorfní s podgrafem $G$.
+H: Indukce odebráním listu.
+S:
+Indukcí podle $n$. Pro $n=1$ zřejmé ($G$ neprázdný).
+
+Nechť $n\ge2$, $\ell$ je list $T$ a $p$ jeho soused. Strom $T-\ell$ má $n-1$ vrcholů a $\delta(G)\ge n-1\ge n-2$, takže existuje vnoření $\varphi:T-\ell\to G$. Vrchol $\varphi(p)$ má alespoň $n-1$ sousedů. Obraz $\varphi$ obsahuje kromě $\varphi(p)$ jen $n-2$ vrcholů, takže existuje soused $w$ mimo obraz. Položme $\varphi(\ell)=w$. $\qquad\blacksquare$
+U: L2.1, D-strom

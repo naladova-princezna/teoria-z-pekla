@@ -1,0 +1,413 @@
+@@ 1.1 | Počet bipartitních grafů
+Z: Kolik různých bipartitních grafů $G[A,B]$ existuje, je-li $|A|=n$, $|B|=m$ a vrcholy rozlišujeme?
+H: Graf je určen množinou hran a hrana smí vést jen mezi $A$ a $B$.
+S:
+**Odpověď:** $2^{nm}$.
+
+Partie $A,B$ jsou pevné, vrcholy označené. Graf $G[A,B]$ je jednoznačně určen množinou hran $E\subseteq\{ab : a\in A,\ b\in B\}$ a naopak každá taková podmnožina dává bipartitní graf. Množina všech možných hran má $nm$ prvků, má tedy $2^{nm}$ podmnožin.
+U: D-bip
+
+@@ 1.2 | Šest vrcholů stupně 3 a 12 hran
+Z: Uveďte nejmenší (co do počtu vrcholů) příklad grafu, který má šest vrcholů stupně 3, ostatní vrcholy stupně nejvýše 2 a celkem 12 hran.
+H: Princip sudosti dá dolní odhad počtu vrcholů, potom stačí graf zkonstruovat.
+S:
+**Odpověď:** nejmenší počet vrcholů je $9$.
+
+**Dolní odhad.** Podle V1.1 je $\sum \deg v = 24$. Šest vrcholů stupně 3 dává $18$, na ostatní zbývá $6$. Každý z ostatních má stupeň nejvýše 2, jsou tedy alespoň tři. Graf má alespoň $9$ vrcholů.
+
+**Konstrukce.** Vezměme $K_{3,3}$ (6 vrcholů stupně 3, 9 hran) a tři jeho hrany podrozdělme, každou jedním novým vrcholem. Stupně původních vrcholů se nezmění, nové tři vrcholy mají stupeň 2 a počet hran je $9+3=12$.
+U: V1.1
+P: Nestačí ukázat graf. „Nejmenší“ vyžaduje i důkaz, že na 8 vrcholech to nejde.
+
+@@ 1.3 | 9 vrcholů stupňů 5 a 6
+Z: Graf $G$ má 9 vrcholů, každý stupně 5 nebo 6. Dokažte, že má alespoň 5 vrcholů stupně 6 nebo alespoň 6 vrcholů stupně 5.
+H: Počet vrcholů lichého stupně je sudý. Sporem.
+S:
+Nechť $a$ je počet vrcholů stupně 5 a $b$ počet vrcholů stupně 6, $a+b=9$.
+
+Sporem: nechť $b\le 4$ a zároveň $a\le 5$. Z $a+b=9$ plyne $a=5$, $b=4$. Potom má graf lichý počet (pět) vrcholů lichého stupně, což je ve sporu s důsledkem V1.1 (počet vrcholů lichého stupně je sudý). Tedy $b\ge 5$ nebo $a\ge 6$. $\qquad\blacksquare$
+U: V1.1
+
+@@ 1.4 | Neizomorfní grafy se stejnými stupni
+Z: Najděte nejmenší (co do počtu vrcholů) dva neizomorfní souvislé grafy se stejnou posloupností stupňů.
+H: Na 4 vrcholech to nejde, na 5 už ano.
+S:
+**Odpověď:** 5 vrcholů, posloupnost $(3,2,2,2,1)$.
+
+**Méně než 5 vrcholů nestačí.** Pro $n\le 3$ je to zřejmé. Pro $n=4$ je souvislých grafů (až na izomorfismus) šest a jejich posloupnosti stupňů jsou navzájem různé: $P_4$: $(2,2,1,1)$, $K_{1,3}$: $(3,1,1,1)$, $C_4$: $(2,2,2,2)$, trojúhelník s přívěskem: $(3,2,2,1)$, $K_4-e$: $(3,3,2,2)$, $K_4$: $(3,3,3,3)$.
+
+**Příklad na 5 vrcholech.**
+- $G_1$: kružnice $C_4$ s jednou visící hranou.
+- $G_2$: trojúhelník, na jehož jeden vrchol je napojena cesta délky 2.
+
+Oba mají stupně $(3,2,2,2,1)$. Izomorfní nejsou, protože $G_2$ obsahuje trojúhelník a $G_1$ ne.
+U: D-izo
+
+@@ 1.5 | Počet vrcholů lichého stupně je sudý
+Z: Dokažte, že v každém grafu je počet vrcholů lichého stupně sudý.
+H: Princip sudosti (handshaking).
+S:
+Podle V1.1 platí $\sum_{v\in V}\deg v=2|E|$, pravá strana je sudá. Rozdělme $V=V_L\cup V_S$ na vrcholy lichého a sudého stupně. Pak
+$$\sum_{v\in V_L}\deg v = 2|E|-\sum_{v\in V_S}\deg v$$
+je sudé číslo. Součet $|V_L|$ lichých čísel je sudý právě tehdy, když je $|V_L|$ sudé. $\qquad\blacksquare$
+U: V1.1
+
+@@ 1.6 | Všechny stupně různé
+Z: Existuje graf s $n\ge 2$ vrcholy, jejichž stupně jsou navzájem různé? Odůvodněte.
+H: Kolik hodnot stupně je k dispozici a mohou nastat obě krajní?
+S:
+**Odpověď:** neexistuje.
+
+Stupně leží v množině $\{0,1,\dots,n-1\}$, která má $n$ prvků. Kdyby byly všechny různé, nastala by každá hodnota právě jednou, tedy existoval by vrchol $x$ stupně $0$ a vrchol $y$ stupně $n-1$, přičemž $x\ne y$, protože $n\ge2$. Vrchol $y$ je spojen se všemi ostatními, tedy i s $x$, ale $x$ nemá žádnou hranu. Spor. $\qquad\blacksquare$
+U: D-stupen
+
+@@ 1.7 | Dva vrcholy lichého stupně
+Z: Dokažte, že má-li graf právě dva vrcholy lichého stupně, existuje mezi nimi cesta.
+H: Použijte princip sudosti na komponentu, ne na celý graf.
+S:
+Nechť $u,v$ jsou jediné vrcholy lichého stupně a $K$ komponenta obsahující $u$. $K$ je sama graf a stupně vrcholů v $K$ jsou stejné jako v $G$. Podle 1.5 má $K$ sudý počet vrcholů lichého stupně, obsahuje tedy kromě $u$ i $v$. Vrcholy $u,v$ tak leží v téže komponentě, existuje mezi nimi sled a tedy i cesta. $\qquad\blacksquare$
+U: V1.1, L1.2
+
+@@ 1.8 | Kdy existuje r-regulární graf
+Z: Určete všechny dvojice $(r,n)$, pro které existuje $r$-regulární graf na $n$ vrcholech.
+H: Dvě nutné podmínky, obě stačí. Konstrukce je cirkulant.
+S:
+**Odpověď:** právě když $0\le r\le n-1$ a $rn$ je sudé.
+
+**Nutnost.** Stupeň je nejvýše $n-1$ a podle V1.1 je $rn=2|E|$.
+
+**Postačitelnost.** Vrcholy ztotožněme s $\mathbb Z_n$.
+- $r$ sudé: spojme $i$ s $i\pm1,\dots,i\pm r/2$. Protože $r\le n-1$, jsou tyto vrcholy navzájem různé a různé od $i$.
+- $r$ liché: pak $n$ je sudé. Spojme $i$ s $i\pm1,\dots,i\pm\frac{r-1}{2}$ a navíc s $i+\frac n2$. Protože $\frac{r-1}{2}\le\frac n2-1$, je $i+\frac n2$ nový soused.
+
+Relace sousednosti je v obou případech symetrická a každý vrchol má stupeň $r$. $\qquad\blacksquare$
+U: V1.1, D-reg
+
+@@ 1.9 | Partie regulárního bipartitního grafu
+Z: $G[X,Y]$ je $r$-regulární bipartitní graf, $r\ge1$. Jaký je vztah mezi $|X|$ a $|Y|$?
+H: Spočítejte hrany dvěma způsoby.
+S:
+**Odpověď:** $|X|=|Y|$.
+
+Každá hrana má právě jeden konec v $X$ a právě jeden v $Y$, proto $|E|=\sum_{x\in X}\deg x=r|X|$ a zároveň $|E|=r|Y|$. Protože $r\ge1$, je $|X|=|Y|$. $\qquad\blacksquare$
+U: D-bip, D-reg
+
+@@ 1.10 | Velký minimální stupeň dává souvislost
+Z: Dokažte: má-li graf na $n$ vrcholech $\delta(G)\ge\frac{n-1}{2}$, je souvislý.
+H: Dva nesousední vrcholy musí mít společného souseda.
+S:
+Nechť $u\ne v$. Jsou-li sousední, souvisí. Nejsou-li, pak $N(u),N(v)\subseteq V\setminus\{u,v\}$, což je množina o $n-2$ prvcích. Přitom
+$$|N(u)|+|N(v)|\ge 2\delta\ge n-1>n-2,$$
+takže $N(u)\cap N(v)\ne\emptyset$. Existuje tedy cesta $u,w,v$. $\qquad\blacksquare$
+U: D-stupen
+
+@@ 1.11 | Maximum hran při k komponentách
+Z: Určete maximální počet hran grafu s $n$ vrcholy a $k$ komponentami.
+H: Komponenty musí být úplné a všechny až na jednu triviální.
+S:
+**Odpověď:** $\dbinom{n-k+1}{2}$.
+
+V maximálním grafu je každá komponenta úplný graf (jinak lze přidat hranu uvnitř komponenty). Nechť dvě komponenty mají $a\ge b\ge2$ vrcholů. Přesuneme-li jeden vrchol z menší do větší (komponenty zůstanou úplné), počet hran se změní o
+$$a-(b-1)=a-b+1>0.$$
+V maximu má tedy nejvýše jedna komponenta více než jeden vrchol, a ta jich má $n-(k-1)$. Odtud $\binom{n-k+1}{2}$ hran a tento graf existuje. $\qquad\blacksquare$
+U: D-komp
+
+@@ 1.12 | Grafové posloupnosti
+Z: Rozhodněte, zda je posloupnost grafová, a pokud ano, uveďte příklad: a) $(1,1,1,2,2,5)$, b) $(1,0,1,0,2,3,3,2,4,4)$, c) $(1,7,3,6,3,4,3,1)$, d) $(1,1,1,1,1,1,5,5)$, e) $(4,2,3,5,3,4,2,3)$.
+H: Havel–Hakimi. Po každém kroku znovu seřaďte.
+S:
+**a) ANO.** $(5,2,2,1,1,1)\to(1,1,0,0,0)$, což je grafová (jedna hrana). Graf: vrchol $v$ spojený se všemi pěti ostatními a navíc hrana mezi dvěma vrcholy stupně 2.
+
+**b) ANO.** $(4,4,3,3,2,2,1,1,0,0)\to(3,2,2,1,2,1,1,0,0)$, seřazeno $(3,2,2,2,1,1,1,0,0)\to(1,1,1,1,1,1,0,0)$, tři disjunktní hrany a dva izolované vrcholy. Graf na $a,\dots,j$ s hranami
+$$ab, ac, ad, ae, bc, bd, bf, ce, dg, fh$$
+a izolovanými $i,j$. Stupně: $a4,b4,c3,d3,e2,f2,g1,h1,i0,j0$.
+
+**c) NE.** $(7,6,4,3,3,3,1,1)\to(5,3,2,2,2,0,0)\to(2,1,1,1,-1,0)$, záporný člen. Přímo: vrchol stupně 7 sousedí se všemi, takže dva vrcholy stupně 1 už nemají jiné sousedy a vrchol stupně 6 by měl jen $5$ možných sousedů.
+
+**d) NE.** $(5,5,1,1,1,1,1,1)\to(4,0,0,0,0,1,1)$, seřazeno $(4,1,1,0,0,0,0)\to(0,0,-1,-1,0,0)$. Přímo: dva vrcholy stupně 5 potřebují alespoň $4+4=8$ hran do zbylých šesti vrcholů, ty jich ale přijmou jen $6$.
+
+**e) ANO.** $(5,4,4,3,3,3,2,2)\to(3,3,2,2,2,2,2)\to(2,1,1,2,2,2)$, seřazeno $(2,2,2,2,1,1)$, což je grafová (cesta $P_6$). Graf na $a,\dots,h$:
+$$ab, ac, ad, ae, af, bc, bd, be, cf, cg, fh, gd, he.$$
+Stupně: $a5,b4,c4,d3,e3,f3,g2,h2$.
+U: V1.5
+
+@@ 1.13 | Indukovaný podgraf regulárního grafu
+Z: Dokažte, že každý graf $G$ je vrcholově indukovaný podgraf nějakého $\Delta(G)$-regulárního grafu.
+H: Dvě kopie grafu spojené hranami u vrcholů s deficitem; opakujte.
+S:
+Nechť $\Delta=\Delta(G)$. Je-li $G$ regulární, jsme hotovi. Jinak vytvořme $G_1$: dvě disjunktní kopie $G$ a pro každý vrchol $v$ s $\deg_G v<\Delta$ přidáme hranu mezi $v$ a jeho kopií $v'$.
+
+Pak $\Delta(G_1)=\Delta$, $\delta(G_1)=\delta(G)+1$ a $G$ je indukovaný podgraf $G_1$ (nové hrany vedou jen mezi kopiemi).
+
+Konstrukci opakujeme. Po $\Delta-\delta(G)$ krocích dostaneme $\Delta$-regulární graf. Vztah „být indukovaným podgrafem“ je tranzitivní, takže $G$ je jeho indukovaný podgraf. $\qquad\blacksquare$
+U: D-indukovany, D-reg
+
+@@ 1.14 | Dvě nejdelší cesty
+Z: Dokažte, že každé dvě nejdelší cesty v souvislém grafu mají společný vrchol. Musí mít i společnou hranu?
+H: Sporem: propojte je nejkratší spojnicí a slepte delší poloviny.
+S:
+Nechť $P,Q$ jsou nejdelší cesty délky $\ell$ bez společného vrcholu. Ze souvislosti existuje cesta $R$ z vrcholu $x\in P$ do $y\in Q$, která nemá žádný vnitřní vrchol na $P\cup Q$ (vezmeme nejkratší spojnici $V(P)$ a $V(Q)$). Má délku alespoň 1.
+
+Vrchol $x$ dělí $P$ na dva úseky, delší z nich $P_1$ má délku $\ge\ell/2$. Podobně $Q_1\subseteq Q$ od $y$. Spojení $P_1,R,Q_1$ je cesta délky alespoň $\ell/2+1+\ell/2>\ell$. Spor. $\qquad\blacksquare$
+
+**Společnou hranu mít nemusí.** Ve hvězdě $K_{1,4}$ se středem $s$ a listy $a,b,c,d$ jsou $a s b$ a $c s d$ nejdelší cesty (délky 2) bez společné hrany.
+U: D-cesta
+
+@@ 1.15 | Sudá kružnice v kubickém grafu
+Z: Dokažte, že každý 3-regulární graf obsahuje kružnici sudé délky.
+H: Konec nejdelší cesty má tři sousedy na cestě; tři kružnice.
+S:
+Nechť $P=v_0v_1\dots v_k$ je nejdelší cesta. Všichni sousedé $v_0$ leží na $P$ (jinak by šla prodloužit). Jsou to $v_1, v_i, v_j$, kde $1<i<j$. Máme tři kružnice:
+- $v_0v_1\dots v_iv_0$ délky $i+1$,
+- $v_0v_1\dots v_jv_0$ délky $j+1$,
+- $v_0v_iv_{i+1}\dots v_jv_0$ délky $j-i+2$.
+
+Je-li $i$ liché, je $i+1$ sudé. Je-li $j$ liché, je $j+1$ sudé. Jsou-li $i,j$ obě sudá, je $j-i+2$ sudé. V každém případě máme sudou kružnici. $\qquad\blacksquare$
+U: D-cesta
+
+@@ 1.16 | δ ≥ 2 dává kružnici
+Z: Dokažte: je-li $\delta(G)\ge2$, obsahuje $G$ kružnici.
+H: Nejdelší cesta.
+S:
+Nechť $P=v_0v_1\dots v_k$ je nejdelší cesta (graf je konečný, existuje). Vrchol $v_0$ má stupeň $\ge2$, má tedy souseda $w\ne v_1$. Kdyby $w\notin P$, cesta $wv_0\dots v_k$ by byla delší. Tedy $w=v_i$, $i\ge2$, a $v_0v_1\dots v_iv_0$ je kružnice. $\qquad\blacksquare$
+U: D-cesta
+
+@@ 1.17 | Cesta délky δ
+Z: Dokažte, že každý graf obsahuje cestu délky $\delta(G)$.
+H: Nejdelší cesta, sousedé jejího konce.
+S:
+Nechť $P=v_0\dots v_k$ je nejdelší cesta. Všichni sousedé $v_0$ leží na $P$, jinak by šla prodloužit. Proto $\delta(G)\le\deg v_0\le k$ (sousedé jsou různé vrcholy mezi $v_1,\dots,v_k$). Počáteční úsek $v_0\dots v_{\delta}$ je cesta délky $\delta(G)$. $\qquad\blacksquare$
+U: D-cesta
+
+@@ 1.18 | Společný vrchol všech nejdelších cest
+Z: Rozhodněte: v každém souvislém grafu mají všechny nejdelší cesty společný vrchol.
+H: Neplatí. Vyjděte z Petersenova grafu a jeden vrchol „rozštěpte“ na tři listy.
+S:
+**Odpověď: neplatí.** (Pro dvě cesty to platí, viz 1.14.)
+
+**Protipříklad (12 vrcholů).** V Petersenově grafu $P$ zvolme vrchol $v$ se sousedy $x,y,z$, odstraňme $v$ a ke každému z $x,y,z$ připojme nový list $a,b,c$. Vrcholy $P-v$ nazvěme vnitřní, je jich 9.
+
+Použijeme dvě vlastnosti $P$: **není hamiltonovský**, ale **$P-u$ je hamiltonovský pro každý vrchol $u$**. (Pro vnější cyklus $0..4$, paprsky $i,i+5$ a vnitřní pentagram $5\,7\,9\,6\,8$ je v $P-0$ kružnice $1,2,3,4,9,7,5,8,6,1$; pro ostatní vrcholy to plyne z vrcholové tranzitivity.)
+
+**Nejdelší cesta má 10 vrcholů.** Listy mohou být jen koncové vrcholy cesty.
+- Žádný list: nejvýše 9 vrcholů.
+- Jeden list: nejvýše $1+9=10$.
+- Dva listy, např. $a,b$: kdyby cesta obsahovala všech 9 vnitřních vrcholů, po náhradě $a,b$ vrcholem $v$ by vznikla hamiltonovská kružnice v $P$. Tedy nejvýše $1+8+1=10$.
+
+**Pro každý vrchol existuje nejdelší cesta, která ho míjí.**
+- Vnitřní vrchol $u$: hamiltonovská kružnice $P-u$ prochází $v$ přes dva z vrcholů $x,y,z$. Rozpojením v $v$ a připojením příslušných listů vznikne cesta s $10$ vrcholy bez $u$.
+- List $a$: zvolme $u=x$. V $P-x$ má $v$ jen sousedy $y,z$, takže stejná konstrukce dá cestu z $b$ do $c$ o 10 vrcholech bez $a$ (a bez $x$). Pro $b,c$ symetricky.
+
+Žádný vrchol tedy neleží na všech nejdelších cestách. $\qquad\blacksquare$
+U: D-cesta, D-ham
+P: Vlastnosti Petersenova grafu ve skriptech nejsou. U zkoušky je vyslovte jako použitá fakta a buďte připravena na doplňující otázku, proč Petersenův graf není hamiltonovský.
+
+@@ 1.19 | δ ≤ průměrný stupeň ≤ Δ
+Z: Dokažte $\delta(G)\le\dfrac{2|E|}{|V|}\le\Delta(G)$.
+H: Sečtěte stupně.
+S:
+Pro každý vrchol $\delta\le\deg v\le\Delta$. Sečtením přes $V$:
+$$\delta|V|\le\sum_{v}\deg v=2|E|\le\Delta|V|.$$
+Po vydělení $|V|>0$ dostáváme tvrzení. $\qquad\blacksquare$
+U: V1.1
+
+@@ 1.20 | Grafy bez trojúhelníku: |V| ≥ δ + Δ
+Z: Dokažte: neobsahuje-li $G$ podgraf $K_3$, pak $|V|\ge\delta(G)+\Delta(G)$.
+H: Vrchol maximálního stupně a jeho soused mají disjunktní okolí.
+S:
+Je-li $\Delta=0$, je $\delta=0$ a tvrzení platí. Jinak nechť $\deg v=\Delta$ a $u\in N(v)$. Protože graf nemá trojúhelník, $N(u)\cap N(v)=\emptyset$. Proto
+$$|V|\ge|N(u)|+|N(v)|=\deg u+\Delta\ge\delta+\Delta.\qquad\blacksquare$$
+U: D-stupen
+
+@@ 1.21 | Maximum hran bipartitního grafu
+Z: Dokažte: je-li $G$ bipartitní, pak $|E|\le\dfrac{|V|^2}{4}$.
+H: AG nerovnost.
+S:
+Nechť partie mají $a$ a $b=n-a$ vrcholů, $n=|V|$. Hrany vedou jen mezi partiemi, takže $|E|\le ab=a(n-a)$. Platí
+$$\frac{n^2}{4}-a(n-a)=\Big(\frac n2-a\Big)^2\ge0.\qquad\blacksquare$$
+U: D-bip
+
+@@ 1.22 | Graf i doplněk bipartitní
+Z: Najděte všechny bipartitní grafy, jejichž doplněk je také bipartitní.
+H: Partie jsou v doplňku kliky, takže $n\le4$.
+S:
+Nechť $G[X,Y]$ i $\overline G$ jsou bipartitní. V $\overline G$ tvoří $X$ i $Y$ kliky, bipartitní graf nemá $K_3$, proto $|X|,|Y|\le2$ a $n\le4$.
+
+Pro $n\le4$ je lichou kružnicí jen trojúhelník, hledáme tedy grafy, kde ani $G$, ani $\overline G$ nemá trojúhelník.
+- $n=1$: $K_1$.
+- $n=2$: $K_2$, $\overline{K_2}$.
+- $n=3$: $P_3$ a $K_2\cup K_1$ (vypadá $K_3$ a jeho doplněk).
+- $n=4$: $C_4$, $2K_2$ (navzájem doplňky) a $P_4$ (autokomplementární).
+
+Ostatní grafy na 4 vrcholech mají trojúhelník v sobě nebo v doplňku: např. u $K_{1,3}$, $P_3\cup K_1$ a $K_2\cup 2K_1$ ho má doplněk. $\qquad\blacksquare$
+U: V1.4, D-komplement
+
+@@ 1.23 | Řád autokomplementárního grafu
+Z: Dokažte: je-li $G\cong\overline G$ a $G$ má $n$ vrcholů, pak $n\equiv0$ nebo $1\pmod 4$.
+H: Počet hran je polovina z $\binom n2$.
+S:
+Izomorfní grafy mají stejný počet hran a $|E(G)|+|E(\overline G)|=\binom n2$. Tedy
+$$|E(G)|=\frac{n(n-1)}{4}\in\mathbb Z,$$
+takže $4\mid n(n-1)$. Čísla $n$ a $n-1$ jsou nesoudělná a jen jedno je sudé, proto $4\mid n$ nebo $4\mid n-1$. $\qquad\blacksquare$
+U: D-komplement, D-izo
+
+@@ 1.24 | Jediný vrchol stupně 50
+Z: Může mít autokomplementární graf se 100 vrcholy právě jeden vrchol stupně 50?
+H: Izomorfismus vymění vrchol stupně 50 s vrcholem stupně 49. Co se stane s hranou mezi nimi?
+S:
+**Odpověď: nemůže.**
+
+Sporem. Vrchol stupně $d$ má v doplňku stupeň $99-d$. Protože $G\cong\overline G$, je počet vrcholů stupně $d$ v $G$ roven počtu vrcholů stupně $99-d$. Je-li tedy $v$ jediný vrchol stupně 50, existuje právě jeden vrchol $w$ stupně 49.
+
+Nechť $\varphi:G\to\overline G$ je izomorfismus. Vrchol $v$ se zobrazí na vrchol, který má v $\overline G$ stupeň 50, tedy v $G$ stupeň 49: $\varphi(v)=w$. Obdobně $\varphi(w)=v$. Potom
+$$vw\in E(G)\iff \varphi(v)\varphi(w)=wv\in E(\overline G)\iff vw\notin E(G).$$
+Spor. $\qquad\blacksquare$
+U: D-komplement, D-izo
+
+@@ 1.25 | G nebo doplněk je souvislý
+Z: Dokažte, že pro každý graf $G$ je $G$ nebo $\overline G$ souvislý.
+H: Je-li $G$ nesouvislý, spojte dva vrcholy v doplňku nanejvýš přes jeden další.
+S:
+Nechť $G$ je nesouvislý, $u\ne v$.
+- Leží-li v různých komponentách $G$, je $uv\notin E(G)$, tedy $uv\in E(\overline G)$.
+- Leží-li v téže komponentě, zvolme $w$ z jiné komponenty. Pak $uw,wv\in E(\overline G)$.
+
+V obou případech $u,v$ souvisejí v $\overline G$. $\qquad\blacksquare$
+U: D-komplement
+
+@@ 1.26 | Asociativita a komutativita součinů
+Z: Ověřte, že $(G_1\circ G_2)\circ G_3\cong G_1\circ(G_2\circ G_3)$ a $G_1\circ G_2\cong G_2\circ G_1$ pro $\circ\in\{\square,\times\}$. Existuje pro tyto operace jednotkový, případně inverzní prvek?
+H: Přirozené bijekce množin vrcholů a rozepsání definice sousednosti.
+S:
+**Komutativita.** $\varphi(u_1,u_2)=(u_2,u_1)$ je bijekce. Podmínka sousednosti v $\square$ (v jedné souřadnici hrana, v druhé rovnost) i v $\times$ (hrana v obou) je symetrická v souřadnicích, takže $\varphi$ je izomorfismus.
+
+**Asociativita.** $\psi((a,b),c)=(a,(b,c))$. V obou uzávorkováních platí:
+- pro $\square$: trojice sousedí právě tehdy, když se liší v **právě jedné** souřadnici a v ní je hrana příslušného grafu,
+- pro $\times$: trojice sousedí právě tehdy, když je hrana ve **všech třech** souřadnicích.
+
+Proto je $\psi$ izomorfismus.
+
+**Jednotkový prvek.** Pro $\square$ je to $K_1$: $G\,\square\,K_1\cong G$. Pro $\times$ jednotkový prvek neexistuje: kdyby $G\times H\cong G$ pro všechna $G$, z počtu vrcholů je $|V(H)|=1$, tedy $H=K_1$, ale $K_2\times K_1$ nemá hrany. (Jednotkou by byl vrchol se smyčkou, to není graf.)
+
+**Inverzní prvek** (pro $\square$, kde jednotka existuje): z $|V(G)|\cdot|V(H)|=1$ plyne $G=H=K_1$. Netriviální grafy inverzi nemají.
+U: D-souciny, D-izo
+P: V zadání je překlep $G_1\circ G_2\cong G_2\circ G_2$, správně $G_2\circ G_1$.
+
+@@ 1.27 | Souvislost součinů
+Z: Dokažte, že $G_1\square G_2$ je souvislý právě tehdy, když $G_1$ i $G_2$ jsou souvislé. Platí obdoba pro tenzorový součin?
+H: Cestu v součinu skládejte po souřadnicích; zpět projekcí.
+S:
+**(⇐)** Mějme $(u_1,u_2),(v_1,v_2)$. Cesta $u_1\to v_1$ v $G_1$ dá při pevné druhé souřadnici $u_2$ cestu do $(v_1,u_2)$. Cesta $u_2\to v_2$ v $G_2$ při pevné první souřadnici $v_1$ vede dál do $(v_1,v_2)$.
+
+**(⇒)** Nechť $G_1\square G_2$ je souvislý, $u,v\in V(G_1)$, $w\in V(G_2)$. Existuje sled z $(u,w)$ do $(v,w)$. Každý jeho krok buď mění první souřadnici po hraně $G_1$, nebo ji nemění. Po vynechání neměnných kroků dostaneme sled $u\to v$ v $G_1$. Pro $G_2$ stejně.
+
+**Tenzorový součin: neplatí.** $K_2\times K_2$ má 4 vrcholy a jen 2 hrany, $K_2\times K_2\cong 2K_2$, je tedy nesouvislý, ačkoli $K_2$ je souvislý.
+U: D-souciny
+P: Pro úplnost (Weichsel): pro souvislé netriviální grafy je $G_1\times G_2$ souvislý, právě když alespoň jeden z nich není bipartitní.
+
+@@ 1.28 | Projekce jako homomorfismus
+Z: Rozhodněte, zda je projekce $\pi_1(v_1,v_2)=v_1$ homomorfismem z $G_1\square G_2$ do $G_1$, resp. z $G_1\times G_2$ do $G_1$.
+H: Homomorfismus nesmí hranu zobrazit na jeden vrchol.
+S:
+**Kartézský součin: obecně ne.** Má-li $G_2$ hranu $u_2v_2$, pak pro libovolné $u_1$ je $(u_1,u_2)(u_1,v_2)$ hrana součinu, ale její obraz $u_1u_1$ hranou není. Projekce je homomorfismem právě tehdy, když součin nemá hrany tohoto druhu, tedy když $E(G_2)=\emptyset$ (nebo $V(G_1)=\emptyset$).
+
+**Tenzorový součin: ano.** Je-li $(u_1,u_2)(v_1,v_2)$ hrana $G_1\times G_2$, je z definice $u_1v_1\in E(G_1)$, tedy $\pi_1$ zachovává hrany. $\qquad\blacksquare$
+U: D-souciny, D-homo
+
+@@ 1.29 | Šachovnice bez dvou rohů
+Z: Ze šachovnice $8\times8$ odstraníme dvě protilehlá pole. Dokažte, že ji nelze pokrýt dominovými kostkami $2\times1$.
+H: Barvy polí, tedy bipartitní graf bez perfektního párování.
+S:
+Pole tvoří vrcholy grafu, hrany spojují pole sdílející stranu. Graf je bipartitní, partiemi jsou bílá a černá pole. Pokrytí dominy je perfektní párování.
+
+Protilehlé rohy mají stejnou barvu, po jejich odstranění zbude $30$ polí jedné a $32$ polí druhé barvy. Každé domino pokrývá jedno bílé a jedno černé pole, takže by partie musely být stejně velké. Spor. $\qquad\blacksquare$
+U: D-bip, D-parovani
+
+@@ 1.30 | Který stupeň se opakuje
+Z: Graf s $n$ vrcholy má $n-1$ různých stupňů. Který stupeň se opakuje?
+H: Indukce po dvou: odeberte dominující vrchol a list. Druhý případ je doplněk.
+S:
+**Odpověď** ($n\ge2$): nemá-li graf izolovaný vrchol, opakuje se $\lfloor n/2\rfloor$; má-li izolovaný vrchol, opakuje se $\lfloor (n-1)/2\rfloor$.
+
+Stupně $0$ a $n-1$ nemohou být přítomny současně (viz 1.6), takže množina $n-1$ hodnot je buď $\{1,\dots,n-1\}$, nebo $\{0,\dots,n-2\}$.
+
+**Případ A: hodnoty $1..n-1$.** Označme opakovaný stupeň $d(n)$. Pro $n=2$: stupně $(1,1)$, $d=1$. Pro $n=3$: $(2,1,1)$, $d=1$.
+
+Pro $n\ge4$ existuje dominující vrchol $a$ (stupeň $n-1$) a vrchol $b$ stupně 1, jehož jediný soused je $a$. Stupeň $n-1$ se neopakuje (dva dominující vrcholy by vynutily $\delta\ge2$). Neopakuje se ani stupeň 1: jinak by v $G-a-b$ byl druhý list izolovaný a současně by tam byl vrchol sousedící se všemi ostatními, což nelze.
+
+Graf $G'=G-a-b$ má $n-2$ vrcholů a stupně zbylých vrcholů klesly o 1, hodnoty jsou tedy $1,\dots,n-3$ s jedním opakováním. Proto $d(n)=d(n-2)+1$, odkud $d(n)=\lfloor n/2\rfloor$.
+
+**Případ B: hodnoty $0..n-2$.** Doplněk je typu A, opakovaný stupeň je $n-1-\lfloor n/2\rfloor=\lfloor (n-1)/2\rfloor$. $\qquad\blacksquare$
+U: D-stupen, D-komplement
+P: Odpověď není jediné číslo. Závisí na tom, zda graf obsahuje izolovaný vrchol.
+
+@@ 1.31 | Hranový graf: počet hran a L(G) ≅ G
+Z: Dokažte: a) $|E(L(G))|=\sum_{v}\binom{\deg v}{2}$, b) $L(G)\cong G$ právě tehdy, když je $G$ 2-regulární.
+H: a) Každá dvojice sousedních hran má jediný společný vrchol. b) Porovnejte $|E|-|V|$ podél cyklu komponent.
+S:
+**a)** Hrana $L(G)$ je dvojice hran $G$ se společným vrcholem. V jednoduchém grafu je ten vrchol určen jednoznačně, takže dvojice počítáme po vrcholech: $\sum_v\binom{\deg v}{2}$.
+
+**b) (⇐)** Je-li $G$ 2-regulární, je disjunktním sjednocením kružnic a $L(C_k)\cong C_k$.
+
+**(⇒)** Neprázdné komponenty $L(G)$ odpovídají komponentám $G$ s alespoň jednou hranou. Protože $L(G)\cong G$ má stejný počet komponent jako $G$, nemá $G$ izolované vrcholy a $L$ permutuje komponenty: pro každou komponentu $H_0$ existuje cyklus $H_0,H_1,\dots,H_{t-1},H_t=H_0$ s $H_{i+1}\cong L(H_i)$. Označme $n_i,m_i$ počty vrcholů a hran; platí $n_{i+1}=m_i$.
+
+Ze souvislosti $m_i\ge n_i-1$. Je-li $m_i\ge n_i$, pak z Cauchyho–Schwarzovy nerovnosti
+$$m_{i+1}=\tfrac12\sum\deg^2-m_i\ge\frac{2m_i^2}{n_i}-m_i\ge m_i=n_{i+1}.$$
+Tedy podmínka $m\ge n$ se dědí dál. Jsou-li v cyklu všechny komponenty stromy, je $n_{i+1}=m_i=n_i-1$, počty vrcholů ostře klesají a cyklus nevznikne. Proto mají všechny $m_i\ge n_i$.
+
+Potom $\sum_i(m_i-n_i)=\sum_i(n_{i+1}-n_i)=0$ a všechny sčítance jsou nezáporné, takže $m_i=n_i$ pro všechna $i$. Pak i $m_{i+1}=n_{i+1}=m_i=n_i$, tedy $\tfrac12\sum\deg^2 - n_i=n_i$, čili $\sum\deg^2=4n_i$ při $\sum\deg=2n_i$. Odtud
+$$\sum(\deg v-2)^2=4n_i-8n_i+4n_i=0,$$
+a $H_i$ je 2-regulární. $\qquad\blacksquare$
+U: D-hranovy, V1.1
+P: Pro souvislý graf je důkaz mnohem kratší ($t=1$). Ten zvládněte jako minimum a doplňte, proč to platí i po komponentách.
+
+@@ 1.32 | Kdy má L(G) méně hran než G
+Z: Popište všechny grafy, pro které $|E(L(G))|<|E(G)|$.
+H: Spočítejte $\sum\binom{d}{2}-\frac12\sum d=\frac12\sum d(d-2)$.
+S:
+Podle 1.31a a V1.1 je
+$$|E(L(G))|-|E(G)|=\frac12\sum_{v}\deg v(\deg v-2).$$
+**Obecný popis:** hledané grafy jsou právě ty s $\sum_v\deg v(\deg v-2)<0$.
+
+**Souvislé grafy.** Je-li $|E|\ge|V|$, pak $\sum\deg^2\ge 4|E|^2/|V|\ge4|E|$, takže rozdíl je nezáporný. Zbývají stromy. Pro strom je $\sum(\deg v-2)=-2$, takže
+$$\sum d(d-2)=\sum(d-2)^2+2\sum(d-2)=\sum(d-2)^2-4.$$
+Listy přispívají po 1 a jejich počet je $p_1=2+\sum_{d\ge3}(d-2)$. Proto
+$$\sum d(d-2)=p_1+\sum_{d\ge3}(d-2)^2-4.$$
+Pro cestu ($p_1=2$) je to $-2<0$. Pro strom s vrcholem stupně $\ge3$ je $p_1\ge3$ a druhý člen $\ge1$, součet je $\ge0$.
+
+**Závěr:** souvislé grafy s touto vlastností jsou právě cesty s alespoň dvěma vrcholy.
+
+**Nesouvislé grafy:** záporné příspěvky cest mohou převážit kladné příspěvky jiných komponent, např. $K_{1,4}\cup 3P_2$.
+U: D-hranovy, V1.1, V2.2
+P: Odpověď „jen cesty“ platí pouze pro souvislé grafy. Řekněte to nahlas.
+
+@@ 1.33 | Souvislost G a L(G)
+Z: Dokažte nebo vyvraťte: $G$ je souvislý právě tehdy, když $L(G)$ je souvislý.
+H: Izolované vrcholy v $L(G)$ zmizí.
+S:
+**Neplatí.** $G=K_2\cup K_1$ je nesouvislý, ale $L(G)=K_1$ je souvislý.
+
+**Správné znění** (graf bez izolovaných vrcholů, alespoň jedna hrana): tvrzení platí.
+- (⇒) Pro hrany $e,f$ vezmeme cestu od konce $e$ ke konci $f$. Její hrany spolu s $e,f$ tvoří sled v $L(G)$.
+- (⇐) Vrcholy $u,v$ leží na hranách $e,f$. Sled v $L(G)$ z $e$ do $f$ je posloupnost sousedících hran, jejich sjednocení je souvislý podgraf obsahující $u$ i $v$.
+
+Implikace „$G$ souvislý ⇒ $L(G)$ souvislý“ platí vždy (má-li $G$ hranu).
+U: D-hranovy
+
+@@ 1.34 | L(G − e) = L(G) − v_e
+Z: Rozhodněte, zda $L(G-e)=L(G)-v_e$.
+H: Porovnejte vrcholy a hrany.
+S:
+**Platí.**
+
+Vrcholy: $V(L(G-e))=E(G)\setminus\{e\}=V(L(G))\setminus\{v_e\}$.
+
+Hrany: dvě hrany $f,g\ne e$ sousedí v $G-e$ právě tehdy, když sdílejí vrchol, tedy právě tehdy, když sousedí v $G$. Vypuštění $e$ na tom nic nemění. Množiny hran jsou proto shodné s hranami $L(G)$, které neobsahují $v_e$. $\qquad\blacksquare$
+U: D-hranovy
+
+@@ 1.35 | Graf jednotkových vzdáleností
+Z: V rovině je dáno $n$ bodů, hrana spojuje dva body právě tehdy, když mají vzdálenost 1. Dokažte, že graf neobsahuje $K_{2,3}$.
+H: Dvě kružnice se protnou nejvýše ve dvou bodech.
+S:
+Sporem: nechť body $a,b$ (různé) mají tři různé společné sousedy $c_1,c_2,c_3$. Každý $c_i$ má od $a$ i od $b$ vzdálenost 1, leží tedy na průniku jednotkových kružnic se středy $a$ a $b$. Dvě různé kružnice mají nejvýše dva společné body. Spor. $\qquad\blacksquare$
+U: D-bip

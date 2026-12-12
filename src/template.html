@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teoria z pekla</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1a18;--mut:#6d655f;--line:#e2ddd7;--acc:#b8360f;--ok:#2e7d45;--mid:#a66b00;--bad:#b3261e;--soft:#f1ece7}
+@media (prefers-color-scheme:dark){:root{--bg:#141110;--card:#1e1a18;--ink:#eee8e3;--mut:#a39a93;--line:#342d29;--acc:#ff7a45;--ok:#6fcf8a;--mid:#f0b44c;--bad:#ff7b72;--soft:#27211e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px}
+h1{font-size:18px;margin:0;letter-spacing:.02em}h1 b{color:var(--acc)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 10px;color:var(--mut);white-space:nowrap}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+main{padding:16px 0 80px}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+input{cursor:text;width:100%}
+button.primary{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;overflow-wrap:break-word}
+.card h2{font-size:15px;margin:0 0 8px;color:var(--mut);font-weight:600}
+.card p{margin:.5em 0}.card ul{margin:.4em 0;padding-left:1.2em}
+.num{color:var(--acc);font-weight:700}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line)}
+.bar i{display:block}
+.legend{font-size:13px;color:var(--mut)}
+.hint{border-left:3px solid var(--mid);background:var(--soft)}
+.warn{border-left:3px solid var(--bad);background:var(--soft)}
+.chip{font-size:13px;padding:3px 10px;border-radius:99px}
+.grade button{flex:1;font-weight:600}
+.g2{color:var(--ok)}.g1{color:var(--mid)}.g0{color:var(--bad)}
+.list button{display:flex;gap:10px;width:100%;text-align:left;margin:4px 0;align-items:baseline}
+.list span:first-child{min-width:3em}
+.dot{margin-left:auto;font-size:13px;white-space:nowrap}
+.timer{font-variant-numeric:tabular-nums;color:var(--mut)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-width:640px;width:calc(100% - 32px);max-height:85vh;padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><h1>Teoria <b>z pekla</b></h1><span class="timer" id="timer"></span></div>
+<nav id="nav"></nav>
+</div></header>
+<main class="wrap" id="main"></main>
+<dialog id="dlg"><div id="dlgBody"></div><div class="row"><button onclick="dlg.close()">Zavřít</button></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+const DATA = /*DATA*/null;
+const P = DATA.problems, T = DATA.theory;
+const PI = Object.fromEntries(P.map(p=>[p.id,p])), TI = Object.fromEntries(T.map(t=>[t.id,t]));
+const CH = ["Základní pojmy","Stromy","Souvislost","Eulerovské a hamiltonovské","Párování","Barvení","Planární grafy"];
+const KEY = "teoria-z-pekla-v1";
+let S = {g:{},c:{},n:0};
+try{ S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){}
+const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+
+const main = document.getElementById("main"), dlg = document.getElementById("dlg");
+const esc = s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const inline = s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+function md(block){
+  let out="", para=[], list=[];
+  const flush=()=>{ if(para.length){out+="<p>"+inline(para.join("\n"))+"</p>";para=[];}
+                    if(list.length){out+="<ul>"+list.map(l=>"<li>"+inline(l)+"</li>").join("")+"</ul>";list=[];} };
+  for(const l of block.split("\n")){
+    if(l.startsWith("- ")){ if(para.length) flush(); list.push(l.slice(2)); }
+    else if(!l.trim()) flush();
+    else { if(list.length) flush(); para.push(l); }
+  }
+  flush(); return out;
+}
+function tex(el){
+  if(window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+}
+function h(html){ main.innerHTML=html; tex(main); }
+const label = id => id.startsWith("D-")?"Def.": id.startsWith("H-")?"Domněnka": id==="LV"?"Lemma o vějíři":
+  id.replace(/^V/,"Věta ").replace(/^L/,"Lemma ").replace(/^T/,"Tvrzení ").replace(/^D/,"Důsledek ");
+const title = t => (t.id.startsWith("D-")||t.id.startsWith("H-")||t.id==="LV") ? t.name : label(t.id)+": "+t.name;
+function refBtns(ids){ return ids.map(i=>`<button class="chip" data-ref="${i}">${inline(title(TI[i]))}</button>`).join(""); }
+function showRef(id){
+  const t=TI[id], b=document.getElementById("dlgBody");
+  b.innerHTML=`<div class="card"><h2>${inline(title(t))}</h2>${md(t.s)}${t.d?`<p><strong>Myšlenka důkazu:</strong></p>${md(t.d)}`:""}</div>`;
+  tex(b); dlg.showModal();
+}
+
+/* časovač */
+let t0=null, tick=null;
+const timerEl=document.getElementById("timer");
+function startTimer(){ stopTimer(); t0=Date.now(); const f=()=>{const s=Math.floor((Date.now()-t0)/1000);timerEl.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}; f(); tick=setInterval(f,1000); }
+function stopTimer(){ clearInterval(tick); tick=null; }
+function clearTimer(){ stopTimer(); timerEl.textContent=""; }
+
+/* stav */
+let view="exam", cur=null, step=0, hint=false, filterCh=0, filterG="all", q="";
+const gr = id => S.g[id] ? S.g[id].v : -1;
+const GL = {"-1":"nezkoušeno",0:"neumím",1:"s chybou",2:"umím"};
+function stats(ids){ const c={"-1":0,0:0,1:0,2:0}; ids.forEach(p=>c[gr(p.id)]++); return c; }
+function bar(){ const c=stats(P), n=P.length;
+  return `<div class="bar" role="img" aria-label="umím ${c[2]}, s chybou ${c[1]}, neumím ${c[0]}, z ${n}">
+  <i style="width:${c[2]/n*100}%;background:var(--ok)"></i><i style="width:${c[1]/n*100}%;background:var(--mid)"></i><i style="width:${c[0]/n*100}%;background:var(--bad)"></i></div>
+  <div class="legend"><span class="g2">umím ${c[2]}</span> · <span class="g1">s chybou ${c[1]}</span> · <span class="g0">neumím ${c[0]}</span> · nezkoušeno ${c["-1"]} z ${n}</div>`; }
+
+/* losování: slabá místa a dlouho neviděné mají větší váhu */
+function draw(){
+  let pool=P.filter(p=>(!filterCh||p.ch===filterCh)&&(!cur||p.id!==cur.id));
+  const w=pool.map(p=>{const r=S.g[p.id]; if(!r) return 4; const age=Math.min(3,(S.n-r.n)/20); return [8,5,0.5][r.v]+age;});
+  let x=Math.random()*w.reduce((a,b)=>a+b,0), i=0;
+  while((x-=w[i])>0 && i<pool.length-1) i++;
+  open(pool[i].id);
+}
+function open(id){ cur=PI[id]; step=0; hint=false; view="exam"; startTimer(); render(); window.scrollTo(0,0); }
+
+function chSelect(){ return `<select id="ch" aria-label="Kapitola"><option value="0">Všechny kapitoly</option>${CH.map((c,i)=>`<option value="${i+1}" ${filterCh===i+1?"selected":""}>${i+1}. ${c}</option>`).join("")}</select>`; }
+
+function vExam(){
+  if(!cur) return h(`<div class="card"><h2>Zkouška nanečisto</h2>
+    <p>Vylosuj příklad, vyřeš ho <strong>na papíře</strong> se všemi předpoklady a odkazy na věty, teprve potom otevři řešení.</p>
+    <div class="row">${chSelect()}<button class="primary" data-a="draw">Vylosovat příklad</button></div></div>${bar()}`);
+  const p=cur, steps=p.s, done=step>=steps.length;
+  let out=`<div class="card"><h2><span class="num">${p.id}</span> · ${inline(p.title)} · ${CH[p.ch-1]} · ${GL[gr(p.id)]}</h2>${md(p.z)}</div>`;
+  if(hint) out+=`<div class="card hint"><h2>Nápověda</h2>${md(p.h)}</div>`;
+  if(step>0){
+    out+=`<div class="card"><h2>Řešení ${Math.min(step,steps.length)}/${steps.length}</h2>${steps.slice(0,step).map(md).join("")}</div>`;
+  }
+  if(done){
+    if(p.p) out+=`<div class="card warn"><h2>Pozor u zkoušky</h2>${md(p.p)}</div>`;
+    out+=`<div class="row">${refBtns(p.u)}</div>
+    <p class="legend">Ohodnoť podle toho, co bylo na papíře. Chybějící předpoklad nebo krok = „s chybou“.</p>
+    <div class="row grade"><button class="g0" data-g="0">Neumím</button><button class="g1" data-g="1">S chybou</button><button class="g2" data-g="2">Umím</button></div>`;
+  } else {
+    out+=`<div class="row">${!hint&&step===0?'<button data-a="hint">Nápověda</button>':""}
+    <button class="primary" data-a="step">${step?"Další krok":"Ukázat první krok"}</button>
+    <button data-a="all">Celé řešení</button></div>`;
+  }
+  out+=`<div class="row">${chSelect()}<button data-a="draw">Losovat jiný</button></div>${bar()}`;
+  h(out);
+}
+
+function vList(){
+  h(`<div class="row">${chSelect()}
+    <select id="fg" aria-label="Stav">${[["all","Všechny stavy"],["-1","Nezkoušené"],["0","Neumím"],["1","S chybou"],["2","Umím"]].map(([v,l])=>`<option value="${v}" ${filterG===v?"selected":""}>${l}</option>`).join("")}</select></div>
+    <input id="q" type="search" placeholder="Hledat číslo nebo pojem (např. 6.21, kostra)" value="${esc(q).replace(/"/g,"&quot;")}">
+    <div class="list" id="list"></div>`);
+  fillList();
+}
+function fillList(){
+  const n=q.trim().toLowerCase(), el=document.getElementById("list");
+  const L=P.filter(p=>(!filterCh||p.ch===filterCh)&&(filterG==="all"||String(gr(p.id))===filterG)&&(!n||(/^\d/.test(n)?p.id.startsWith(n):(p.title+" "+p.z).toLowerCase().includes(n))));
+  el.innerHTML=L.map(p=>`<button data-open="${p.id}"><span class="num">${p.id}</span><span>${inline(p.title)}</span><span class="dot g${gr(p.id)}">${gr(p.id)<0?"":GL[gr(p.id)]}</span></button>`).join("")||"<p>Nic neodpovídá filtru.</p>";
+  tex(el);
+}
+
+/* kartičky */
+let kType="all", kQueue=null, kShown=false;
+function kBuild(){
+  const L=T.filter(t=>kType==="all"||t.k===kType);
+  kQueue=L.map(t=>({t,w:(S.c[t.id]===1?2:S.c[t.id]===0?0:1)+Math.random()})).sort((a,b)=>a.w-b.w).map(x=>x.t); kShown=false;
+}
+function vCards(){
+  if(!kQueue) kBuild();
+  const t=kQueue[0];
+  const sel=`<select id="kt" aria-label="Typ kartiček">${[["all","Definice, věty i domněnky"],["def","Jen definice"],["veta","Jen věty"],["hyp","Jen domněnky"]].map(([v,l])=>`<option value="${v}" ${kType===v?"selected":""}>${l}</option>`).join("")}</select>`;
+  if(!t) return h(`<div class="row">${sel}</div><div class="card"><p>Kolo hotové.</p><button class="primary" data-a="kagain">Další kolo (nejdřív slabé)</button></div>`);
+  const ask = t.k==="def" ? "Vyslov přesnou definici." : t.k==="hyp" ? "Vyslov domněnku." : "Vyslov větu se všemi předpoklady a naznač důkaz.";
+  h(`<div class="row">${sel}<span class="legend">zbývá ${kQueue.length}</span></div>
+   <div class="card"><h2>${ask}</h2><p><strong>${inline(title(t))}</strong></p>
+   ${kShown?`<hr>${md(t.s)}${t.d?`<p><strong>Myšlenka důkazu:</strong></p>${md(t.d)}`:""}`:""}</div>
+   ${kShown?`<div class="row grade"><button class="g0" data-k="0">Neuměla</button><button class="g2" data-k="1">Uměla</button></div>`:`<div class="row"><button class="primary" data-a="kshow">Otočit</button></div>`}`);
+}
+
+function vTraps(){
+  const traps=P.filter(p=>p.p);
+  h(`<div class="card warn"><h2>Chyby v zadání příkladů</h2><ul>
+  <li><strong>1.26:</strong> místo $G_2\\circ G_2$ má být $G_2\\circ G_1$.</li>
+  <li><strong>2.10:</strong> bez předpokladu souvislosti neplatí ($C_3\\cup C_3$).</li>
+  <li><strong>3.14:</strong> chybí $|V|\\ge k+1$.</li>
+  <li><strong>7.17:</strong> potřebuje $|V|\\ge 4$.</li>
+  <li><strong>7.3:</strong> dvě řešení, $k=3$ i $k=4$.</li></ul></div>
+  <div class="card warn"><h2>Překlepy ve skriptech</h2><ul>
+  <li>Sled: správně $e_i=v_{i-1}v_i$.</li>
+  <li>$P_n$ má hrany $v_iv_{i+1}$ jen pro $i=1,\\dots,n-1$ (podobně zkontroluj $C_n$).</li>
+  <li>Havel–Hakimi: $S'=(d_2-1,\\dots,d_{d_1+1}-1,\\,d_{d_1+2},\\dots,d_n)$, potom znovu seřadit.</li>
+  <li>Kruskal, důkaz: místo $w(e_1)$ čti $w(e_i)$.</li>
+  <li>Definice doplňku: $\\overline G$ má hrany právě tam, kde je $G$ nemá.</li></ul></div>
+  <h2>Kde se ztrácejí body</h2>
+  <div class="list">${traps.map(p=>`<button data-open="${p.id}"><span class="num">${p.id}</span><span>${inline(p.p)}</span></button>`).join("")}</div>
+  <div class="card"><h2>Postup učení</h2><p>Kartičky s větami, potom losování po kapitolách, nakonec losování ze všeho. Příklad je hotový až po dvou správných řešeních v různé dny.</p></div>
+  <div class="row"><button data-a="reset">Vymazat můj postup</button><span id="rs"></span></div>`);
+}
+
+const TABS=[["exam","Zkouška"],["list","Příklady"],["cards","Kartičky"],["traps","Pasti"]];
+function render(){
+  document.getElementById("nav").innerHTML=TABS.map(([v,l])=>`<button data-v="${v}" aria-selected="${view===v}">${l}</button>`).join("");
+  ({exam:vExam,list:vList,cards:vCards,traps:vTraps})[view]();
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return; const d=b.dataset;
+  if(d.v){ view=d.v; if(view!=="exam") clearTimer(); render(); }
+  else if(d.ref) showRef(d.ref);
+  else if(d.open) open(d.open);
+  else if(d.g!==undefined){ S.n++; S.g[cur.id]={v:+d.g,n:S.n}; save(); draw(); }
+  else if(d.k!==undefined){ const t=kQueue.shift(); S.c[t.id]=+d.k; if(d.k==="0") kQueue.splice(Math.min(5,kQueue.length),0,t); kShown=false; save(); render(); }
+  else if(d.a==="draw") draw();
+  else if(d.a==="hint"){ hint=true; render(); }
+  else if(d.a==="step"){ step++; if(step>=cur.s.length) stopTimer(); render(); }
+  else if(d.a==="all"){ step=cur.s.length; stopTimer(); render(); }
+  else if(d.a==="kshow"){ kShown=true; render(); }
+  else if(d.a==="kagain"){ kBuild(); render(); }
+  else if(d.a==="reset"){ document.getElementById("rs").innerHTML='<button class="g0" data-a="reset2">Opravdu smazat</button>'; }
+  else if(d.a==="reset2"){ S={g:{},c:{},n:0}; save(); cur=null; view="exam"; clearTimer(); render(); }
+});
+document.addEventListener("change",e=>{
+  if(e.target.id==="ch"){ filterCh=+e.target.value; if(view==="list") fillList(); }
+  if(e.target.id==="fg"){ filterG=e.target.value; fillList(); }
+  if(e.target.id==="kt"){ kType=e.target.value; kBuild(); render(); }
+});
+document.addEventListener("input",e=>{ if(e.target.id==="q"){ q=e.target.value; fillList(); } });
+render();
+</script>
+</body>
+</html>

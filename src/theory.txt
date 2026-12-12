@@ -1,0 +1,440 @@
+@@ D-stupen | Stupeň vrcholu
+K: def
+S: $\deg v$ je počet hran incidentních s $v$; $N(v)=\{u: uv\in E\}$. $\delta(G)$ minimální, $\Delta(G)$ maximální stupeň. Vrchol stupně 0 je izolovaný, stupně 1 visící (list).
+
+@@ D-reg | Regulární graf
+K: def
+S: Graf je $r$-regulární, má-li každý vrchol stupeň $r$.
+
+@@ D-indukovany | Podgrafy
+K: def
+S: $G'=(V',E')$ je podgraf, je-li $V'\subseteq V$, $E'\subseteq E$. **Faktorový**: $V'=V$. **Indukovaný** $G[V']$: obsahuje všechny hrany $G$ mezi vrcholy z $V'$.
+
+@@ D-komplement | Doplněk
+K: def
+S: $\overline G=(V,\binom V2\setminus E)$, tedy $uv\in E(\overline G)$ právě tehdy, když $uv\notin E(G)$ ($u\ne v$).
+
+@@ D-izo | Izomorfismus
+K: def
+S: Bijekce $\varphi:V_1\to V_2$ taková, že $uv\in E_1 \iff \varphi(u)\varphi(v)\in E_2$.
+
+@@ D-homo | Homomorfismus
+K: def
+S: Zobrazení $f:V_1\to V_2$ takové, že $uv\in E_1 \Rightarrow f(u)f(v)\in E_2$. Prostý homomorfismus je vnoření.
+
+@@ D-souciny | Součiny grafů
+K: def
+S: Vrcholy $V_1\times V_2$. **Kartézský** $G_1\square G_2$: $(u_1,u_2)(v_1,v_2)$ je hrana, když $u_1v_1\in E_1$ a $u_2=v_2$, nebo $u_1=v_1$ a $u_2v_2\in E_2$. **Tenzorový** $G_1\times G_2$: $u_1v_1\in E_1$ a zároveň $u_2v_2\in E_2$.
+
+@@ D-hranovy | Hranový graf L(G)
+K: def
+S: $V(L(G))=E(G)$; dvě hrany sousedí v $L(G)$, mají-li v $G$ společný vrchol.
+
+@@ D-podrozdeleni | Podrozdělení
+K: def
+S: Hrana $uv$ se nahradí cestou $u\,w\,v$ s novým vrcholem $w$. $H$ je podrozdělení $G$, vznikne-li konečným (i nulovým) počtem těchto operací.
+
+@@ D-krychle | Hyperkrychle
+K: def
+S: $Q_1=K_2$, $Q_{n+1}=Q_n\square K_2$. $Q_n$ je $n$-regulární, bipartitní, $2^n$ vrcholů, $n2^{n-1}$ hran.
+
+@@ D-mocnina | Mocnina grafu
+K: def
+S: $V(G^k)=V(G)$ a $uv\in E(G^k)$ právě tehdy, když $u\ne v$ a $d_G(u,v)\le k$.
+
+@@ D-bip | Bipartitní graf
+K: def
+S: $V$ lze rozdělit na $V_1,V_2$ tak, že každá hrana má jeden konec ve $V_1$ a druhý ve $V_2$. $K_{m,n}$ obsahuje všechny takové hrany.
+
+@@ D-sled | Sled, tah
+K: def
+S: **Sled** $(v_0,e_1,v_1,\dots,e_k,v_k)$ s $e_i=v_{i-1}v_i$, délka $k$. Uzavřený, je-li $v_0=v_k$. **Tah**: neopakují se hrany.
+
+@@ D-cesta | Cesta
+K: def
+S: Sled, v němž se neopakují vrcholy. Délka je počet hran.
+
+@@ D-kruznice | Kružnice
+K: def
+S: Uzavřený tah délky $k\ge3$, v němž jsou $v_0,\dots,v_{k-1}$ navzájem různé.
+
+@@ D-komp | Souvislost a komponenty
+K: def
+S: $u,v$ souvisejí, existuje-li $u$–$v$ sled. Komponenta je maximální souvislý podgraf. $k(G)$ počet komponent.
+
+@@ D-strom | Strom, les
+K: def
+S: Strom je souvislý graf bez kružnic. Les je graf, jehož komponenty jsou stromy.
+
+@@ D-kostra | Kostra
+K: def
+S: Faktorový podgraf, který je stromem. Minimální kostra minimalizuje $\sum w(e)$.
+
+@@ D-most | Most
+K: def
+S: Hrana $e$ s $k(G-e)=k(G)+1$.
+
+@@ D-art | Artikulace
+K: def
+S: Vrchol $v$ s $k(G-v)>k(G)$.
+
+@@ D-kappa | k-souvislost
+K: def
+S: $G$ je vrcholově $k$-souvislý, je-li $|V|\ge k+1$ a $G-X$ je souvislý pro každé $|X|<k$. Hranově $k$-souvislý: $G-Y$ souvislý pro každé $|Y|<k$, $Y\subseteq E$. $\kappa(G),\kappa'(G)$ jsou největší taková $k$. $\kappa(K_n)=\kappa'(K_n)=n-1$.
+
+@@ D-ham | Hamiltonovský graf
+K: def
+S: Hamiltonovská kružnice (cesta) obsahuje všechny vrcholy. Graf s hamiltonovskou kružnicí je hamiltonovský.
+
+@@ D-parovani | Párování
+K: def
+S: $M\subseteq E$ bez společných vrcholů. **Maximální**: nelze rozšířit (inkluze). **Nejpočetnější**: největší $|M|$. **Perfektní**: pokrývá všechny vrcholy. $M$-rozšiřující cesta: střídavá cesta s oběma konci nepokrytými.
+
+@@ D-chi | Vrcholové obarvení
+K: def
+S: $c:V\to S$ s $c(u)\ne c(v)$ pro $uv\in E$. $\chi(G)$ je nejmenší počet barev. $\omega$ klikovost, $\alpha$ nezávislost.
+
+@@ D-chiprime | Hranové obarvení
+K: def
+S: Sousední hrany mají různé barvy. $\chi'(G)$ je nejmenší počet barev. Třída 1: $\chi'=\Delta$, Třída 2: $\chi'=\Delta+1$.
+
+@@ D-list | Seznamové obarvení
+K: def
+S: $\chi_\ell(G)$: nejmenší $k$, že pro každé seznamy $|L(v)|\ge k$ existuje vlastní obarvení s $c(v)\in L(v)$. $\chi'_\ell$ obdobně pro hrany.
+
+@@ D-total | Totální obarvení
+K: def
+S: Barví se vrcholy i hrany; různé barvy mají sousední vrcholy, sousední hrany i vrchol a incidentní hrana. $\chi''\ge\Delta+1$.
+
+@@ V1.1 | Princip sudosti
+K: veta
+S: $\sum_{v\in V}\deg v=2|E|$. Důsledek: počet vrcholů lichého stupně je sudý.
+D: Každá hrana je v součtu dvakrát (formálně indukcí podle počtu hran).
+
+@@ L1.2 | Souvislost je ekvivalence
+K: veta
+S: Relace „existuje $u$–$v$ sled“ je ekvivalence na $V$.
+D: Sled délky 0, obrácený sled, zřetězení sledů.
+
+@@ V1.3 | Vzdálenost je metrika
+K: veta
+S: V souvislém grafu je $d(u,v)$ (délka nejkratší cesty) metrika.
+D: Trojúhelníková nerovnost: zřetězením nejkratších cest vznikne sled, ten obsahuje cestu.
+
+@@ V1.4 | Charakterizace bipartitních grafů
+K: veta
+S: $G$ je bipartitní právě tehdy, když neobsahuje kružnici liché délky.
+D: (⇐) v komponentě rozdělit vrcholy podle parity $d(u,v)$ od pevného $u$; hrana uvnitř třídy by dala lichou kružnici.
+
+@@ V1.5 | Havel–Hakimi
+K: veta
+S: Nerostoucí $(d_1,\dots,d_n)$ je grafová právě tehdy, když je grafová $(d_2-1,\dots,d_{d_1+1}-1,\ d_{d_1+2},\dots,d_n)$.
+D: (⇐) přidat vrchol. (⇒) výměnou hran $v_1v_j, v_iw$ za $v_1v_i, v_jw$ docílit, aby $v_1$ sousedil s $v_2,\dots,v_{d_1+1}$.
+
+@@ L2.1 | Listy stromu
+K: veta
+S: Strom s alespoň dvěma vrcholy má alespoň dva listy.
+D: Konce nejdelší cesty.
+
+@@ V2.2 | Charakterizace stromů
+K: veta
+S: Ekvivalentní: (i) strom; (ii) mezi každými dvěma vrcholy právě jedna cesta; (iii) souvislý a vypuštěním libovolné hrany nesouvislý; (iv) bez kružnic a přidáním libovolné hrany vznikne kružnice; (v) souvislý a $|V|=|E|+1$.
+D: (i)⇒(v) indukcí přes list; (v)⇒(i): existuje vrchol stupně 1, odebrat a indukce.
+
+@@ V2.3 | Existence kostry
+K: veta
+S: $G$ má kostru právě tehdy, když je souvislý.
+D: Rušit hrany na kružnicích, souvislost se zachová.
+
+@@ V2.4 | Kruskal
+K: veta
+S: Hladový algoritmus (hrany vzestupně, přidat, nevznikne-li kružnice) vrátí minimální kostru.
+D: Vzít minimální kostru s nejvíce společnými hranami; první chybějící hranu $e_i$ vyměnit za $f$ z kružnice v $T_1+e_i$.
+
+@@ V3.1 | Whitneyho nerovnost
+K: veta
+S: $\kappa(G)\le\kappa'(G)\le\delta(G)$.
+D: Ve skriptech bez důkazu. $\kappa'\le\delta$: odeber hrany u vrcholu minimálního stupně. $\kappa\le\kappa'$: k minimálnímu hranovému řezu najít vrcholový řez nejvýše stejné velikosti (nebo z Mengerových vět).
+
+@@ V3.3 | Mosty a kružnice
+K: veta
+S: Hrana je mostem právě tehdy, když neleží na žádné kružnici.
+D: Na kružnici existuje obchvat $e$; není-li most, cesta v $G-e$ uzavře s $e$ kružnici.
+
+@@ V3.5 | Artikulace a cesty
+K: veta
+S: V souvislém grafu je $v$ artikulace právě tehdy, když existují $u,w\ne v$, že $v$ leží na každé $u$–$w$ cestě.
+D: $u,w$ z různých komponent $G-v$.
+
+@@ L3.6 | Vrchol neartikulace
+K: veta
+S: Každý netriviální souvislý graf má vrchol, který není artikulací.
+D: List kostry.
+
+@@ V3.7 | 2-souvislé grafy
+K: veta
+S: $G$ (alespoň 3 vrcholy) je 2-souvislý právě tehdy, když každé dva vrcholy leží na společné kružnici.
+D: (⇒) indukcí podle vzdálenosti vrcholů.
+
+@@ V3.8 | Mengerovy věty
+K: veta
+S: Netriviální $G$ je $k$-souvislý právě tehdy, když mezi každými dvěma vrcholy existuje $k$ vnitřně disjunktních cest. Hranově: $k$ hranově disjunktních cest.
+D: Ve skriptech bez důkazu.
+
+@@ V4.1 | Eulerovské grafy
+K: veta
+S: $G$ je eulerovský (má uzavřený tah přes všechny vrcholy a hrany) právě tehdy, když je souvislý a všechny stupně jsou sudé.
+D: (⇐) nejdelší tah je uzavřený; chybějící hrana by ho dovolila prodloužit.
+
+@@ L4.2 | Nutná podmínka hamiltonovskosti
+K: veta
+S: Je-li $G$ hamiltonovský, pak $k(G-S)\le|S|$ pro každou $\emptyset\ne S\subsetneq V$.
+D: Po opuštění každé komponenty jde kružnice do $S$.
+
+@@ V4.5 | Bondy–Chvátal
+K: veta
+S: $G$ je hamiltonovský právě tehdy, když je hamiltonovský jeho uzávěr $Cl(G)$ (přidávat hrany $uv$ s $\deg u+\deg v\ge n$).
+D: Je-li $G+uv$ hamiltonovský a $\deg u+\deg v\ge n$, existuje na $u$–$v$ hamiltonovské cestě dvojice hran umožňující přepojení.
+
+@@ D4.6 | Oreho věta
+K: veta
+S: $n\ge3$ a $\deg u+\deg v\ge n$ pro všechny nesousední $u,v$ ⇒ $G$ je hamiltonovský.
+D: $Cl(G)=K_n$.
+
+@@ D4.7 | Diracova věta
+K: veta
+S: $n\ge3$ a $\delta\ge n/2$ ⇒ $G$ je hamiltonovský.
+D: $Cl(G)=K_n$ (důsledek Oreho věty).
+
+@@ D4.8 | Pósova věta
+K: veta
+S: $n\ge3$ a pro každé $1\le i<n/2$ je počet vrcholů stupně $\le i$ menší než $i$ ⇒ $G$ je hamiltonovský.
+D: Sporem přes nesousední dvojici s maximálním součtem stupňů v $Cl(G)$.
+
+@@ V5.1 | Bergeova věta
+K: veta
+S: $M$ je nejpočetnější právě tehdy, když neexistuje $M$-rozšiřující cesta.
+D: Symetrický rozdíl $M\triangle M^*$ se skládá z cest a sudých kružnic.
+
+@@ V5.2 | Hallova věta
+K: veta
+S: $G[X,Y]$ má párování pokrývající $X$ právě tehdy, když $|N(S)|\ge|S|$ pro všechna $S\subseteq X$.
+D: Indukce podle $|X|$: buď všude rezerva (odeber hranu s konci), nebo tight množina $S$ a graf rozdělit na dvě části.
+
+@@ D5.3 | Perfektní párování v bipartitním grafu
+K: veta
+S: Existuje právě tehdy, když $|X|=|Y|$ a platí Hallova podmínka.
+D: Z V5.2.
+
+@@ D5.4 | Regulární bipartitní grafy
+K: veta
+S: Každý neprázdný regulární bipartitní graf má perfektní párování.
+D: $k|S|$ hran z $S$ končí v $N(S)$, který jich přijme nejvýše $k|N(S)|$.
+
+@@ V5.5 | Systém různých reprezentantů
+K: veta
+S: $X_1,\dots,X_n$ má SRR právě tehdy, když $|\bigcup_{i\in A}X_i|\ge|A|$ pro všechna $A$.
+D: Hall na grafu indexy–prvky.
+
+@@ V5.6 | Birkhoff–von Neumann
+K: veta
+S: Každá dvojitě stochastická matice je konvexní kombinací permutačních matic.
+D: Indukce podle počtu nenulových prvků; Hallova podmínka, odečíst $\lambda P$ s $\lambda$ minimálním.
+
+@@ V5.7 | Tutteova věta
+K: veta
+S: $G$ má perfektní párování právě tehdy, když $k_o(G-S)\le|S|$ pro všechna $S\subseteq V$ ($k_o$ počet lichých komponent).
+D: (⇐) indukcí; zvolit největší $S$ s $k_o(G-S)=|S|$, reprezentanty z Hallovy věty, v $G_i-u_i$ indukce.
+
+@@ T6.1 | Horní odhad χ z počtu hran
+K: veta
+S: $\chi(G)\le\frac12+\sqrt{2m+\frac14}$.
+D: Mezi každými dvěma barevnými třídami je hrana.
+
+@@ T6.2 | Monotonie a komponenty
+K: veta
+S: $H\subseteq G\Rightarrow\chi(H)\le\chi(G)$. $\chi(G)$ je maximum přes komponenty.
+D: Zúžení obarvení.
+
+@@ T6.4 | χ ≥ ω
+K: veta
+S: $\chi(G)\ge\omega(G)$.
+D: $\chi(K_n)=n$ a monotonie.
+
+@@ V6.5 | Mycielski
+K: veta
+S: Pro každé $k$ existuje $k$-chromatický graf bez trojúhelníků.
+D: $M_{k+1}$: kopie $w_i$ vrcholů $v_i$ (sousedé jako $v_i$) a vrchol $z$ spojený se všemi $w_i$.
+
+@@ T6.6 | χ ≥ n/α
+K: veta
+S: $\chi(G)\ge\frac{|V|}{\alpha(G)}$.
+D: Každá barevná třída je nezávislá, velikost $\le\alpha$.
+
+@@ V6.7 | χ z počtu vrcholů a hran
+K: veta
+S: $\chi(G)\ge\frac{n^2}{n^2-2m}$.
+D: Nejvíce hran má vyvážený úplný $k$-partitní graf.
+
+@@ L6.8 | Hladové barvení
+K: veta
+S: Má-li v nějakém uspořádání každý vrchol nejvýše $k$ dřívějších sousedů, je $\chi\le k+1$.
+D: Barvit postupně nejmenší volnou barvou.
+
+@@ D6.9 | χ ≤ Δ + 1
+K: veta
+S: $\chi(G)\le\Delta(G)+1$.
+D: L6.8 s libovolným uspořádáním.
+
+@@ V6.10 | Degenerace
+K: veta
+S: $\chi(G)\le1+\max_{H}\delta(H)$, $H$ indukované podgrafy.
+D: Odebírat vrchol minimálního stupně, barvit v obráceném pořadí.
+
+@@ V6.11 | Brooksova věta
+K: veta
+S: Souvislý $G$, který není úplný ani lichá kružnice, má $\chi\le\Delta$.
+D: Neregulární: degenerace. S artikulací: po blocích. 2-souvislý regulární: nesousední $v_1,v_2$ se společným sousedem a souvislým $G-v_1-v_2$, hladové barvení.
+
+@@ V6.16 | Brooks, druhá formulace
+K: veta
+S: $3\le\Delta(G)\le k$ a $G$ neobsahuje $K_{k+1}$ ⇒ $\chi(G)\le k$.
+D: Nejdelší cesta začínající $x,v,y$ s $xy\notin E$.
+
+@@ V6.17 | χ ≤ (n+ω)/2
+K: veta
+S: $\chi(G)\le\big\lfloor\frac{n+\omega(G)}{2}\big\rfloor$.
+D: Indukce podle $n-\omega$: odebrat dva nesousední vrcholy.
+
+@@ V6.18 | Vizingova věta
+K: veta
+S: $\Delta(G)\le\chi'(G)\le\Delta(G)+1$.
+D: Indukcí podle počtu hran; hranu $uv_0$ dobarvit pomocí vějíře (LV) s $\Delta+1$ barvami, kdy v každém vrcholu nějaká barva chybí.
+
+@@ LV | Lemma o vějíři (pro 6.21 a Vizinga)
+K: veta
+S: Nechť $G-uv_0$ je hranově obarven $k$ barvami a u $u$, $v_0$ i u každého souseda $u$ některá barva chybí. Pak lze $G$ obarvit $k$ barvami.
+D: **Vějíř:** různí sousedé $v_0,\dots,v_j$ vrcholu $u$, kde $uv_i$ má barvu $c_{i-1}$ chybějící u $v_{i-1}$; $c_i$ je zvolená chybějící barva u $v_i$. Prodlužujeme.
+**A)** $c_j$ chybí u $u$: otočíme, $uv_i:=c_i$ pro $i=0..j$.
+**Jinak** je $c_j$ na hraně z $u$. Vede-li do souseda mimo vějíř, to je $v_{j+1}$.
+**B)** Vede-li do vějíře: $c_j=c_{t-1}=:d$ pro $t<j$. Nechť $a$ chybí u $u$. V podgrafu barev $a,d$ mají $u,v_{t-1},v_j$ stupeň $\le1$, takže neleží všechny v jedné komponentě (cestě).
+B1) $v_{t-1}$ není v komponentě $u$: prohodíme v jeho komponentě $a\leftrightarrow d$, potom $uv_i:=c_i$ pro $i<t-1$ a $uv_{t-1}:=a$.
+B2) jinak $v_j$ není v komponentě $u$: prohodíme v komponentě $v_j$, potom $uv_i:=c_i$ pro $i<j$ a $uv_j:=a$.
+Vějíř je konečný, takže skončíme.
+
+@@ V6.20 | Königova věta
+K: veta
+S: Bipartitní neprázdný graf má $\chi'=\Delta$.
+D: Vnořit do $\Delta$-regulárního bipartitního grafu a odebírat perfektní párování (D5.4).
+
+@@ V6.21 | Seznamové číslo
+K: veta
+S: $\chi(G)\le\chi_\ell(G)\le\Delta+1$.
+D: Stejné seznamy; hladový algoritmus.
+
+@@ V6.22 | χ_ℓ může být velké
+K: veta
+S: Pro $r\ge\binom{2k-1}{k}$ je $\chi_\ell(K_{r,r})\ge k+1$.
+D: Seznamy jsou všechny $k$-podmnožiny z $2k-1$ barev na obou stranách.
+
+@@ V6.23 | Galvinova věta
+K: veta
+S: Pro bipartitní $G$ je $\chi'_\ell=\chi'=\Delta$.
+D: Ve skriptech bez důkazu.
+
+@@ V6.24 | Totální a seznamové barvení
+K: veta
+S: $\chi''(G)\le\chi'_\ell(G)+2$.
+D: Vrcholy obarvit $k+2$ barvami, hraně zbude seznam velikosti $\ge k$.
+
+@@ V7.1 | Jordanova věta
+K: veta
+S: Jednoduchá uzavřená křivka dělí rovinu na dvě souvislé otevřené množiny (vnitřek a vnějšek).
+D: Bez důkazu.
+
+@@ V7.2 | K₅ není planární
+K: veta
+S: $K_5$ (i $K_{3,3}$) není planární.
+D: Z $m\le3n-6$: $10>9$. Pro $K_{3,3}$: $m\le2n-4$: $9>8$.
+
+@@ V7.3 | Eulerův vzorec
+K: veta
+S: Souvislý rovinný graf: $n-m+f=2$.
+D: Indukce podle $m$; strom, nebo odebrat hranu kružnice ($f$ klesne o 1).
+
+@@ D7.5 | Počet hran planárního grafu
+K: veta
+S: Planární $G$, $n\ge3$: (i) $m\le3n-6$, rovnost právě pro triangulace; (ii) bez trojúhelníku $m\le2n-4$.
+D: $2m\ge3f$, resp. $2m\ge4f$, dosadit do Eulera.
+
+@@ D7.6 | K₅ a K₃,₃
+K: veta
+S: $K_5$ a $K_{3,3}$ nejsou planární.
+D: D7.5.
+
+@@ D7.7 | Vrchol stupně nejvýše 5
+K: veta
+S: Každý planární graf má vrchol stupně $\le5$.
+D: Jinak $6n\le2m\le6n-12$.
+
+@@ V7.8 | Platónská tělesa
+K: veta
+S: Je jich právě pět: čtyřstěn, krychle, osmistěn, dvanáctistěn, dvacetistěn.
+D: $\frac1k+\frac1l=\frac1m+\frac12$, tedy $k=3$ nebo $l=3$.
+
+@@ V7.9 | Kuratowského věta
+K: veta
+S: Graf je planární právě tehdy, když neobsahuje podgraf, který je podrozdělením $K_5$ nebo $K_{3,3}$.
+D: Ve skriptech bez důkazu.
+
+@@ V7.10 | Barvení planárních grafů
+K: veta
+S: Planární graf: $\chi\le4$ (Appel, Haken), $\chi\le5$ (Heawood), $\chi_\ell\le5$ (Thomassen); existuje planární s $\chi_\ell=5$ (Voigt).
+D: 5 barev: vrchol stupně $\le5$, indukce a Kempeho řetězce.
+
+@@ V7.16 | Tloušťka grafu
+K: veta
+S: $\theta(G)\ge\big\lceil\frac{m}{3n-6}\big\rceil$, bez trojúhelníků $\ge\big\lceil\frac{m}{2n-4}\big\rceil$. $\theta(K_n)=\lfloor\frac{n+7}{6}\rfloor$ pro $n\ne9,10$.
+D: Každá vrstva je planární.
+
+@@ V7.18 | Průsečíkové číslo
+K: veta
+S: $\nu(G)\ge m-k$ ($k$ max. počet hran planárního podgrafu); $\nu(K_6)=3$; pro $m\ge4n$ je $\nu\ge\frac{m^3}{64n^2}$.
+D: Každá hrana mimo maximální rovinný podgraf vytvoří křížení.
+
+@@ V7.23 | Rod grafu
+K: veta
+S: Buňkové vnoření na $S_\gamma$: $n-m+f=2-2\gamma$, tedy $m\le3(n-2+2\gamma)$. $\chi\le\big\lfloor\frac{7+\sqrt{1+48\gamma}}{2}\big\rfloor$ pro $\gamma>0$. $\gamma(K_n)=\big\lceil\frac{(n-3)(n-4)}{12}\big\rceil$.
+D: $2m\ge3f$; průměrný stupeň a indukce.
+
+@@ D3.2 | κ a počet hran
+K: veta
+S: Má-li $G$ $n$ vrcholů a $m\ge n-1$ hran, pak $\kappa(G)\le\lfloor\frac{2m}{n}\rfloor$.
+D: $\kappa\le\delta\le$ průměrný stupeň $2m/n$.
+
+@@ L3.4 | Most a artikulace
+K: veta
+S: Inciduje-li $v$ s mostem souvislého grafu, je $v$ artikulace právě tehdy, když $\deg v\ge2$.
+D: Druhý soused $v$ leží po odstranění $v$ v jiné komponentě než druhý konec mostu.
+
+@@ V6.19 | Erdős–Wilson
+K: veta
+S: Téměř všechny grafy patří do Třídy 1 ($\chi'=\Delta$).
+D: Pravděpodobnostně: téměř každý graf má jediný vrchol maximálního stupně.
+
+@@ V6.25 | Molloy–Reed
+K: veta
+S: $\chi''(G)\le\Delta(G)+10^{26}$ pro všechny grafy.
+D: Ve skriptech bez důkazu (pravděpodobnostní metoda).
+
+@@ H-Reed | Reedova domněnka
+K: hyp
+S: $\chi(G)\le\big\lceil\frac{\omega(G)+\Delta(G)+1}{2}\big\rceil$. **Otevřený problém.**
+
+@@ H-LCC | List Coloring Conjecture
+K: hyp
+S: $\chi'_\ell(G)=\chi'(G)$ pro každý neprázdný $G$. **Otevřeno**, pro bipartitní grafy dokázáno (Galvin).
+
+@@ H-TCC | Total Coloring Conjecture
+K: hyp
+S: $\chi''(G)\le\Delta(G)+2$. **Otevřeno.**
