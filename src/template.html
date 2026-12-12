@@ -144,7 +144,7 @@ svg.mine{width:100%;max-width:360px;display:block;margin:10px auto 0}
 .board circle{fill:var(--card);stroke:var(--ink);stroke-width:1;cursor:pointer}
 .board circle.was{fill:var(--soft);stroke:var(--acc);stroke-width:2}.board circle.at{fill:var(--acc);stroke:var(--acc)}
 .board circle.c1{fill:#9db4ff}.board circle.c2{fill:#ffc46b}.board circle.c3{fill:#86dcae}.board circle.c4{fill:#f5a3c0}
-.board text{font:6px var(--sans);text-anchor:middle;fill:#141928;pointer-events:none}
+.board text{font:6px var(--sans);text-anchor:middle;fill:var(--ink);pointer-events:none}
 .board [tabindex]:focus-visible{outline:2px solid var(--acc)}
 .note.win{border-color:var(--ok)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
@@ -154,11 +154,12 @@ svg.mine{width:100%;max-width:360px;display:block;margin:10px auto 0}
 .ask{font:600 calc(var(--fs) + 2px)/1.4 var(--serif);margin:10px 0 4px}
 .lhead{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-top:8px}
 .cheat{border:0;margin:0;padding:0}.cheat summary{cursor:pointer;color:var(--mut);font-size:13px;text-align:right}
-.board text{font-size:5.5px}.board text.inv{fill:#fff}.board text.nm{fill:var(--mut);font-size:6px}
+.board text{font-size:5.5px}.board text.inv{fill:var(--card)}.board text.nm{fill:var(--mut);font-size:6px}
 .board text.w{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:2.5px}
 .board line.ref{stroke:var(--mut);stroke-dasharray:2 2.5;opacity:.6}.board line.fix{stroke:var(--ink);stroke-width:1.8}
 .board line.green{stroke:var(--ok);stroke-width:2.6}
 .board line.e1{stroke:#4f7df0;stroke-width:2.6}.board line.e2{stroke:#e8920c;stroke-width:2.6}.board line.e3{stroke:#1f9d63;stroke-width:2.6}
+.board circle.c1+text,.board circle.c2+text,.board circle.c3+text,.board circle.c4+text{fill:#141928}
 .board circle.at{fill:var(--acc);stroke:var(--acc)}.board circle.out{opacity:.18}
 .given{display:flex;align-items:center;justify-content:center;gap:8px}
 svg.mini{width:100%;max-width:110px}.given svg.mini{max-width:150px}
