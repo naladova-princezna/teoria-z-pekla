@@ -5,3 +5,5 @@ Příprava na zkoušku z teorie grafů: 146 příkladů s řešením, 93 kartič
 Úprava obsahu: `src/*.txt`, potom `python3 src/build.py`.
 
 Řešení a formulace jsou vlastní, nejde o oficiální materiál vyučujícího. Čísla vět odpovídají skriptům J. Pócse.
+
+**Dnes** nabízí krátká kola (hra, pár obrazovek, otázka). **Hry**: 7 grafových her po 3 úrovních.

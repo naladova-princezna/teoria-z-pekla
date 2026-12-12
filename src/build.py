@@ -59,7 +59,10 @@ for l in lessons:
 uncovered = set(ids) - {c for l in lessons for c in l["c"]}
 assert not uncovered, ("kartičky mimo lekce", sorted(uncovered))
 
-data = json.dumps({"problems": problems, "theory": theory, "lessons": lessons}, ensure_ascii=False).replace("</", "<\\/")
-html = (HERE / "template.html").read_text(encoding="utf-8").replace("/*DATA*/null", data)
+games = json.loads((HERE / "games.json").read_text(encoding="utf-8"))
+assert all(g["lesson"] in {l["id"] for l in lessons} for g in games)
+
+data = json.dumps({"problems": problems, "theory": theory, "lessons": lessons, "games": games}, ensure_ascii=False).replace("</", "<\\/")
+html = (HERE / "template.html").read_text(encoding="utf-8").replace("/*PLAY*/", (HERE / "play.js").read_text(encoding="utf-8")).replace("/*DATA*/null", data)
 OUT.write_text(html, encoding="utf-8")
 print(f"OK: {len(problems)} příkladů, {len(theory)} kartiček, {len(lessons)} lekcí, {len(html.encode()) // 1024} kB -> {OUT}")
