@@ -6,50 +6,103 @@
 <title>Teoria z pekla</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
-:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1a18;--mut:#6d655f;--line:#e2ddd7;--acc:#b8360f;--ok:#2e7d45;--mid:#a66b00;--bad:#b3261e;--soft:#f1ece7}
-@media (prefers-color-scheme:dark){:root{--bg:#141110;--card:#1e1a18;--ink:#eee8e3;--mut:#a39a93;--line:#342d29;--acc:#ff7a45;--ok:#6fcf8a;--mid:#f0b44c;--bad:#ff7b72;--soft:#27211e}}
+:root{--bg:#f1f4f8;--card:#fff;--ink:#1b2240;--mut:#5b6382;--line:#dbe0ec;--acc:#3b4cca;--on:#fff;--ok:#1c7c52;--mid:#94600f;--bad:#b4324c;--soft:#e9ecf8;--fs:18px;
+ --serif:Charter,"Bitstream Charter","Iowan Old Style","Palatino Linotype",Cambria,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141928;--card:#1c2236;--ink:#e4e8f6;--mut:#99a1c0;--line:#2e3652;--acc:#9ca8ff;--on:#141928;--ok:#63cf9b;--mid:#e9b255;--bad:#ff8ca0;--soft:#252d4a}}
+:root[data-theme=dark]{--bg:#141928;--card:#1c2236;--ink:#e4e8f6;--mut:#99a1c0;--line:#2e3652;--acc:#9ca8ff;--on:#141928;--ok:#63cf9b;--mid:#e9b255;--bad:#ff8ca0;--soft:#252d4a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px}
-h1{font-size:18px;margin:0;letter-spacing:.02em}h1 b{color:var(--acc)}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 10px;color:var(--mut);white-space:nowrap}
-nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
-main{padding:16px 0 80px}
-button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
-input{cursor:text;width:100%}
-button.primary{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:600}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;overflow-wrap:break-word}
-.card h2{font-size:15px;margin:0 0 8px;color:var(--mut);font-weight:600}
-.card p{margin:.5em 0}.card ul{margin:.4em 0;padding-left:1.2em}
-.num{color:var(--acc);font-weight:700}
-.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line)}
-.bar i{display:block}
-.legend{font-size:13px;color:var(--mut)}
-.hint{border-left:3px solid var(--mid);background:var(--soft)}
-.warn{border-left:3px solid var(--bad);background:var(--soft)}
-.chip{font-size:13px;padding:3px 10px;border-radius:99px}
-.grade button{flex:1;font-weight:600}
-.g2{color:var(--ok)}.g1{color:var(--mid)}.g0{color:var(--bad)}
-.list button{display:flex;gap:10px;width:100%;text-align:left;margin:4px 0;align-items:baseline}
-.list span:first-child{min-width:3em}
-.dot{margin-left:auto;font-size:13px;white-space:nowrap}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:center;gap:10px;padding-top:10px}
+h1{font:700 21px/1.2 var(--serif);margin:0 auto 0 0;white-space:nowrap}
+@media (max-width:420px){h1{font-size:18px}.top{gap:2px}.top button{padding:8px}.meta .what{flex-basis:150px}}
+h2{font:600 14px/1.4 var(--sans);color:var(--mut);margin:0 0 8px}
 .timer{font-variant-numeric:tabular-nums;color:var(--mut)}
-dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-width:640px;width:calc(100% - 32px);max-height:85vh;padding:18px}
-dialog::backdrop{background:rgba(0,0,0,.55)}
+nav{display:flex;gap:2px;margin:6px 0 -1px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 12px;color:var(--mut);white-space:nowrap}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+main.wrap{padding-top:22px;padding-bottom:140px}
+button,select,input{font:15px/1.5 var(--sans);max-width:100%;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 15px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+input{cursor:text;width:100%}
+button.primary{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+button.quiet{background:none;border-color:transparent;color:var(--mut)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.read,.sheet,.step,.note{font:var(--fs)/1.7 var(--serif)}
+.read p,.sheet p,.step p,.note p{margin:.55em 0}
+.read ul,.step ul,.note ul{margin:.45em 0;padding-left:1.25em}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;overflow-wrap:break-word}
+.sheet p:first-child{margin-top:0}.sheet p:last-child{margin-bottom:0}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:10px;color:var(--mut)}
+.meta b{font:700 30px/1 var(--serif);color:var(--acc)}
+.meta .what{flex:1 1 220px}
+/* kroky řešení jako cesta: jeden vrchol na krok */
+.steps{margin:22px 0 0;padding:0;list-style:none}
+.step{position:relative;padding:0 0 14px 32px;overflow-wrap:break-word}
+.step::before{content:"";position:absolute;left:5px;top:calc(var(--fs) * .55);width:11px;height:11px;border-radius:50%;background:var(--acc)}
+.step::after{content:"";position:absolute;left:10px;top:calc(var(--fs) * .55 + 11px);bottom:calc(var(--fs) * -.55);width:1.5px;background:var(--line)}
+.step:last-child::after{display:none}
+.step>p:first-child{margin-top:0}
+.step.todo{color:var(--mut);font:14px/2 var(--sans)}
+.step.todo::before{background:var(--bg);border:2px solid var(--line)}
+.note{border-left:3px solid var(--mid);background:var(--soft);border-radius:0 12px 12px 0;padding:12px 18px;margin:16px 0}
+.note.warn{border-color:var(--bad)}
+.chip{font-size:13px;padding:4px 12px;border-radius:99px}
+.chip[aria-pressed=true]{background:var(--soft);border-color:var(--acc);font-weight:600}
+/* spodní lišta s akcemi */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--card);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.dock .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dock .grow{flex:1;font-weight:600}
+.dock .g{flex:1;font-weight:600;padding:11px 6px}
+kbd{font:11px var(--sans);border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-left:8px;opacity:.65}
+@media (hover:none),(max-width:560px){kbd{display:none}}
+.g2{color:var(--ok)}.g1{color:var(--mid)}.g0{color:var(--bad)}
+/* mapa příkladů: kapitola = cesta, příklad = vrchol */
+.map{margin-top:26px}
+.chap{display:grid;grid-template-columns:170px 1fr;gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.chap>button{align-self:start;text-align:left;background:none;border:0;padding:2px 0;font-weight:600}
+.chap>button small{display:block;font-weight:400;color:var(--mut)}
+.chap>button:hover{color:var(--acc)}
+.verts{display:flex;flex-wrap:wrap;row-gap:4px}
+.verts button{position:relative;width:22px;height:22px;padding:0;border:0;background:none;border-radius:50%}
+.verts button::before{content:"";position:absolute;left:0;right:0;top:10.5px;height:1px;background:var(--line)}
+.verts button::after{content:"";position:absolute;left:5px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--card);border:1.5px solid var(--mut)}
+.verts button:hover::after{transform:scale(1.35);border-color:var(--acc)}
+.verts button.s0::after{background:var(--bad);border-color:var(--bad)}
+.verts button.s1::after{background:var(--mid);border-color:var(--mid)}
+.verts button.s2::after{background:var(--ok);border-color:var(--ok)}
+@media (max-width:560px){.chap{grid-template-columns:1fr}.verts button{width:26px;height:26px}.verts button::before{top:12.5px}.verts button::after{left:7px;top:7px}}
+.legend{font-size:13px;color:var(--mut)}
+.bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin:6px 0 16px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.list button{display:flex;gap:12px;width:100%;text-align:left;align-items:baseline;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 4px}
+.list button:hover{background:var(--soft)}
+.list .n{min-width:2.8em;font:700 16px var(--serif);color:var(--acc)}
+.list h2{margin:22px 0 4px}
+.dot{margin-left:auto;font-size:13px;white-space:nowrap}
+.flash{min-height:260px;display:flex;flex-direction:column;justify-content:center}
+.flash .name{font:700 1.3em/1.35 var(--serif);margin:0}
+.flash hr{width:100%;border:0;border-top:1px solid var(--line);margin:16px 0 6px}
+details{margin:28px 0;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--mut)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:640px;width:calc(100% - 32px);max-height:85vh;padding:22px}
+dialog::backdrop{background:rgba(10,14,30,.6)}
+.katex{font-size:1.08em}
+.sheet p,.step p,.note p,.note ul,.step ul,.read p{overflow-x:auto;overflow-y:hidden}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<div class="top"><h1>Teoria <b>z pekla</b></h1><span class="timer" id="timer"></span></div>
+<div class="top"><h1>Teoria z pekla</h1><span class="timer" id="timer"></span>
+<button class="quiet" id="size" title="Velikost textu" aria-label="Velikost textu">Aa</button>
+<button class="quiet" id="theme" title="Světlý, tmavý nebo podle systému"></button></div>
 <nav id="nav"></nav>
 </div></header>
 <main class="wrap" id="main"></main>
+<div class="dock" id="dock" hidden><div class="wrap" id="dockIn"></div></div>
 <dialog id="dlg"><div id="dlgBody"></div><div class="row"><button onclick="dlg.close()">Zavřít</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -87,7 +140,7 @@ const title = t => (t.id.startsWith("D-")||t.id.startsWith("H-")||t.id==="LV") ?
 function refBtns(ids){ return ids.map(i=>`<button class="chip" data-ref="${i}">${inline(title(TI[i]))}</button>`).join(""); }
 function showRef(id){
   const t=TI[id], b=document.getElementById("dlgBody");
-  b.innerHTML=`<div class="card"><h2>${inline(title(t))}</h2>${md(t.s)}${t.d?`<p><strong>Myšlenka důkazu:</strong></p>${md(t.d)}`:""}</div>`;
+  b.innerHTML=`<div class="read"><h2>${inline(title(t))}</h2>${md(t.s)}${t.d?`<p><strong>Myšlenka důkazu:</strong></p>${md(t.d)}`:""}</div>`;
   tex(b); dlg.showModal();
 }
 
@@ -103,11 +156,6 @@ let view="exam", cur=null, step=0, hint=false, filterCh=0, filterG="all", q="";
 const gr = id => S.g[id] ? S.g[id].v : -1;
 const GL = {"-1":"nezkoušeno",0:"neumím",1:"s chybou",2:"umím"};
 function stats(ids){ const c={"-1":0,0:0,1:0,2:0}; ids.forEach(p=>c[gr(p.id)]++); return c; }
-function bar(){ const c=stats(P), n=P.length;
-  return `<div class="bar" role="img" aria-label="umím ${c[2]}, s chybou ${c[1]}, neumím ${c[0]}, z ${n}">
-  <i style="width:${c[2]/n*100}%;background:var(--ok)"></i><i style="width:${c[1]/n*100}%;background:var(--mid)"></i><i style="width:${c[0]/n*100}%;background:var(--bad)"></i></div>
-  <div class="legend"><span class="g2">umím ${c[2]}</span> · <span class="g1">s chybou ${c[1]}</span> · <span class="g0">neumím ${c[0]}</span> · nezkoušeno ${c["-1"]} z ${n}</div>`; }
-
 /* losování: slabá místa a dlouho neviděné mají větší váhu */
 function draw(){
   let pool=P.filter(p=>(!filterCh||p.ch===filterCh)&&(!cur||p.id!==cur.id));
@@ -116,84 +164,102 @@ function draw(){
   while((x-=w[i])>0 && i<pool.length-1) i++;
   open(pool[i].id);
 }
-function open(id){ cur=PI[id]; step=0; hint=false; view="exam"; startTimer(); render(); window.scrollTo(0,0); }
+function open(id){ cur=PI[id]; step=0; hint=false; view="exam"; startTimer(); render(); window.scrollTo(0,0); document.activeElement&&document.activeElement.blur(); }
 
 function chSelect(){ return `<select id="ch" aria-label="Kapitola"><option value="0">Všechny kapitoly</option>${CH.map((c,i)=>`<option value="${i+1}" ${filterCh===i+1?"selected":""}>${i+1}. ${c}</option>`).join("")}</select>`; }
+const dock = html => { const d=document.getElementById("dock"); d.hidden=!html; document.getElementById("dockIn").innerHTML=html||""; };
+
+function map(){
+  return `<div class="map">${CH.map((c,i)=>{const L=P.filter(p=>p.ch===i+1), ok=L.filter(p=>gr(p.id)===2).length;
+    return `<div class="chap"><button data-chap="${i+1}" title="Losovat z této kapitoly">${i+1}. ${c}<small>umím ${ok} z ${L.length}</small></button>
+    <div class="verts">${L.map(p=>`<button class="s${gr(p.id)}" data-open="${p.id}" title="${p.id} ${esc(p.title.replace(/\$/g,""))}" aria-label="Příklad ${p.id}, ${GL[gr(p.id)]}"></button>`).join("")}</div></div>`;}).join("")}</div>`;
+}
 
 function vExam(){
-  if(!cur) return h(`<div class="card"><h2>Zkouška nanečisto</h2>
-    <p>Vylosuj příklad, vyřeš ho <strong>na papíře</strong> se všemi předpoklady a odkazy na věty, teprve potom otevři řešení.</p>
-    <div class="row">${chSelect()}<button class="primary" data-a="draw">Vylosovat příklad</button></div></div>${bar()}`);
+  if(!cur){
+    const c=stats(P);
+    h(`<div class="sheet"><p>Vylosuj příklad a vyřeš ho <strong>na papíře</strong> se všemi předpoklady a odkazy na věty. Řešení otevři až potom.</p>
+      <div class="row">${chSelect()}<button class="primary" data-a="draw">Vylosovat příklad</button></div></div>
+      ${map()}
+      <p class="legend">Každý bod je jeden příklad, klepnutím ho otevřeš. <span class="g2">● umím ${c[2]}</span> &nbsp;<span class="g1">● s chybou ${c[1]}</span> &nbsp;<span class="g0">● neumím ${c[0]}</span> &nbsp;○ nezkoušeno ${c["-1"]}</p>`);
+    return dock("");
+  }
   const p=cur, steps=p.s, done=step>=steps.length;
-  let out=`<div class="card"><h2><span class="num">${p.id}</span> · ${inline(p.title)} · ${CH[p.ch-1]} · ${GL[gr(p.id)]}</h2>${md(p.z)}</div>`;
-  if(hint) out+=`<div class="card hint"><h2>Nápověda</h2>${md(p.h)}</div>`;
+  let out=`<div class="meta"><b>${p.id}</b><span class="what">${inline(p.title)}<br><small>${CH[p.ch-1]}, ${GL[gr(p.id)]}</small></span><button class="quiet" data-a="home">Zpět na přehled</button></div>
+    <div class="sheet">${md(p.z)}</div>`;
+  if(hint) out+=`<div class="note"><h2>Nápověda</h2>${md(p.h)}</div>`;
   if(step>0){
-    out+=`<div class="card"><h2>Řešení ${Math.min(step,steps.length)}/${steps.length}</h2>${steps.slice(0,step).map(md).join("")}</div>`;
+    const left=steps.length-step;
+    out+=`<ol class="steps">${steps.slice(0,step).map(s=>`<li class="step">${md(s)}</li>`).join("")}${left>0?`<li class="step todo">zbývá kroků: ${left}</li>`:""}</ol>`;
   }
   if(done){
-    if(p.p) out+=`<div class="card warn"><h2>Pozor u zkoušky</h2>${md(p.p)}</div>`;
-    out+=`<div class="row">${refBtns(p.u)}</div>
-    <p class="legend">Ohodnoť podle toho, co bylo na papíře. Chybějící předpoklad nebo krok = „s chybou“.</p>
-    <div class="row grade"><button class="g0" data-g="0">Neumím</button><button class="g1" data-g="1">S chybou</button><button class="g2" data-g="2">Umím</button></div>`;
-  } else {
-    out+=`<div class="row">${!hint&&step===0?'<button data-a="hint">Nápověda</button>':""}
-    <button class="primary" data-a="step">${step?"Další krok":"Ukázat první krok"}</button>
-    <button data-a="all">Celé řešení</button></div>`;
+    if(p.p) out+=`<div class="note warn"><h2>Pozor u zkoušky</h2>${md(p.p)}</div>`;
+    out+=`<h2 style="margin-top:22px">Použité pojmy a věty</h2><div class="row">${refBtns(p.u)}</div>
+    <p class="legend">Ohodnoť to, co bylo na papíře. Chybějící předpoklad nebo krok znamená „s chybou“.</p>`;
   }
-  out+=`<div class="row">${chSelect()}<button data-a="draw">Losovat jiný</button></div>${bar()}`;
   h(out);
+  dock(done
+    ? `<button class="g g0" data-g="0">Neumím<kbd>1</kbd></button><button class="g g1" data-g="1">S chybou<kbd>2</kbd></button><button class="g g2" data-g="2">Umím<kbd>3</kbd></button>`
+    : `<button class="primary grow" data-a="step">${step?"Další krok":"Ukázat první krok"}<kbd>mezerník</kbd></button>
+       ${!hint&&step===0?'<button data-a="hint">Nápověda<kbd>H</kbd></button>':""}
+       <button data-a="all">Celé řešení</button><button class="quiet" data-a="draw">Jiný příklad<kbd>N</kbd></button>`);
 }
 
 function vList(){
-  h(`<div class="row">${chSelect()}
-    <select id="fg" aria-label="Stav">${[["all","Všechny stavy"],["-1","Nezkoušené"],["0","Neumím"],["1","S chybou"],["2","Umím"]].map(([v,l])=>`<option value="${v}" ${filterG===v?"selected":""}>${l}</option>`).join("")}</select></div>
-    <input id="q" type="search" placeholder="Hledat číslo nebo pojem (např. 6.21, kostra)" value="${esc(q).replace(/"/g,"&quot;")}">
+  dock("");
+  h(`<div class="row">${chSelect()}</div>
+    <div class="row" id="fg">${[["all","Vše"],["-1","Nezkoušené"],["0","Neumím"],["1","S chybou"],["2","Umím"]].map(([v,l])=>`<button class="chip" data-fg="${v}" aria-pressed="${filterG===v}">${l}</button>`).join("")}</div>
+    <input id="q" type="search" placeholder="Číslo nebo pojem, např. 6.21 nebo kostra" value="${esc(q).replace(/"/g,"&quot;")}">
     <div class="list" id="list"></div>`);
   fillList();
 }
 function fillList(){
   const n=q.trim().toLowerCase(), el=document.getElementById("list");
   const L=P.filter(p=>(!filterCh||p.ch===filterCh)&&(filterG==="all"||String(gr(p.id))===filterG)&&(!n||(/^\d/.test(n)?p.id.startsWith(n):(p.title+" "+p.z).toLowerCase().includes(n))));
-  el.innerHTML=L.map(p=>`<button data-open="${p.id}"><span class="num">${p.id}</span><span>${inline(p.title)}</span><span class="dot g${gr(p.id)}">${gr(p.id)<0?"":GL[gr(p.id)]}</span></button>`).join("")||"<p>Nic neodpovídá filtru.</p>";
+  let last=0;
+  el.innerHTML=L.map(p=>{const head=p.ch!==last?`<h2>${p.ch}. ${CH[p.ch-1]}</h2>`:""; last=p.ch;
+    return head+`<button data-open="${p.id}"><span class="n">${p.id}</span><span>${inline(p.title)}</span><span class="dot g${gr(p.id)}">${gr(p.id)<0?"":GL[gr(p.id)]}</span></button>`;}).join("")||"<p>Nic neodpovídá. Zkus jiný pojem nebo zruš filtr.</p>";
   tex(el);
 }
 
 /* kartičky */
-let kType="all", kQueue=null, kShown=false;
+let kType="all", kQueue=null, kShown=false, kTotal=0;
 function kBuild(){
   const L=T.filter(t=>kType==="all"||t.k===kType);
-  kQueue=L.map(t=>({t,w:(S.c[t.id]===1?2:S.c[t.id]===0?0:1)+Math.random()})).sort((a,b)=>a.w-b.w).map(x=>x.t); kShown=false;
+  kQueue=L.map(t=>({t,w:(S.c[t.id]===1?2:S.c[t.id]===0?0:1)+Math.random()})).sort((a,b)=>a.w-b.w).map(x=>x.t); kShown=false; kTotal=L.length;
 }
 function vCards(){
   if(!kQueue) kBuild();
   const t=kQueue[0];
-  const sel=`<select id="kt" aria-label="Typ kartiček">${[["all","Definice, věty i domněnky"],["def","Jen definice"],["veta","Jen věty"],["hyp","Jen domněnky"]].map(([v,l])=>`<option value="${v}" ${kType===v?"selected":""}>${l}</option>`).join("")}</select>`;
-  if(!t) return h(`<div class="row">${sel}</div><div class="card"><p>Kolo hotové.</p><button class="primary" data-a="kagain">Další kolo (nejdřív slabé)</button></div>`);
+  const chips=`<div class="row">${[["all","Všechno"],["def","Definice"],["veta","Věty"],["hyp","Domněnky"]].map(([v,l])=>`<button class="chip" data-kt="${v}" aria-pressed="${kType===v}">${l}</button>`).join("")}</div>`;
+  if(!t){ h(`${chips}<div class="sheet flash"><p>Kolo hotové.</p></div>`); return dock(`<button class="primary grow" data-a="kagain">Další kolo, nejdřív slabé</button>`); }
   const ask = t.k==="def" ? "Vyslov přesnou definici." : t.k==="hyp" ? "Vyslov domněnku." : "Vyslov větu se všemi předpoklady a naznač důkaz.";
-  h(`<div class="row">${sel}<span class="legend">zbývá ${kQueue.length}</span></div>
-   <div class="card"><h2>${ask}</h2><p><strong>${inline(title(t))}</strong></p>
-   ${kShown?`<hr>${md(t.s)}${t.d?`<p><strong>Myšlenka důkazu:</strong></p>${md(t.d)}`:""}`:""}</div>
-   ${kShown?`<div class="row grade"><button class="g0" data-k="0">Neuměla</button><button class="g2" data-k="1">Uměla</button></div>`:`<div class="row"><button class="primary" data-a="kshow">Otočit</button></div>`}`);
+  h(`${chips}<div class="legend">zbývá ${kQueue.length} z ${kTotal}</div><div class="bar"><i style="width:${Math.max(0,100-kQueue.length/kTotal*100)}%"></i></div>
+   <div class="sheet flash"><p class="name">${inline(title(t))}</p>
+   ${kShown?`<hr>${md(t.s)}${t.d?`<p><strong>Myšlenka důkazu:</strong></p>${md(t.d)}`:""}`:`<p class="legend">${ask}</p>`}</div>`);
+  dock(kShown?`<button class="g g0" data-k="0">Neuměla<kbd>1</kbd></button><button class="g g2" data-k="1">Uměla<kbd>2</kbd></button>`
+             :`<button class="primary grow" data-a="kshow">Otočit<kbd>mezerník</kbd></button>`);
 }
 
 function vTraps(){
+  dock("");
   const traps=P.filter(p=>p.p);
-  h(`<div class="card warn"><h2>Chyby v zadání příkladů</h2><ul>
+  h(`<h2>Chyby v zadání příkladů</h2><div class="note warn"><ul>
   <li><strong>1.26:</strong> místo $G_2\\circ G_2$ má být $G_2\\circ G_1$.</li>
   <li><strong>2.10:</strong> bez předpokladu souvislosti neplatí ($C_3\\cup C_3$).</li>
   <li><strong>3.14:</strong> chybí $|V|\\ge k+1$.</li>
   <li><strong>7.17:</strong> potřebuje $|V|\\ge 4$.</li>
   <li><strong>7.3:</strong> dvě řešení, $k=3$ i $k=4$.</li></ul></div>
-  <div class="card warn"><h2>Překlepy ve skriptech</h2><ul>
+  <h2>Překlepy ve skriptech</h2><div class="note"><ul>
   <li>Sled: správně $e_i=v_{i-1}v_i$.</li>
   <li>$P_n$ má hrany $v_iv_{i+1}$ jen pro $i=1,\\dots,n-1$ (podobně zkontroluj $C_n$).</li>
   <li>Havel–Hakimi: $S'=(d_2-1,\\dots,d_{d_1+1}-1,\\,d_{d_1+2},\\dots,d_n)$, potom znovu seřadit.</li>
   <li>Kruskal, důkaz: místo $w(e_1)$ čti $w(e_i)$.</li>
   <li>Definice doplňku: $\\overline G$ má hrany právě tam, kde je $G$ nemá.</li></ul></div>
-  <h2>Kde se ztrácejí body</h2>
-  <div class="list">${traps.map(p=>`<button data-open="${p.id}"><span class="num">${p.id}</span><span>${inline(p.p)}</span></button>`).join("")}</div>
-  <div class="card"><h2>Postup učení</h2><p>Kartičky s větami, potom losování po kapitolách, nakonec losování ze všeho. Příklad je hotový až po dvou správných řešeních v různé dny.</p></div>
-  <div class="row"><button data-a="reset">Vymazat můj postup</button><span id="rs"></span></div>`);
+  <h2 style="margin-top:24px">Kde se ztrácejí body</h2>
+  <div class="list">${traps.map(p=>`<button data-open="${p.id}"><span class="n">${p.id}</span><span>${inline(p.p)}</span></button>`).join("")}</div>
+  <h2 style="margin-top:24px">Postup učení</h2><p class="read">Kartičky s větami, potom losování po kapitolách, nakonec losování ze všeho. Příklad je hotový až po dvou správných řešeních v různé dny.</p>
+  <details><summary>Nastavení</summary><div class="row"><button data-a="reset">Vymazat můj postup</button><span id="rs"></span></div></details>`);
 }
 
 const TABS=[["exam","Zkouška"],["list","Příklady"],["cards","Kartičky"],["traps","Pasti"]];
@@ -201,28 +267,65 @@ function render(){
   document.getElementById("nav").innerHTML=TABS.map(([v,l])=>`<button data-v="${v}" aria-selected="${view===v}">${l}</button>`).join("");
   ({exam:vExam,list:vList,cards:vCards,traps:vTraps})[view]();
 }
+
+/* vzhled */
+let U={theme:"auto",size:1};
+try{ U=Object.assign(U, JSON.parse(localStorage.getItem(KEY+"-ui")||"{}")); }catch(e){}
+const THEMES={auto:"Auto",light:"Světlý",dark:"Tmavý"}, SIZES=[16,18,21];
+function applyUI(){
+  const r=document.documentElement;
+  if(U.theme==="auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme",U.theme);
+  r.style.setProperty("--fs",SIZES[U.size]+"px");
+  document.getElementById("theme").textContent=THEMES[U.theme];
+  try{ localStorage.setItem(KEY+"-ui", JSON.stringify(U)); }catch(e){}
+}
+
+function home(){ cur=null; view="exam"; clearTimer(); render(); window.scrollTo(0,0); }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return; const d=b.dataset;
-  if(d.v){ view=d.v; if(view!=="exam") clearTimer(); render(); }
+  if(b.id==="theme"){ const k=Object.keys(THEMES); U.theme=k[(k.indexOf(U.theme)+1)%k.length]; applyUI(); }
+  else if(b.id==="size"){ U.size=(U.size+1)%SIZES.length; applyUI(); }
+  else if(d.v){ if(d.v==="exam"&&view==="exam") return home(); view=d.v; if(view!=="exam") clearTimer(); render(); window.scrollTo(0,0); }
   else if(d.ref) showRef(d.ref);
   else if(d.open) open(d.open);
+  else if(d.chap){ filterCh=+d.chap; draw(); }
+  else if(d.fg){ filterG=d.fg; render(); }
+  else if(d.kt){ kType=d.kt; kBuild(); render(); }
   else if(d.g!==undefined){ S.n++; S.g[cur.id]={v:+d.g,n:S.n}; save(); draw(); }
-  else if(d.k!==undefined){ const t=kQueue.shift(); S.c[t.id]=+d.k; if(d.k==="0") kQueue.splice(Math.min(5,kQueue.length),0,t); kShown=false; save(); render(); }
+  else if(d.k!==undefined){ const t=kQueue.shift(); S.c[t.id]=+d.k; if(d.k==="0") kQueue.splice(Math.min(5,kQueue.length),0,t); kShown=false; save(); render(); window.scrollTo(0,0); }
+  else if(d.a==="home") home();
   else if(d.a==="draw") draw();
   else if(d.a==="hint"){ hint=true; render(); }
-  else if(d.a==="step"){ step++; if(step>=cur.s.length) stopTimer(); render(); }
+  else if(d.a==="step"){ step++; if(step>=cur.s.length) stopTimer(); render(); reveal(); }
   else if(d.a==="all"){ step=cur.s.length; stopTimer(); render(); }
   else if(d.a==="kshow"){ kShown=true; render(); }
   else if(d.a==="kagain"){ kBuild(); render(); }
   else if(d.a==="reset"){ document.getElementById("rs").innerHTML='<button class="g0" data-a="reset2">Opravdu smazat</button>'; }
-  else if(d.a==="reset2"){ S={g:{},c:{},n:0}; save(); cur=null; view="exam"; clearTimer(); render(); }
+  else if(d.a==="reset2"){ S={g:{},c:{},n:0}; save(); home(); }
+});
+/* nově odkrytý krok posuň do zorného pole */
+function reveal(){
+  const s=[...main.querySelectorAll(".step:not(.todo)")].pop(); if(!s) return;
+  const r=s.getBoundingClientRect();
+  if(r.bottom>innerHeight-100) window.scrollBy({top:Math.min(r.bottom-innerHeight+120, r.top-130),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+}
+/* klávesy: mezerník = další krok nebo otočit, 1-3 = hodnocení, H nápověda, N jiný příklad */
+document.addEventListener("keydown",e=>{
+  if(dlg.open||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.closest("input,select,textarea,summary")) return;
+  const k=e.key.toLowerCase();
+  if(k===" "&&e.target.closest("button")) return;
+  const press=s=>{ const b=document.querySelector("#dock "+s); if(b){ e.preventDefault(); b.click(); } };
+  if(k===" ") press('[data-a=step],#dock [data-a=kshow]');
+  else if(k==="h") press("[data-a=hint]");
+  else if(k==="n"&&view==="exam") { if(cur){ e.preventDefault(); draw(); } }
+  else if(view==="exam"&&"123".includes(k)) press(`[data-g="${+k-1}"]`);
+  else if(view==="cards"&&"12".includes(k)) press(`[data-k="${+k-1}"]`);
 });
 document.addEventListener("change",e=>{
   if(e.target.id==="ch"){ filterCh=+e.target.value; if(view==="list") fillList(); }
-  if(e.target.id==="fg"){ filterG=e.target.value; fillList(); }
-  if(e.target.id==="kt"){ kType=e.target.value; kBuild(); render(); }
 });
 document.addEventListener("input",e=>{ if(e.target.id==="q"){ q=e.target.value; fillList(); } });
+applyUI();
 render();
 </script>
 </body>
