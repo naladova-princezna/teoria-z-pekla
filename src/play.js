@@ -165,7 +165,7 @@ function gameStatus(){
 }
 function gameHTML(){
   const G=game;
-  return `<h2 class="big-h">${G.g.name}</h2><p class="read">${G.g.task}</p><p class="legend">${G.L.note}</p>${boardSVG()}
+  return `<h2 class="big-h">${G.g.name}</h2><p class="read">${G.g.task}</p>${helpBox(GHELP[G.id])}<p class="legend">${G.L.note}</p>${boardSVG()}
     <p class="legend center" id="gstat" role="status">${G.msg||gameStatus()}</p>
     ${G.won?`<div class="note win" role="status"><h2>Vyšlo to. Právě jsi použila kus teorie.</h2><p>${G.g.why}</p></div>`:""}`;
 }
@@ -221,7 +221,8 @@ function figureOf(g){
 }
 function vMore(){
   dock("");
-  h(`<div class="stack left"><button data-v="list">Všech 146 příkladů</button><button data-v="cards">Kartičky definic a vět</button><button data-v="traps">Pasti a chyby v zadání</button></div>`);
+  h(`<div class="stack left"><button data-v="list">Všech 146 příkladů</button><button data-v="cards">Kartičky definic a vět</button><button data-v="traps">Pasti a chyby v zadání</button></div>
+    <div class="stack left"><button data-a="reset">Vymazat můj postup</button><p class="legend">Smaže dobyté úrovně, hry, hodnocení příkladů a kartiček i tvůj graf. Nejde to vrátit.</p><span id="rs"></span></div>`);
 }
 
 /* ovládání nových obrazovek */

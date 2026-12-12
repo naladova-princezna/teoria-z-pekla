@@ -177,6 +177,12 @@ svg.mini{width:100%;max-width:110px}.given svg.mini{max-width:150px}
 .lv span{font-size:13px;line-height:1.3}
 .lv.done b{background:var(--ok);color:var(--card)}
 .lv.next{border:2px solid var(--acc)}.lv.next b{background:var(--acc);color:var(--card)}
+.how{background:var(--soft);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:calc(var(--fs) - 1px);line-height:1.5}
+.how p{margin:4px 0}
+.conds{list-style:none;padding:0;margin:10px 0}
+.conds li{display:flex;gap:8px;align-items:start;padding:3px 0;font-weight:600}
+.conds li::before{content:"○";color:var(--mut)}
+.conds li.ok{color:var(--ok)}.conds li.ok::before{content:"✓";color:var(--ok)}
 </style>
 </head>
 <body>
@@ -345,8 +351,7 @@ function vTraps(){
   <li>Definice doplňku: $\\overline G$ má hrany právě tam, kde je $G$ nemá.</li></ul></div>
   <h2 style="margin-top:24px">Kde se ztrácejí body</h2>
   <div class="list">${traps.map(p=>`<button data-open="${p.id}"><span class="n">${p.id}</span><span>${inline(p.p)}</span></button>`).join("")}</div>
-  <h2 style="margin-top:24px">Postup učení</h2><p class="read">Kartičky s větami, potom losování po kapitolách, nakonec losování ze všeho. Příklad je hotový až po dvou správných řešeních v různé dny.</p>
-  <details><summary>Nastavení</summary><div class="row"><button data-a="reset">Vymazat můj postup</button><span id="rs"></span></div></details>`);
+  <h2 style="margin-top:24px">Postup učení</h2><p class="read">Kartičky s větami, potom losování po kapitolách, nakonec losování ze všeho. Příklad je hotový až po dvou správných řešeních v různé dny.</p>`);
 }
 
 const TABS=[["today","Dnes"],["games","Hry"],["learn","Učení"],["exam","Zkouška"],["more","Víc"]];
@@ -413,7 +418,7 @@ document.addEventListener("click",e=>{
   else if(d.a==="kshow"){ kShown=true; render(); }
   else if(d.a==="kagain"){ kBuild(); render(); }
   else if(d.a==="reset"){ document.getElementById("rs").innerHTML='<button class="g0" data-a="reset2">Opravdu smazat</button>'; }
-  else if(d.a==="reset2"){ S={g:{},c:{},l:{},n:0,m:{},v:0,days:[],won:{},at:{}}; save(); home(); }
+  else if(d.a==="reset2"){ S={g:{},c:{},l:{},n:0,m:{},v:0,days:[],won:{},at:{}}; save(); cur=null; kQueue=null; view="today"; clearTimer(); render(); window.scrollTo(0,0); }
 });
 /* nově odkrytý krok posuň do zorného pole */
 function reveal(){

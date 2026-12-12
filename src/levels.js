@@ -74,7 +74,7 @@ const LEVELS={
  proof:["Vezmu úplný graf K_n.","Každý vrchol sousedí se všemi ostatními, jeho stupeň je n−1.","Součet stupňů je n(n−1).","Podle principu sudosti je 2m = n(n−1).","Tedy m = n(n−1)/2."]},
 "1.2":{tasks:[
   {kind:"build",q:"Postav doplněk čárkovaného grafu.",v:ring(5),ref:[[0,1],[1,2],[2,3],[3,0],[0,4]],ok:g=>H.same(g,[[0,2],[1,3],[1,4],[2,4],[3,4]]),sol:[[0,2],[1,3],[1,4],[2,4],[3,4]],why:"Doplněk má hrany přesně tam, kde je původní graf nemá."},
-  {kind:"judge",q:"Které grafy jsou izomorfní s kružnicí C₅?",items:[{v:ring(5),e:[[0,2],[2,4],[4,1],[1,3],[3,0]]},{v:ring(5),e:[[0,1],[1,2],[2,3],[3,0],[0,4]]},{v:ring(5),e:[[0,1],[1,2],[2,0],[3,4]]},{v:[[20,20],[80,20],[50,50],[20,80],[80,80]],e:[[0,4],[4,1],[1,3],[3,2],[2,0]]}],test:g=>H.iso(g,G(5,cyc(5))),why:"Nezáleží na kreslení, jen na sousednosti. Stupně musí sedět, ale samy nestačí."},
+  {kind:"judge",q:"Které grafy jsou izomorfní s kružnicí C₅?",items:[{v:ring(5),e:[[0,2],[2,4],[4,1],[1,3],[3,0]]},{v:ring(5),e:[[0,1],[1,2],[2,3],[3,0],[0,4]]},{v:ring(5),e:[[0,1],[1,2],[2,0],[3,4]]},{v:[[20,20],[80,20],[50,68],[20,80],[80,80]],e:[[0,4],[4,1],[1,3],[3,2],[2,0]]}],test:g=>H.iso(g,G(5,cyc(5))),why:"Nezáleží na kreslení, jen na sousednosti. Stupně musí sedět, ale samy nestačí."},
   {kind:"pickv",q:"Vyber vrcholy, které tvoří indukovanou kružnici C₄.",v:[[20,20],[55,20],[55,60],[20,60],[85,40],[40,90]],e:[[0,1],[1,2],[2,3],[3,0],[1,4],[0,2],[3,5],[2,5],[4,5]],ok:(S,g)=>{ const E=g.E.filter(([a,b])=>S.includes(a)&&S.includes(b)); return S.length===4&&E.length===4&&S.every(v=>E.filter(e=>e.includes(v)).length===2); },sol:[1,2,5,4],why:"Indukovaný podgraf bere všechny hrany mezi vybranými vrcholy, úhlopříčku nejde vynechat."}],
  goal:"Není-li G souvislý, je jeho doplněk souvislý.",
  proof:["Nechť G není souvislý a u, v jsou libovolné vrcholy.","Leží-li v různých komponentách G, sousedí v doplňku.","Leží-li ve stejné komponentě, vezmu vrchol w z jiné komponenty.","V doplňku jsou pak hrany uw i wv.","Mezi u a v tedy v doplňku vede cesta délky nejvýše 2."]},
@@ -194,7 +194,7 @@ const LEVELS={
  goal:"Rovinný graf s n ≥ 3 má m ≤ 3n−6.",
  proof:["Vezmu souvislý rovinný graf s n ≥ 3.","Každou stěnu ohraničují aspoň 3 hrany.","Každá hrana leží nejvýše u dvou stěn, tedy 3f ≤ 2m.","Z Eulerova vzorce je f = 2 − n + m.","Dosazením 3(2 − n + m) ≤ 2m, tedy m ≤ 3n − 6."]},
 "7.3":{tasks:[
-  {kind:"build",q:"Postav 4-regulární graf na 6 vrcholech: je to osmistěn.",v:[[50,5],[95,85],[5,85],[50,68],[34,40],[66,40]],ok:g=>H.deg(g).every(d=>d===4),sol:full(6).filter(([a,b])=>!(a===0&&b===3)&&!(a===1&&b===4)&&!(a===2&&b===5)),why:"Platónských těles je právě pět, plyne to z Eulerova vzorce."},
+  {kind:"build",q:"Postav 4-regulární graf na 6 vrcholech: je to osmistěn.",v:[[50,2],[98,90],[2,90],[50,72],[38,52],[62,52]],ok:g=>H.deg(g).every(d=>d===4),sol:full(6).filter(([a,b])=>!(a===0&&b===3)&&!(a===1&&b===4)&&!(a===2&&b===5)),why:"Platónských těles je právě pět, plyne to z Eulerova vzorce."},
   {kind:"color",k:4,q:"Mapa jako graf: sousední státy různou barvou.",v:[...ring(5,42),[50,50]],e:[...cyc(5),...H.range(5).map(i=>[i,5])],sol:[1,2,1,2,3,4],why:"Rovinné grafy zvládneš 4 barvami. Dokazovat budeš 5."}],
  goal:"Každý rovinný graf lze obarvit 5 barvami.",
  proof:["Vezmu vrchol v stupně nejvýše 5 a G − v obarvím 5 barvami (indukce).","Problém je jen, když má v pět sousedů v₁, …, v₅ pěti různých barev.","Prohodím barvy 1 a 3 v Kempeho řetězci z v₁.","Dojde-li řetězec do v₃, uzavírá s v křivku oddělující v₂ od v₄.","Pak prohodím barvy 2 a 4 od v₂ a pro v se uvolní barva."]},
@@ -252,7 +252,8 @@ function solved(){
 function solveTask(){ M.done=true; M.msg=""; render(); }
 function check(){
   if(solved()) return solveTask();
-  M.fails++; M.msg="Ještě ne. Zkus jednu věc změnit."; render();
+  M.fails++; const t=task(), n=t.items.filter((_,i)=>M.sel.includes(i)!==truth(i)).length;
+  M.msg=`Špatně zařazené: ${n}. Projdi každou možnost podle návodu nahoře.`; render();
 }
 function giveUp(){ const t=task(); if(t.impossible){ M.done=true; M.msg=""; return render(); }
   if(t.kind==="build") M.edges=[...(t.fix||[]),...t.sol.filter(e=>!(t.fix||[]).some(f=>eq(e,f)))];
@@ -274,18 +275,20 @@ function tapV(v){
   } else if(t.kind==="pickv") toggle(M.sel,v);
   else if(t.kind==="color") M.col[v]=((M.col[v]||0)+1)%(t.k+1);
   else if(t.kind==="lists"){ const L=t.lists[v], i=L.indexOf(M.col[v]); M.col[v]=i<0?L[0]:L[i+1]||0; }
-  else if(t.kind==="greedy"){ if(!M.order.includes(v)) M.order.push(v); if(M.order.length===t.v.length) return check(); }
+  else if(t.kind==="greedy"){ if(!M.order.includes(v)) M.order.push(v); if(M.order.length===t.v.length&&!solved()) M.msg="Tohle pořadí cíl nesplnilo. Dej Znovu a zkus jiné."; }
   else if(t.kind==="peel"){ if(M.order.includes(v)) return;
     const gone=new Set(M.order), g=curG(), d=w=>H.nbr(g,w,gone).length, min=Math.min(...H.range(g.n).filter(w=>!gone.has(w)).map(d));
     if(d(v)!==min) M.msg=`Tenhle má teď stupeň ${d(v)}, ale někdo má jen ${min}.`; else M.order.push(v);
     if(M.order.length===t.v.length) return solveTask(); }
-  render();
+  if(t.kind==="build"&&M.from!==null) M.msg="Teď klepni na druhý vrchol a vznikne mezi nimi čára.";
+  settle();
 }
+function settle(){ if(!task().impossible&&solved()) solveTask(); else render(); }
 function tapE(k){
   if(M.done) return; const t=task(); M.msg="";
   if(t.kind==="picke") toggle(M.sel,k);
   else if(t.kind==="colore") M.col[k]=((M.col[k]||0)+1)%(t.k+1);
-  render();
+  settle();
 }
 function crossCount(){ const t=task(); const keep=game; game={pos:M.pos,L:{e:t.e}}; const c=crossings(); game=keep; return c; }
 
@@ -332,22 +335,27 @@ function miniSVG(f){
   return `<svg class="mini" viewBox="-12 -12 124 124">${f.e.map(([a,b],k)=>`<line x1="${f.v[a][0]}" y1="${f.v[a][1]}" x2="${f.v[b][0]}" y2="${f.v[b][1]}"/>`+(f.en?lbl((f.v[a][0]+f.v[b][0])/2,(f.v[a][1]+f.v[b][1])/2-3,f.en[k]):"")).join("")}${f.v.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6"/>`).join("")}</svg>`;
 }
 const HOW={build:"Klepni na dva vrcholy: hrana vznikne nebo zmizí.",pickv:"Vyber klepnutím vrcholy.",picke:"Vyber klepnutím hrany.",color:"Klepáním měníš barvu vrcholu.",colore:"Klepáním měníš barvu hrany.",lists:"Klepáním vybíráš ze seznamu vrcholu.",judge:"Vyber všechny, které platí.",greedy:"Klepnutím určuješ pořadí, barva se přidělí sama.",peel:"Klepnutím vrchol odebereš.",cross:"Táhni vrcholy."};
+const helpOf=()=>HELP[M.l.id].t[M.i];
+function condsHTML(){
+  const t=task(), h=helpOf(); if(!h||!h.c) return "";
+  const x={g:curG(),S:M.sel,col:M.col,t,order:M.order}; x.d=H.deg(x.g);
+  return h.c(x).map(([s,ok])=>`<li class="${ok?"ok":""}">${s}</li>`).join("");
+}
+function helpBox(h){ return `<div class="how"><p><strong>Co to znamená:</strong> ${h.w}</p><p><strong>Jak začít:</strong> ${h.t}</p></div>`; }
 function taskHTML(){
-  const t=task();
-  let body="";
+  const t=task(), h=helpOf();
+  let body="", wrong=0;
   if(t.kind==="judge"){
-    body=`<div class="tiles">${t.items.map((it,i)=>`<button class="tile judge" data-tj="${i}" aria-pressed="${M.sel.includes(i)}" ${M.done?"disabled":""}>${it.e?miniSVG(it):`<strong>${it.t}</strong>`}</button>`).join("")}</div>`;
+    body=`<div class="tiles">${t.items.map((it,i)=>`<button class="tile judge" data-tj="${i}" aria-pressed="${M.sel.includes(i)}" ${M.done?"disabled":""}>${it.e?miniSVG(it):`<strong>${it.t}</strong>`}<span class="legend">${M.done?`${truth(i)?"ano":"ne"}: ${h.r[i]}`:`obrázek ${i+1}`.replace("obrázek",it.e?"obrázek":"možnost")}</span></button>`).join("")}</div>`;
   } else body=(t.fig?`<div class="given">${miniSVG(t.fig)}<span class="legend">graf G</span></div>`:"")+taskSVG();
-  let status="";
-  if(t.kind==="build") status=`hran: ${M.edges.length}`;
-  if(t.kind==="cross") status=crossCount().touch?"Vrchol nesmí ležet na hraně.":`křížení: ${crossCount().count}, cíl ${t.target}`;
-  if(t.kind==="pickv"||t.kind==="picke") status=`vybráno: ${M.sel.length}`;
-  return `<p class="ask">${t.q}</p><p class="legend">${HOW[t.kind]}</p>${body}<p class="legend center" id="tstat" role="status">${M.msg||status}</p>
+  return `<p class="ask">${t.q}</p>${helpBox(h)}${h.c?`<ul class="conds" id="conds" role="status">${condsHTML()}</ul>`:""}<p class="legend">${HOW[t.kind]}</p>${body}<p class="legend center" id="tstat" role="status">${M.msg}</p>
     ${M.done?`<div class="note win" role="status"><h2>${t.impossible?"Správně, nejde to.":"Vyšlo to."}</h2><p>${t.why}</p></div>`:""}`;
 }
+const truth=i=>{ const t=task(), it=t.items[i]; return t.ans?t.ans[i]:t.test(it.e?{n:it.v.length,E:it.e}:it); };
 function proofHTML(){
   const L=LEVELS[M.l.id], n=L.proof.length;
   return `<p class="ask">Postav důkaz. Klepej kroky ve správném pořadí.</p><div class="note"><p><strong>${esc(L.goal)}</strong></p></div>
+    <div class="how"><p><strong>Lidsky:</strong> ${HELP[M.l.id].p}</p><p><strong>Jak na to:</strong> důkaz začíná tím, co předpokládáš, a končí tím, co jsi chtěla ukázat. Najdi nejdřív první krok.</p></div>
     <ol class="steps">${L.proof.slice(0,M.placed).map(s=>`<li class="step">${esc(s)}</li>`).join("")}</ol>
     ${M.done?`<div class="note win" role="status"><h2>Důkaz stojí.</h2><p>Řekni ho ještě jednou nahlas bez koukání. Takhle ho budeš potřebovat u zkoušky.</p></div>`
     :`<div class="pool">${M.tiles.filter(i=>i>=M.placed).map(i=>`<button data-tp="${i}" class="${M.wrong===i?"shake":""} ${M.fails>1&&i===M.placed?"cue":""}">${esc(L.proof[i])}</button>`).join("")}</div>
@@ -372,7 +380,7 @@ function vMission(){
     return dock(M.ans===null?'<span class="legend">Tipnout si je v pořádku.</span>':next);
   }
   h(head+taskHTML());
-  const auto=t.kind==="greedy"||t.kind==="peel"||t.kind==="cross";
+  const auto=t.kind!=="judge";
   dock(M.done?next:`${auto?"":'<button class="primary grow" data-a="tcheck">Zkontrolovat</button>'}${t.impossible||t.kind==="build"?'<button data-a="tno">Nejde to</button>':""}${t.kind==="lists"?'<button data-a="tno">Nejde to</button>':""}<button data-a="treset">Znovu</button>${M.fails>1?'<button class="quiet" data-a="tshow">Ukázat řešení</button>':""}<button class="quiet" data-a="mnext">Přeskočit</button>`);
   if(M.done) document.querySelector(".note.win").scrollIntoView({block:"center",behavior:calm()?"auto":"smooth"});
   bindTask();
@@ -396,7 +404,7 @@ function bindTask(){
     const c=svg.querySelector(`[data-tv="${drag}"]`); c.setAttribute("cx",M.pos[drag][0]); c.setAttribute("cy",M.pos[drag][1]);
     const bad=crossCount().bad, lines=svg.querySelectorAll("line");
     t.e.forEach(([a,b],k)=>{ const L=lines[k]; L.setAttribute("x1",M.pos[a][0]); L.setAttribute("y1",M.pos[a][1]); L.setAttribute("x2",M.pos[b][0]); L.setAttribute("y2",M.pos[b][1]); L.setAttribute("class",bad.has(k)?"bad":""); });
-    document.getElementById("tstat").textContent=`křížení: ${crossCount().count}, cíl ${t.target}`; });
+    document.getElementById("conds").innerHTML=condsHTML(); });
   svg.addEventListener("pointerup",()=>{ if(drag===null) return; drag=null; moved(); });
   svg.addEventListener("pointercancel",()=>{ drag=null; });
 }
