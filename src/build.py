@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sestaví index.html z p*.txt, theory.txt a template.html."""
-import json, pathlib, re, sys
+import json, pathlib, random, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "index.html"
@@ -12,7 +12,7 @@ def blocks(path):
         ident, name = (x.strip() for x in head.split("|", 1))
         fields, key = {}, None
         for line in body.split("\n"):
-            m = re.match(r"^([ZHSUPKD]):(?: (.*))?$", line)
+            m = re.match(r"^([ZHSUPKDCFLXQW]):(?: (.*))?$", line)
             if m:
                 key = m.group(1)
                 fields[key] = [m.group(2)] if m.group(2) else []
@@ -42,7 +42,24 @@ assert len(ids) == len(set(ids)), "duplicitní kartička"
 missing = {(p["id"], u) for p in problems for u in p["u"] if u not in ids}
 assert not missing, ("neznámý odkaz", sorted(missing))
 
-data = json.dumps({"problems": problems, "theory": theory}, ensure_ascii=False).replace("</", "<\\/")
+lessons = []
+for i, n, f in blocks(HERE / "lessons.txt"):
+    q = f["Q"].split("\n")
+    lessons.append({
+        "id": i, "ch": int(i.split(".")[0]), "title": n,
+        "c": [x.strip() for x in f.get("C", "").split(",") if x.strip()],
+        "f": [x.strip() for x in f.get("F", "").split("||") if x.strip()],
+        "l": f["L"], "x": f.get("X", ""), "d": f.get("D", ""),
+        "q": q[0], "a": [[o[2:], o[0] == "*"] for o in q[1:] if o[:2] in ("- ", "* ")], "w": f["W"],
+    })
+for l in lessons:
+    random.Random(l["id"]).shuffle(l["a"])
+    assert sum(ok for _, ok in l["a"]) == 1, ("právě jedna správná odpověď", l["id"])
+    assert not [c for c in l["c"] if c not in ids], ("neznámá kartička", l["id"])
+uncovered = set(ids) - {c for l in lessons for c in l["c"]}
+assert not uncovered, ("kartičky mimo lekce", sorted(uncovered))
+
+data = json.dumps({"problems": problems, "theory": theory, "lessons": lessons}, ensure_ascii=False).replace("</", "<\\/")
 html = (HERE / "template.html").read_text(encoding="utf-8").replace("/*DATA*/null", data)
 OUT.write_text(html, encoding="utf-8")
-print(f"OK: {len(problems)} příkladů, {len(theory)} kartiček, {len(html.encode()) // 1024} kB -> {OUT}")
+print(f"OK: {len(problems)} příkladů, {len(theory)} kartiček, {len(lessons)} lekcí, {len(html.encode()) // 1024} kB -> {OUT}")

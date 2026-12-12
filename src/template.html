@@ -92,6 +92,29 @@ dialog::backdrop{background:rgba(10,14,30,.6)}
 .katex{font-size:1.08em}
 .sheet p,.step p,.note p,.note ul,.step ul,.read p{overflow-x:auto;overflow-y:hidden}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.figs{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+figure{margin:0;flex:1 1 180px;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+figure svg{width:100%;max-width:230px;max-height:200px}
+figure line{stroke:var(--mut);stroke-width:1.6}figure line.hl{stroke:var(--acc);stroke-width:4}
+figure circle{fill:var(--card);stroke:var(--ink);stroke-width:1.6}figure circle.hv{fill:var(--bad);stroke:var(--bad)}
+figure circle.c1{fill:#9db4ff}figure circle.c2{fill:#ffc46b}figure circle.c3{fill:#86dcae}figure circle.c4{fill:#f5a3c0}
+figure text{font:9px var(--sans);text-anchor:middle;fill:var(--ink)}figure circle[class*=c]+text,figure circle.hv+text{fill:#141928}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.trail{display:flex;list-style:none;padding:0;margin:0 0 18px;gap:4px}
+.trail li{flex:1}
+.trail button{width:100%;background:none;border:0;border-top:4px solid var(--line);border-radius:0;padding:6px 0;color:var(--mut)}
+.trail button[aria-current=step]{border-top-color:var(--acc);color:var(--ink);font-weight:600}
+.ltitle{font:700 24px/1.3 var(--serif);color:var(--ink)}
+.def{margin-bottom:12px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opts button{text-align:left;font-size:var(--fs);font-family:var(--serif)}
+.opts button:disabled{cursor:default;opacity:.65}
+.opts button.right{opacity:1;border:2px solid var(--ok)}
+.opts button.wrong{opacity:1;border:2px solid var(--bad)}
+.chh{margin:22px 0 4px}
+.mark{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--mut);align-self:center;flex:none}
+.mark.s1{background:var(--ok);border-color:var(--ok)}.mark.s0{background:var(--mid);border-color:var(--mid)}
+.dock .legend{flex:1;text-align:center;padding:9px 0}
 </style>
 </head>
 <body>
@@ -109,10 +132,12 @@ dialog::backdrop{background:rgba(10,14,30,.6)}
 <script>
 const DATA = /*DATA*/null;
 const P = DATA.problems, T = DATA.theory;
+const LS = DATA.lessons;
+const CH0 = ["Než začneš", ...["Základní pojmy","Stromy","Souvislost","Eulerovské a hamiltonovské","Párování","Barvení","Planární grafy"]];
 const PI = Object.fromEntries(P.map(p=>[p.id,p])), TI = Object.fromEntries(T.map(t=>[t.id,t]));
 const CH = ["Základní pojmy","Stromy","Souvislost","Eulerovské a hamiltonovské","Párování","Barvení","Planární grafy"];
 const KEY = "teoria-z-pekla-v1";
-let S = {g:{},c:{},n:0};
+let S = {g:{},c:{},l:{},n:0};
 try{ S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){}
 const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
 
@@ -152,7 +177,7 @@ function stopTimer(){ clearInterval(tick); tick=null; }
 function clearTimer(){ stopTimer(); timerEl.textContent=""; }
 
 /* stav */
-let view="exam", cur=null, step=0, hint=false, filterCh=0, filterG="all", q="";
+let view="learn", les=null, ls=0, ans=null, cur=null, step=0, hint=false, filterCh=0, filterG="all", q="";
 const gr = id => S.g[id] ? S.g[id].v : -1;
 const GL = {"-1":"nezkoušeno",0:"neumím",1:"s chybou",2:"umím"};
 function stats(ids){ const c={"-1":0,0:0,1:0,2:0}; ids.forEach(p=>c[gr(p.id)]++); return c; }
@@ -262,10 +287,61 @@ function vTraps(){
   <details><summary>Nastavení</summary><div class="row"><button data-a="reset">Vymazat můj postup</button><span id="rs"></span></div></details>`);
 }
 
-const TABS=[["exam","Zkouška"],["list","Příklady"],["cards","Kartičky"],["traps","Pasti"]];
+const TABS=[["learn","Učení"],["exam","Zkouška"],["list","Příklady"],["cards","Kartičky"],["traps","Pasti"]];
 function render(){
   document.getElementById("nav").innerHTML=TABS.map(([v,l])=>`<button data-v="${v}" aria-selected="${view===v}">${l}</button>`).join("");
-  ({exam:vExam,list:vList,cards:vCards,traps:vTraps})[view]();
+  ({learn:vLearn,exam:vExam,list:vList,cards:vCards,traps:vTraps})[view]();
+}
+
+/* učení: lekce po krocích */
+const SVGNS_W=150;
+function figure(spec){
+  const cut=spec.indexOf(" : "), head=spec.slice(0,cut).trim().split(/\s+/), cap=spec.slice(cut+3);
+  const kind=head.shift(); let V={}, E=[];
+  const opt={}; const args=head.filter(a=>{const m=a.match(/^(c|hl|hv)=(.*)$/); if(m){opt[m[1]]=m[2]; return false;} return true;});
+  const ring=(n,pre=0)=>{for(let i=0;i<n;i++){const t=2*Math.PI*i/n-Math.PI/2; V[i+pre]=[Math.cos(t),Math.sin(t)];}};
+  if(kind==="complete"||kind==="cycle"){ const n=+args[0]; ring(n); for(let i=0;i<n;i++){ if(kind==="cycle") E.push([""+i,""+(i+1)%n]); else for(let j=i+1;j<n;j++) E.push([""+i,""+j]); } }
+  else if(kind==="path"){ const n=+args[0]; for(let i=0;i<n;i++){V[i]=[i,0]; if(i) E.push([""+(i-1),""+i]);} }
+  else if(kind==="star"){ const n=+args[0]; ring(n,1); V[0]=[0,0]; for(let i=1;i<=n;i++) E.push(["0",""+i]); }
+  else if(kind==="bip"){ const a=+args[0], b=+args[1], w=Math.max(a,b)-1; for(let i=0;i<a;i++) V[i]=[i+(w-a+1)/2,0]; for(let j=0;j<b;j++){V[a+j]=[j+(w-b+1)/2,1.2]; for(let i=0;i<a;i++) E.push([""+i,""+(a+j)]);} }
+  else if(kind==="cube"){ const q=[[0,0],[3,0],[1,1],[2,1],[0,3],[3,3],[1,2],[2,2]]; q.forEach((p,i)=>V[i]=p); for(let i=0;i<8;i++) for(const b of [1,2,4]) if(!(i&b)) E.push([""+i,""+(i|b)]); }
+  else { const semi=args.indexOf(";"); args.slice(0,semi).forEach(a=>{const [n,xy]=a.split(":"); V[n]=xy.split(",").map(Number);}); E=args.slice(semi+1).map(e=>[e[0],e[1]]); }
+  const P2=Object.values(V), xs=P2.map(p=>p[0]), ys=P2.map(p=>p[1]);
+  const x0=Math.min(...xs), y0=Math.min(...ys), w=Math.max(...xs)-x0, hh=Math.max(...ys)-y0, s=110/Math.max(w,hh,1);
+  const at=n=>[(V[n][0]-x0)*s+(SVGNS_W-w*s)/2,(V[n][1]-y0)*s+12];
+  const HL=(opt.hl||"").split(",").filter(Boolean), isHl=(a,b)=>HL.includes(a+b)||HL.includes(b+a);
+  const names=Object.keys(V);
+  return `<figure><svg viewBox="0 0 ${SVGNS_W} ${hh*s+24}" role="img">${E.map(([a,b])=>{const p=at(a),r=at(b);return `<line x1="${p[0]}" y1="${p[1]}" x2="${r[0]}" y2="${r[1]}" class="${isHl(a,b)?"hl":""}"/>`;}).join("")}${names.map((n,i)=>{const p=at(n), col=opt.c?opt.c[i]:"", hv=(opt.hv||"").includes(n);
+    return `<circle cx="${p[0]}" cy="${p[1]}" r="7" class="${hv?"hv":""} ${col?"c"+col:""}"/>`+(/[a-z]/.test(n)?`<text x="${p[0]}" y="${p[1]+3}">${n}</text>`:col&&kind!=="star"?`<text x="${p[0]}" y="${p[1]+3}">${col}</text>`:"");}).join("")}</svg><figcaption>${inline(cap)}</figcaption></figure>`;
+}
+const PARTS=[["l","Pochop"],["s","Přesně"],["d","Důkaz"],["q","Ověř se"]];
+const nextLesson = () => LS.find(l=>S.l[l.id]!==1);
+function openLesson(id){ les=LS.find(l=>l.id===id); ls=0; ans=null; view="learn"; clearTimer(); render(); window.scrollTo(0,0); }
+function vLearn(){
+  if(!les){
+    const done=LS.filter(l=>S.l[l.id]===1).length, nx=nextLesson();
+    h(`<div class="sheet"><p>Jdi popořadě. Jedna lekce je jedna myšlenka: pochopit, přesně říct, dokázat, ověřit.</p>
+      <div class="row">${nx?`<button class="primary" data-les="${nx.id}">${done?"Pokračovat":"Začít"}: ${inline(nx.title)}</button>`:"<strong>Všechny lekce hotové. Teď losuj příklady.</strong>"}</div></div>
+      <div class="bar" style="margin-top:18px"><i style="width:${done/LS.length*100}%"></i></div><div class="legend">hotovo ${done} z ${LS.length} lekcí</div>
+      ${CH0.map((c,i)=>{const L=LS.filter(l=>l.ch===i); return `<h2 class="chh">${i?i+". ":""}${c}</h2><div class="list">${L.map(l=>`<button data-les="${l.id}"><span class="mark s${S.l[l.id]??""}"></span><span>${inline(l.title)}</span><span class="dot g${S.l[l.id]===1?2:S.l[l.id]===0?1:""}">${S.l[l.id]===1?"hotovo":S.l[l.id]===0?"zopakovat":""}</span></button>`).join("")}</div>`;}).join("")}`);
+    return dock("");
+  }
+  const l=les, parts=PARTS.filter(([k])=>k!=="d"||l.d), key=parts[ls][0];
+  let body="";
+  if(key==="l") body=`<div class="read">${md(l.l)}</div>${l.f.length?`<div class="figs">${l.f.map(figure).join("")}</div>`:""}`;
+  if(key==="s") body=`${l.c.filter(c=>c!=="LV").map(c=>`<div class="sheet def"><h2>${inline(title(TI[c]))}</h2>${md(TI[c].s)}</div>`).join("")}${l.x?`<div class="note"><h2>Příklad</h2>${md(l.x)}</div>`:""}`;
+  if(key==="d") body=`<div class="read">${md(l.d)}</div>${l.c.includes("LV")?`<div class="row">${refBtns(["LV"])}</div>`:""}`;
+  if(key==="q"){
+    const use=P.filter(p=>p.u.some(u=>l.c.includes(u))).slice(0,8);
+    body=`<div class="sheet"><p>${inline(l.q)}</p><div class="opts">${l.a.map(([txt,ok],i)=>`<button data-ans="${i}" class="${ans===null?"":ok?"right":ans===i?"wrong":""}" ${ans===null?"":"disabled"}>${inline(txt)}</button>`).join("")}</div></div>`;
+    if(ans!==null){ body+=`<div class="note ${l.a[ans][1]?"":"warn"}" role="status"><h2>${l.a[ans][1]?"Správně":"Špatně"}</h2>${md(l.w)}</div>`;
+      if(use.length) body+=`<h2 style="margin-top:20px">Příklady, kde to použiješ</h2><div class="row">${use.map(p=>`<button class="chip" data-open="${p.id}">${p.id}</button>`).join("")}</div>`; }
+  }
+  h(`<div class="meta"><span class="what"><strong class="ltitle">${inline(l.title)}</strong></span><button class="quiet" data-a="lhome">Zpět na lekce</button></div>
+    <ol class="trail">${parts.map(([k,n],i)=>`<li><button data-part="${i}" aria-current="${i===ls?"step":"false"}">${n}</button></li>`).join("")}</ol>${body}`);
+  const last=ls===parts.length-1;
+  dock(`${ls?'<button data-a="lback">Zpět</button>':""}${!last?`<button class="primary grow" data-a="lnext">Dál: ${parts[ls+1][1]}<kbd>mezerník</kbd></button>`
+    : ans===null?'<span class="legend">Vyber odpověď.</span>':`<button class="primary grow" data-a="ldone">Další lekce<kbd>mezerník</kbd></button>`}`);
 }
 
 /* vzhled */
@@ -285,8 +361,14 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return; const d=b.dataset;
   if(b.id==="theme"){ const k=Object.keys(THEMES); U.theme=k[(k.indexOf(U.theme)+1)%k.length]; applyUI(); }
   else if(b.id==="size"){ U.size=(U.size+1)%SIZES.length; applyUI(); }
-  else if(d.v){ if(d.v==="exam"&&view==="exam") return home(); view=d.v; if(view!=="exam") clearTimer(); render(); window.scrollTo(0,0); }
+  else if(d.v){ if(d.v==="exam"&&view==="exam") return home(); if(d.v==="learn"&&view==="learn") les=null; view=d.v; if(view!=="exam") clearTimer(); render(); window.scrollTo(0,0); }
   else if(d.ref) showRef(d.ref);
+  else if(d.les) openLesson(d.les);
+  else if(d.part!==undefined){ ls=+d.part; render(); window.scrollTo(0,0); }
+  else if(d.ans!==undefined){ ans=+d.ans; S.l[les.id]=les.a[ans][1]?1:0; save(); render(); }
+  else if(d.a==="lnext"||d.a==="lback"){ ls+=d.a==="lnext"?1:-1; render(); window.scrollTo(0,0); }
+  else if(d.a==="lhome"){ les=null; render(); window.scrollTo(0,0); }
+  else if(d.a==="ldone"){ const n=LS[LS.indexOf(les)+1]; if(n) openLesson(n.id); else { les=null; render(); } }
   else if(d.open) open(d.open);
   else if(d.chap){ filterCh=+d.chap; draw(); }
   else if(d.fg){ filterG=d.fg; render(); }
@@ -301,7 +383,7 @@ document.addEventListener("click",e=>{
   else if(d.a==="kshow"){ kShown=true; render(); }
   else if(d.a==="kagain"){ kBuild(); render(); }
   else if(d.a==="reset"){ document.getElementById("rs").innerHTML='<button class="g0" data-a="reset2">Opravdu smazat</button>'; }
-  else if(d.a==="reset2"){ S={g:{},c:{},n:0}; save(); home(); }
+  else if(d.a==="reset2"){ S={g:{},c:{},l:{},n:0}; save(); les=null; home(); }
 });
 /* nově odkrytý krok posuň do zorného pole */
 function reveal(){
@@ -315,7 +397,7 @@ document.addEventListener("keydown",e=>{
   const k=e.key.toLowerCase();
   if(k===" "&&e.target.closest("button")) return;
   const press=s=>{ const b=document.querySelector("#dock "+s); if(b){ e.preventDefault(); b.click(); } };
-  if(k===" ") press('[data-a=step],#dock [data-a=kshow]');
+  if(k===" ") press('[data-a=step],#dock [data-a=kshow],#dock [data-a=lnext],#dock [data-a=ldone]');
   else if(k==="h") press("[data-a=hint]");
   else if(k==="n"&&view==="exam") { if(cur){ e.preventDefault(); draw(); } }
   else if(view==="exam"&&"123".includes(k)) press(`[data-g="${+k-1}"]`);

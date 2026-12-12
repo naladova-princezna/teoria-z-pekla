@@ -1,0 +1,550 @@
+@@ 0.1 | Co je graf
+C: D-stupen, D-reg, V1.1
+F: g a:0,0 b:1,0 c:1,1 d:0,1 e:2,0.5 ; ab bc cd da be ce : Pět vrcholů (tečky) a šest hran (spojnice). Vrchol e má stupeň 2, vrchol b má stupeň 3.
+L:
+Graf jsou **tečky a spojnice mezi nimi**. Tečkám se říká vrcholy $V$, spojnicím hrany $E$. Na tom, kam tečku nakreslíš, nezáleží, důležité je jen, co je s čím spojené.
+
+Představ si lidi na večírku: vrchol je člověk, hrana je potřesení rukou. **Stupeň** vrcholu je počet rukou, které ten člověk potřásl.
+
+Značíme $n=|V|$ (počet vrcholů) a $m=|E|$ (počet hran). Naše grafy nemají smyčky ani dvojité hrany.
+X:
+Sečti stupně na obrázku: $2+3+3+2+2=12$. Hran je $6$. Není to náhoda: každé potřesení rukou započítají dva lidé.
+D:
+Každá hrana $uv$ přispívá do součtu $\sum \deg v$ právě dvakrát, jednou u $u$ a jednou u $v$. Proto $\sum\deg v=2|E|$.
+
+Důsledek: součet stupňů je sudý. Vrcholy sudého stupně dávají sudý součet, takže i součet lichých stupňů musí být sudý. To jde jen se **sudým počtem** vrcholů lichého stupně. $\qquad\blacksquare$
+Q: Může existovat graf se stupni $3,3,3,1,1$?
+* Ne, součet stupňů by byl lichý
+- Ano, pokud je souvislý
+- Ano, vždy
+W: Součet $3+3+3+1+1=11$ je lichý, ale musí být $2|E|$. Lichých stupňů je 5, to je lichý počet.
+
+@@ 0.2 | Čtyři důkazové triky
+C:
+L:
+Skoro každý důkaz v tomhle předmětu je jeden ze čtyř triků. Když nevíš, jak začít, zkus je po řadě.
+
+- **Sporem:** předpokládej opak a dojdi k nesmyslu.
+- **Indukcí:** ukaž pro nejmenší případ, potom odeber vrchol nebo hranu a použij platnost pro menší graf.
+- **Extrém:** vezmi nejdelší cestu, nejmenší řez nebo největší párování. Kdyby tvrzení neplatilo, šel by extrém vylepšit.
+- **Počítání dvěma způsoby:** spočítej totéž dvakrát a porovnej.
+X:
+Extrém v praxi: vezmi **nejdelší cestu** v grafu. Všichni sousedé jejího konce musí ležet na ní, jinak bys cestu prodloužila. Tahle jediná věta vyřeší příklady 1.15, 1.16 a 1.17.
+D:
+Jak má vypadat správný důkaz u zkoušky:
+
+- napiš, co předpokládáš a co chceš dokázat,
+- zaveď značení (kdo je $G$, $v$, $P$),
+- u každého kroku uveď důvod nebo číslo věty,
+- ekvivalenci („právě tehdy“) dokazuj v **obou** směrech,
+- tvrzení „neplatí“ doloz jedním konkrétním protipříkladem.
+Q: Máš dokázat „$A$ právě tehdy, když $B$“. Co musíš udělat?
+- Ukázat jen $A\Rightarrow B$
+* Ukázat $A\Rightarrow B$ i $B\Rightarrow A$
+- Ukázat jeden příklad
+W: Ekvivalence jsou dvě implikace. Vynechaný směr je u zkoušky nejčastější díra.
+
+@@ 1.1 | Základní grafy, které musíš znát
+C: D-bip, D-krychle
+F: complete 4 : $K_4$, úplný graf || cycle 5 : $C_5$, kružnice || path 4 : $P_4$, cesta || bip 2 3 c=11222 : $K_{2,3}$, úplný bipartitní
+L:
+To jsou postavy, které potkáš v každém druhém příkladu. Protipříklady se skládají právě z nich.
+
+- $K_n$: každý s každým, $\binom n2$ hran.
+- $C_n$: kolečko z $n$ vrcholů.
+- $P_n$: šňůra z $n$ vrcholů.
+- **Bipartitní:** vrcholy jde rozdělit na dvě party a hrany vedou jen mezi partami.
+- $K_{m,n}$: dvě party, mezi nimi všechno.
+- $Q_n$: hyperkrychle. $Q_2$ je čtverec, $Q_3$ krychle.
+X:
+Šachovnice je bipartitní graf: pole jsou vrcholy, sousední pole spojíme. Hrana vede vždy z bílého na černé.
+D:
+Počet hran $K_n$: každý z $n$ vrcholů má stupeň $n-1$, podle principu sudosti $m=\frac{n(n-1)}{2}$.
+
+Počet hran $K_{m,n}$: z každého z $m$ vrcholů jedné party vede $n$ hran, dohromady $mn$. $\qquad\blacksquare$
+Q: Kolik hran má $K_6$?
+- 12
+* 15
+- 36
+W: $\binom62=15$.
+
+@@ 1.2 | Podgrafy, doplněk a izomorfismus
+C: D-indukovany, D-komplement, D-izo, D-homo
+F: cycle 5 : $C_5$ || g 0:0.5,0 1:0.98,0.35 2:0.8,0.9 3:0.2,0.9 4:0.02,0.35 ; 02 24 41 13 30 : Jeho doplněk (hvězdice) je zase $C_5$
+L:
+**Podgraf:** něco smažeš. **Indukovaný** podgraf: vybereš vrcholy a necháš mezi nimi **všechny** hrany. **Faktorový:** necháš všechny vrcholy, mažeš jen hrany.
+
+**Doplněk** $\overline G$: kde hrana byla, není, a kde nebyla, je.
+
+**Izomorfní** grafy jsou tentýž graf s jinak pojmenovanými vrcholy. **Homomorfismus** je volnější: hrana musí skončit na hraně, ale víc vrcholů se smí slepit dohromady (pokud nejsou spojené).
+X:
+$C_5$ je autokomplementární: $C_5\cong\overline{C_5}$. Oba mají 5 hran z $\binom52=10$.
+D:
+Jak dokázat, že dva grafy **nejsou** izomorfní: najdi vlastnost, kterou izomorfismus zachovává a jeden graf ji má a druhý ne (počet vrcholů a hran, stupně, trojúhelník, délky kružnic).
+
+Jak dokázat, že **jsou**: napiš konkrétní bijekci a ověř, že převádí hrany na hrany a nehrany na nehrany.
+Q: Dva grafy mají stejnou posloupnost stupňů. Jsou izomorfní?
+- Ano, vždy
+* Ne nutně
+- Jen pokud jsou souvislé
+W: Od pěti vrcholů existují protipříklady (příklad 1.4).
+
+@@ 1.3 | Operace s grafy
+C: D-souciny, D-hranovy, D-podrozdeleni, D-mocnina
+F: cycle 4 : $K_2\square K_2=C_4$ || g a:0,0 b:1,1 c:1,0 d:0,1 ; ab cd : $K_2\times K_2=2K_2$ || star 3 : $K_{1,3}$ || cycle 3 : a jeho hranový graf $K_3$
+L:
+- **Kartézský součin** $\square$: mřížka. Pohneš se vždy jen v jedné souřadnici.
+- **Tenzorový součin** $\times$: pohneš se v obou souřadnicích najednou.
+- **Hranový graf** $L(G)$: z hran uděláš vrcholy a spojíš ty, které se dotýkaly.
+- **Podrozdělení:** doprostřed hrany vložíš nový vrchol.
+- **Mocnina** $G^2$: spojíš všechno, co je od sebe na nejvýše dva kroky.
+X:
+$P_3\square P_2$ je „žebřík“ se třemi příčkami, tedy mřížka $3\times2$.
+D:
+Počet hran hranového grafu: hrana v $L(G)$ je dvojice hran se společným vrcholem. U vrcholu $v$ je takových dvojic $\binom{\deg v}{2}$, tedy $|E(L(G))|=\sum_v\binom{\deg v}{2}$. $\qquad\blacksquare$
+
+Stupeň v součinu: $\deg_{G\square H}(u,v)=\deg u+\deg v$, $\deg_{G\times H}(u,v)=\deg u\cdot\deg v$.
+Q: Vrchol $u$ má v $G$ stupeň 3, vrchol $v$ v $H$ stupeň 2. Jaký stupeň má $(u,v)$ v $G\square H$?
+* 5
+- 6
+- 3
+W: V $\square$ se stupně sčítají. Násobí se v tenzorovém součinu.
+
+@@ 1.4 | Sledy, cesty a souvislost
+C: D-sled, D-cesta, D-kruznice, D-komp, L1.2, V1.3
+F: g a:0,0 b:1,0 c:0.5,0.9 d:2,0 e:2,0.9 ; ab bc ca de : Graf se dvěma komponentami
+L:
+**Sled** je procházka po hranách, smíš se vracet. **Tah** neopakuje hrany. **Cesta** neopakuje ani vrcholy. **Kružnice** je cesta, která se vrátí na začátek.
+
+**Souvislý** graf: odevšud se dostaneš všude. **Komponenta** je jeden souvislý kus. **Vzdálenost** $d(u,v)$ je délka nejkratší cesty.
+X:
+Na obrázku je $k(G)=2$. Z vrcholu $a$ se do $d$ nedostaneš.
+D:
+**Souvisení je ekvivalence.** Reflexivní: sled délky 0. Symetrická: sled projdu pozpátku. Tranzitivní: sledy $u\to v$ a $v\to w$ navážu za sebe. Komponenty jsou třídy této ekvivalence.
+
+**Sled obsahuje cestu:** vezmi nejkratší $u$–$v$ sled. Kdyby se v něm opakoval vrchol, úsek mezi opakováními vystřihnu a sled zkrátím. Spor.
+
+**Vzdálenost je metrika:** $d(u,v)\ge0$, nula jen pro $u=v$, je symetrická a $d(u,w)\le d(u,v)+d(v,w)$, protože spojením dvou nejkratších cest vznikne sled z $u$ do $w$. $\qquad\blacksquare$
+Q: Co se v tahu nesmí opakovat?
+- Vrcholy
+* Hrany
+- Nic se opakovat nesmí
+W: Tah smí projít vrcholem vícekrát. Proto existují eulerovské tahy.
+
+@@ 1.5 | Bipartitní grafy a liché kružnice
+C: V1.4
+F: cycle 6 c=121212 : Sudá kružnice jde obarvit dvěma barvami || cycle 5 c=12123 : Lichá potřebuje třetí
+L:
+Zkus obarvit vrcholy střídavě dvěma barvami. Jde to všude, kromě jediné překážky: **kružnice liché délky**. Tam se barvy „nesejdou“.
+X:
+Každý strom je bipartitní (nemá žádné kružnice). Trojúhelník bipartitní není.
+D:
+**(⇒)** Kružnice v bipartitním grafu střídá partie. Vrátit se na start může jen po sudém počtu kroků.
+
+**(⇐)** Stačí pro souvislý graf. Zvol $u$ a dej $V_1=\{v: d(u,v)\text{ sudé}\}$, $V_2$ zbytek. Nechť existuje hrana $xy$ uvnitř jedné třídy. Nejkratší cesty $u\to x$ a $u\to y$ mají stejnou paritu délky. Nechť $z$ je jejich poslední společný vrchol. Úseky $z\to x$ a $z\to y$ mají stejnou paritu, spolu s hranou $xy$ tvoří kružnici délky sudá $+1$, tedy lichou. Spor. $\qquad\blacksquare$
+Q: Graf nemá žádný trojúhelník. Je bipartitní?
+- Ano
+* Ne nutně
+W: $C_5$ nemá trojúhelník, ale je to lichá kružnice.
+
+@@ 1.6 | Které stupně jsou možné: Havel–Hakimi
+C: V1.5
+L:
+Dostaneš seznam čísel a ptáš se: existuje graf s těmito stupni? Postup je mechanický.
+
+- Seřaď čísla sestupně.
+- Škrtni první číslo $d_1$.
+- Od následujících $d_1$ čísel odečti 1.
+- Opakuj. Když vyjdou samé nuly, **ano**. Když vyjde záporné číslo nebo není od čeho odečítat, **ne**.
+X:
+$(3,2,2,2,1)\to(1,1,1,1)\to(0,1,1)\to$ seřadit $(1,1,0)\to(0,0)$. Graf existuje.
+D:
+**(⇐)** Je-li kratší posloupnost grafová, přidám nový vrchol a spojím ho s vrcholy, jimž jsem odečítala.
+
+**(⇒)** Mějme graf se stupni $d_i$, $\deg v_i=d_i$. Vyberme takový, kde má $v_1$ co nejvíce sousedů mezi $v_2,\dots,v_{d_1+1}$. Kdyby nějaké $v_j$ z nich sousedem nebylo, má $v_1$ souseda $v_i$ mimo ně. Protože $d_j\ge d_i$, existuje $w\ne v_i$ sousedící s $v_j$, ale ne s $v_i$. Hrany $v_1v_i,v_jw$ nahradím hranami $v_1v_j,v_iw$. Stupně se nezmění a sousedů $v_1$ v žádané skupině přibylo. Spor. Smazáním $v_1$ pak dostaneme graf pro kratší posloupnost. $\qquad\blacksquare$
+Q: Co se stane s $(2,2,0)$?
+- Je grafová
+* Není grafová
+W: Po prvním kroku $(1,-1)$. Dva vrcholy stupně 2 potřebují tři vrcholy s hranou.
+
+@@ 2.1 | Stromy
+C: D-strom, L2.1, V2.2
+F: g a:1,0 b:0.4,0.5 c:1.6,0.5 d:0,1 e:0.8,1 f:1.6,1 ; ab ac bd be cf : Strom na 6 vrcholech má 5 hran
+L:
+Strom je **souvislý graf bez kružnic**. Drží pohromadě s nejmenším možným počtem hran: kterou smažeš, ta ho roztrhne.
+
+Pět tvrzení říká totéž: je to strom, mezi každými dvěma vrcholy je právě jedna cesta, je minimálně souvislý, je maximálně acyklický, je souvislý a má $n-1$ hran.
+X:
+Les s $n$ vrcholy a $c$ komponentami má $n-c$ hran. To řeší příklady 2.6 a 2.7 jedním řádkem.
+D:
+**Dva listy:** vezmi nejdelší cestu. Konec má na cestě jen jednoho souseda (druhý by dal kružnici) a mimo cestu žádného (prodloužení). Oba konce jsou listy.
+
+**Strom ⇒ $m=n-1$** indukcí: pro $n=1$ platí. Jinak odeberu list, zbude strom s $n-1$ vrcholy a $n-2$ hranami, přidáním listu přibude jedna.
+
+**Jediná cesta:** dvě různé cesty mezi $u,v$ by vytvořily kružnici.
+
+**Souvislý a $m=n-1$ ⇒ strom:** kdyby měl kružnici, mazala bych hrany na kružnicích, až zbude kostra. Ta má $n-1$ hran, takže jsem nemazala nic. $\qquad\blacksquare$
+Q: Souvislý graf má 10 vrcholů a 9 hran. Co o něm víš?
+* Je to strom
+- Má právě jednu kružnici
+- Nedá se říct nic
+W: Souvislý a $m=n-1$ je jedna z charakterizací stromu.
+
+@@ 2.2 | Kostry a Kruskal
+C: D-kostra, V2.3, V2.4
+F: g a:0,0 b:1,0 c:1,1 d:0,1 ; ab bc cd da ac hl=ab,bc,cd : Zvýrazněná kostra
+L:
+**Kostra** je strom, který obsahuje všechny vrcholy grafu. Má ji právě každý souvislý graf.
+
+Mají-li hrany ceny a chceš nejlevnější kostru, **Kruskal**: ber hrany od nejlevnější a přidej hranu, pokud nevytvoří kružnici.
+X:
+Trojúhelník s cenami $1,2,3$: vezmu 1, vezmu 2, trojku ne (kružnice).
+D:
+**Existence:** dokud má souvislý graf kružnici, smaž na ní hranu. Souvislost zůstane. Skončíš stromem.
+
+**Kruskal je správný:** výsledek $T$ je kostra s hranami $e_1,e_2,\dots$ v pořadí výběru. Vezmi minimální kostru $T^*$, která obsahuje co nejdelší počáteční úsek $e_1,\dots,e_{i-1}$, a nechť $e_i\notin T^*$. V $T^*+e_i$ je kružnice a na ní hrana $f\notin T$. Kruskal mohl v kroku $i$ vzít $f$ (spolu s $e_1,\dots,e_{i-1}$ leží v $T^*$, kružnice nevzniká), vzal ale $e_i$, takže $w(e_i)\le w(f)$. Kostra $T^*+e_i-f$ není dražší a shoduje se s $T$ déle. Spor. $\qquad\blacksquare$
+Q: Kdy je minimální kostra určitě jediná?
+* Když mají všechny hrany různé ceny
+- Když je graf souvislý
+- Vždy
+W: Při stejných cenách může být minimálních koster víc.
+
+@@ 3.1 | Mosty a artikulace
+C: D-most, D-art, V3.3, L3.4, V3.5, L3.6
+F: g a:0,0 b:0,1 c:0.7,0.5 d:1.5,0.5 e:2.2,0 f:2.2,1 ; ab bc ca cd de ef fd hl=cd hv=cd : Hrana cd je most, vrcholy c a d jsou artikulace
+L:
+Slabá místa sítě. **Most** je hrana, po jejímž smazání se graf rozpadne. **Artikulace** je vrchol se stejnou vlastností.
+
+Most poznáš jednoduše: **neleží na žádné kružnici**, takže nemá objížďku.
+X:
+Ve stromu je každá hrana most a každý vnitřní vrchol artikulace.
+D:
+**Most ⇔ neleží na kružnici.** Leží-li $e=uv$ na kružnici, zbytek kružnice je objížďka, takže $G-e$ souvislost neztratí. Obráceně, není-li $e$ most, existuje v $G-e$ cesta z $u$ do $v$ a s hranou $e$ tvoří kružnici.
+
+**Artikulace a cesty:** v souvislém $G$ je $v$ artikulace, právě když existují $u,w$, jejichž každá cesta jde přes $v$ (leží v různých komponentách $G-v$).
+
+**Vždy existuje neartikulace:** list kostry. Po jeho smazání zbytek kostry pořád všechno drží. $\qquad\blacksquare$
+Q: Hrana leží na kružnici. Může být most?
+- Ano
+* Ne
+W: Kružnice dává objížďku.
+
+@@ 3.2 | Jak moc je graf souvislý
+C: D-kappa, V3.1, D3.2
+F: g a:0,0 b:0,1 c:0.5,0.5 d:1,0 e:1,1 ; ab ac bc cd ce de hv=c : $\kappa=1$, $\kappa'=2$, $\delta=2$
+L:
+$\kappa$: kolik **vrcholů** musíš smazat, aby se graf rozpadl. $\kappa'$: kolik **hran**. $\delta$: nejmenší stupeň.
+
+Vždy platí $\kappa\le\kappa'\le\delta$. Odříznout vrchol jde smazáním jeho hran, a mazat vrcholy je silnější zbraň než mazat hrany.
+X:
+$K_n$: $\kappa=\kappa'=\delta=n-1$. Kružnice: všechno je 2.
+D:
+**$\kappa'\le\delta$:** smazáním všech hran u vrcholu minimálního stupně ho oddělím.
+
+**$\kappa\le\kappa'$** (ve skriptech bez důkazu): nechť $F$ je nejmenší hranový řez mezi částmi $S,T$. Jsou-li všechny dvojice z $S\times T$ sousední, je $|F|=|S||T|\ge n-1\ge\kappa$. Jinak zvol nesousední $x\in S$, $y\in T$. Z každé hrany $F$ vezmu jeden konec: ten v $S$, pokud není $x$, jinak ten v $T$. Vybraných vrcholů je nejvýše $|F|$, neobsahují $x$ ani $y$ a po jejich smazání žádná hrana $F$ nezůstane. $\qquad\blacksquare$
+
+**Důsledek 3.2:** $\kappa\le\delta\le\lfloor 2m/n\rfloor$.
+Q: Může být $\kappa=3$ a $\delta=2$?
+- Ano
+* Ne
+W: $\kappa\le\kappa'\le\delta$.
+
+@@ 3.3 | 2-souvislost a Mengerovy věty
+C: V3.7, V3.8
+F: cycle 6 hv=03 : Mezi dvěma vrcholy kružnice vedou dvě nezávislé cesty
+L:
+2-souvislý graf přežije výpadek libovolného vrcholu. Ekvivalentně: **každé dva vrcholy leží na společné kružnici**, tedy vedou mezi nimi dvě cesty, které se nepotkají.
+
+**Menger** to zobecňuje: $k$-souvislost znamená $k$ nezávislých cest.
+X:
+Dvě kružnice slepené v jednom vrcholu 2-souvislé nejsou: ten vrchol je artikulace.
+D:
+**(⇐)** Po smazání jednoho vrcholu zbude z kružnice aspoň jedna cesta mezi $u,v$.
+
+**(⇒)** indukcí podle $d(u,v)$. Pro $d=1$: hrana $uv$ není most, leží na kružnici. Pro $d\ge2$: nechť $w$ je předposlední vrchol nejkratší cesty $u\to v$. Podle IP leží $u,w$ na kružnici $C$. $G-w$ je souvislý, existuje cesta $P$ z $v$ do $u$. Nechť $x$ je první vrchol $P$ na $C$. Kružnice: $v\to w$ (hrana), po $C$ obloukem bez $x$ do $u$, po druhém oblouku do $x$, po $P$ zpět do $v$. $\qquad\blacksquare$
+
+Mengerovy věty jsou ve skriptech bez důkazu, umět přesné znění.
+Q: Co říká Mengerova věta pro $k=3$?
+* Graf je 3-souvislý, právě když mezi každými dvěma vrcholy vedou 3 vnitřně disjunktní cesty
+- 3-souvislý graf má 3 kružnice
+- 3-souvislý graf má $\delta=3$
+W: „Vnitřně disjunktní“ znamená, že cesty sdílejí jen oba konce.
+
+@@ 4.1 | Eulerovské grafy
+C: V4.1
+F: g a:0,0 b:0,1 c:0.7,0.5 d:1.4,0 e:1.4,1 ; ab bc ca cd de ec : Motýlek je eulerovský: nakreslíš ho jedním tahem
+L:
+Nakreslíš graf **jedním tahem**, každou hranu právě jednou, a skončíš, kde jsi začala? To je eulerovský graf.
+
+Test je triviální: souvislý a **všechny stupně sudé**. Do každého vrcholu totiž musíš přijít i odejít.
+X:
+$K_5$ eulerovský je (stupně 4). $K_4$ není (stupně 3).
+D:
+**(⇒)** Každý průchod vrcholem spotřebuje dvě hrany, uzavřený tah je souvislý.
+
+**(⇐)** Vezmi nejdelší tah. Je uzavřený: jinak má koncový vrchol lichý počet použitých hran, tedy zbývá nepoužitá a tah jde prodloužit. Kdyby nějaká hrana chyběla, ze souvislosti existuje nepoužitá hrana u některého vrcholu tahu. Uzavřený tah začnu v tomto vrcholu a hranu přidám. Delší tah, spor. $\qquad\blacksquare$
+Q: Který graf je eulerovský?
+- $K_{2,3}$
+* $K_{2,4}$
+- $K_4$
+W: V $K_{2,4}$ mají vrcholy stupně 4 a 2, všechny sudé.
+
+@@ 4.2 | Hamiltonovské grafy
+C: D-ham, L4.2
+F: cube hl=01,13,32,26,67,75,54,40 : Hamiltonovská kružnice v krychli
+L:
+Hamiltonovská kružnice projde každý **vrchol** právě jednou a vrátí se. Na rozdíl od Eulera na to **neexistuje jednoduchý test**.
+
+Máš dva nástroje: podmínku, kterou hamiltonovský graf musí splnit (tím ho vyvrátíš), a podmínky, které ho zaručí (další lekce).
+X:
+$K_{2,3}$ hamiltonovský není: po smazání dvojice vrcholů zbudou 3 komponenty.
+D:
+**Nutná podmínka $k(G-S)\le|S|$:** smažeme-li ze samotné kružnice $|S|$ vrcholů, rozpadne se na nejvýše $|S|$ oblouků. Ostatní hrany grafu mohou komponenty jen spojovat. $\qquad\blacksquare$
+Q: Po smazání 2 vrcholů se graf rozpadne na 3 komponenty. Co z toho plyne?
+* Není hamiltonovský
+- Je hamiltonovský
+- Nic
+W: Porušuje nutnou podmínku.
+
+@@ 4.3 | Ore, Dirac a uzávěr
+C: V4.5, D4.6, D4.7, D4.8
+L:
+Intuice: hodně hran = kružnice se najde.
+
+- **Dirac:** každý vrchol má aspoň $n/2$ sousedů.
+- **Ore:** každá **nesousední** dvojice má dohromady aspoň $n$ sousedů.
+- **Uzávěr:** dokud existuje nesousední dvojice se součtem stupňů $\ge n$, spoj ji. Hamiltonovskost se tím nezmění.
+X:
+$K_{3,3}$: $n=6$, $\delta=3=n/2$, podle Diraca hamiltonovský.
+D:
+**Klíčové lemma:** $uv\notin E$, $\deg u+\deg v\ge n$ a $G+uv$ hamiltonovský ⇒ $G$ hamiltonovský. Kružnice přes $uv$ dá cestu $u=v_1,\dots,v_n=v$. Množiny $\{i: uv_{i+1}\in E\}$ a $\{i: v_iv\in E\}$ leží v $\{1..n-1\}$ a mají dohromady aspoň $n$ prvků, mají tedy společné $i$. Kružnice $v_1\dots v_i\,v_n\,v_{n-1}\dots v_{i+1}\,v_1$ leží v $G$.
+
+**Ore:** uzávěr je $K_n$, ten je hamiltonovský. **Dirac:** $\delta\ge n/2$ dává Oreho podmínku. $\qquad\blacksquare$
+
+Pósova věta je silnější zobecnění, stačí znát přesné znění.
+Q: Graf porušuje Diracovu podmínku. Co z toho plyne?
+- Není hamiltonovský
+* Nic
+W: Je to postačující podmínka, ne nutná. $C_{100}$ ji porušuje a hamiltonovský je.
+
+@@ 5.1 | Párování a Bergeova věta
+C: D-parovani, V5.1
+F: path 4 hl=12 : Maximální (nejde přidat), ale ne nejpočetnější || path 4 hl=01,23 : Nejpočetnější a perfektní
+L:
+**Párování** = dvojice do tanečních: vybrané hrany nesdílejí vrchol.
+
+**Maximální:** už nejde nic přidat. **Nejpočetnější:** větší neexistuje. **Perfektní:** tančí všichni.
+
+Jak zvětšit párování: najdi cestu, která začíná i končí u volného vrcholu a střídá hrany mimo a v párování. Prohoď je a máš o dvojici víc.
+X:
+Na $P_4$ s prostřední hranou je celá cesta $M$-rozšiřující.
+D:
+**(⇒)** Prohozením hran na $M$-rozšiřující cestě vznikne větší párování.
+
+**(⇐)** Nechť $|M^*|>|M|$. V $M\triangle M^*$ má každý vrchol stupeň $\le2$, komponenty jsou cesty a sudé kružnice se střídajícími se hranami. Na kružnicích je hran z obou stejně, takže některá cesta má víc hran z $M^*$. Ta je $M$-rozšiřující. $\qquad\blacksquare$
+Q: Je každé maximální párování nejpočetnější?
+- Ano
+* Ne
+W: Viz $P_4$.
+
+@@ 5.2 | Hallova věta
+C: V5.2, D5.3, D5.4, V5.5, V5.6
+F: bip 3 3 : Regulární bipartitní graf má vždy perfektní párování
+L:
+Uchazeči a místa. Obsadíš všechny uchazeče právě tehdy, když **každá skupina $k$ uchazečů má dohromady zájem aspoň o $k$ míst**. Zapsáno: $|N(S)|\ge|S|$.
+X:
+Tři lidé chtějí jen dvě stejná místa: $|S|=3$, $|N(S)|=2$, nejde to.
+D:
+**(⇒)** Partneři vrcholů z $S$ jsou různí a leží v $N(S)$.
+
+**(⇐)** indukcí podle $|X|$. **a)** Každá $\emptyset\ne S\subsetneq X$ má $|N(S)|\ge|S|+1$: spáruj libovolnou hranu $xy$ a smaž její konce, podmínka zůstane. **b)** Existuje $S$ s $|N(S)|=|S|$: podle IP spáruj $S$ do $N(S)$. Zbytek splňuje Halla: pro $T\subseteq X\setminus S$ je $|N(T)\setminus N(S)|\ge|N(S\cup T)|-|S|\ge|T|$. $\qquad\blacksquare$
+
+**Regulární bipartitní:** z $S$ vede $k|S|$ hran, $N(S)$ jich pojme nejvýše $k|N(S)|$.
+
+**Důsledky:** systém různých reprezentantů je Hall na grafu množiny–prvky. Birkhoff–von Neumann: z dvojitě stochastické matice opakovaně odečítám násobek permutační matice.
+Q: Co musí platit, aby v $G[X,Y]$ šlo spárovat celé $X$?
+- $|X|\le|Y|$
+* $|N(S)|\ge|S|$ pro každou $S\subseteq X$
+- Každý vrchol z $X$ má souseda
+W: Ostatní dvě podmínky jsou nutné, ale nestačí.
+
+@@ 5.3 | Tutteova věta
+C: V5.7
+F: star 3 hv=0 : Po smazání středu zbudou 3 liché komponenty
+L:
+Hall funguje jen pro bipartitní grafy. **Tutte** pro všechny: smaž množinu $S$ a spočítej komponenty s **lichým** počtem vrcholů. Každá potřebuje poslat jednoho partnera do $S$, takže jich nesmí být víc než $|S|$.
+X:
+$K_{1,3}$: $S$ je střed, lichých komponent 3, $3>1$, perfektní párování není.
+D:
+**(⇒)** V perfektním párování má každá lichá komponenta $G-S$ aspoň jeden vrchol spárovaný ven, tedy do $S$, a různé komponenty do různých vrcholů.
+
+**(⇐)** myšlenka: indukce podle počtu vrcholů. $S=\emptyset$ ukáže, že $n$ je sudé. Zvol největší $S$ s $k_o(G-S)=|S|$. Sudé komponenty potom nejsou, $S$ se spáruje s lichými komponentami pomocí Halla a zbytek každé komponenty indukcí.
+Q: Proč vadí lichá komponenta?
+* Nemůže se celá spárovat uvnitř sebe
+- Obsahuje lichou kružnici
+W: Párování spotřebovává vrcholy po dvou.
+
+@@ 6.1 | Barvení vrcholů a dolní odhady
+C: D-chi, T6.1, T6.2, T6.4, T6.6, V6.7
+F: complete 4 c=1234 : $\chi(K_4)=4$ || cycle 5 c=12123 : $\chi(C_5)=3$
+L:
+Obarvi vrcholy tak, aby sousedé měli různé barvy. $\chi$ je nejmenší počet barev.
+
+Aby ses dostala k přesné hodnotě, potřebuješ vždy **dva kroky**: najít obarvení (horní odhad) a ukázat, že méně nestačí (dolní odhad).
+
+Dolní odhady: klika ($\chi\ge\omega$) a velikost barevné třídy ($\chi\ge n/\alpha$).
+X:
+Termíny zkoušek: vrchol je předmět, hrana = společný student, barva = termín.
+D:
+**$\chi\ge\omega$:** vrcholy kliky se musí lišit. **$\chi\ge n/\alpha$:** barevná třída je nezávislá, má nejvýše $\alpha$ vrcholů, takže $n\le\chi\alpha$.
+
+**$m\ge\binom\chi2$:** mezi každými dvěma třídami optimálního obarvení vede hrana, jinak je sloučíš. Vyřešením kvadratické nerovnice vyjde $\chi\le\frac12+\sqrt{2m+\frac14}$.
+
+**$\chi\ge\frac{n^2}{n^2-2m}$:** při třídách velikostí $n_i$ je $2m\le n^2-\sum n_i^2\le n^2-n^2/\chi$. $\qquad\blacksquare$
+Q: Graf obsahuje $K_4$. Co víš o $\chi$?
+- $\chi=4$
+* $\chi\ge4$
+- $\chi\le4$
+W: Klika dává jen dolní odhad.
+
+@@ 6.2 | Horní odhady: hladové barvení a Brooks
+C: L6.8, D6.9, V6.10, V6.11, V6.16, V6.17, H-Reed, V6.5
+F: complete 4 c=1234 : Úplný graf potřebuje $\Delta+1$ barev
+L:
+**Hladově:** ber vrcholy po jednom a dej každému nejmenší volnou barvu. Sousedů má nejvýše $\Delta$, takže stačí $\Delta+1$ barev.
+
+**Brooks:** těch $\Delta+1$ potřebuje jen úplný graf a lichá kružnice. Ostatním stačí $\Delta$.
+
+**Mycielski:** $\chi$ může být obrovské i bez jediného trojúhelníku.
+X:
+Petersenův graf: $\Delta=3$, není $K_4$, tedy $\chi\le3$.
+D:
+**Degenerace:** opakovaně odebírej vrchol minimálního stupně a barvi v obráceném pořadí. Každý má v tu chvíli nejvýše $\max_H\delta(H)$ obarvených sousedů.
+
+**Brooks, myšlenka:** neregulární graf pokryje degenerace. Regulární 2-souvislý: najdi nesousední $v_1,v_2$ se společným sousedem $v_n$ tak, že $G-v_1-v_2$ je souvislý. Dej jim stejnou barvu a zbytek barvi hladově od nejvzdálenějších od $v_n$.
+
+**Mycielski:** ke $G$ s vrcholy $v_i$ přidej kopie $w_i$ a vrchol $z$. Kdyby nový graf šel obarvit $k$ barvami a $z$ měl barvu $k$, přebarvím každé $v_i$ barvy $k$ barvou $w_i$ a dostanu $(k-1)$-obarvení $G$. Spor.
+
+**$\chi\le\lfloor(n+\omega)/2\rfloor$:** nesousední dvojici obarvi jednou barvou, zbytek indukcí.
+Q: Pro který graf je $\chi=\Delta+1$?
+- $C_6$
+* $C_7$
+- $K_{3,3}$
+W: Lichá kružnice: $\chi=3$, $\Delta=2$.
+
+@@ 6.3 | Barvení hran: König a Vizing
+C: D-chiprime, V6.18, LV, V6.20, V6.19
+F: star 3 : U vrcholu stupně 3 musí mít hrany tři různé barvy
+L:
+Barvíš hrany, hrany se společným vrcholem se musí lišit. Jedna barva = jedno párování.
+
+**Vizing:** vždy stačí $\Delta$ nebo $\Delta+1$ barev. **König:** bipartitním stačí $\Delta$.
+X:
+$\chi'(K_4)=3$, $\chi'(K_3)=3=\Delta+1$.
+D:
+**König:** bipartitní graf doplním na $\Delta$-regulární bipartitní multigraf a $\Delta$krát odeberu perfektní párování (Hall).
+
+**Vizing:** indukcí podle počtu hran s $\Delta+1$ barvami. Smažu $uv_0$, obarvím zbytek. V každém vrcholu nějaká barva chybí, takže lze použít lemma o vějíři (celý důkaz je na kartičce níže).
+Q: Jakých hodnot může nabývat $\chi'$ grafu s $\Delta=5$?
+- 4 nebo 5
+* 5 nebo 6
+- cokoli od 5 do 9
+W: Vizing: $\Delta\le\chi'\le\Delta+1$.
+
+@@ 6.4 | Seznamové a totální barvení
+C: D-list, D-total, V6.21, V6.22, V6.23, V6.24, V6.25, H-LCC, H-TCC
+L:
+**Seznamové:** každý vrchol si přinese vlastní seznam povolených barev. $\chi_\ell$ je délka seznamů, která vždy stačí. Je to těžší než obyčejné barvení.
+
+**Totální:** barvíš vrcholy i hrany najednou.
+
+Tady si hlídej, co je **věta** a co **domněnka**.
+X:
+$K_2$: totálně potřebuje 3 barvy (dva vrcholy a hrana).
+D:
+**$\chi\le\chi_\ell\le\Delta+1$:** stejné seznamy dají obyčejné barvení. Hladovému algoritmu stačí $\Delta+1$ barev v seznamu.
+
+**$\chi_\ell$ velké u bipartitních:** v $K_{r,r}$ s $r=\binom{2k-1}{k}$ dej oběma stranám všechny $k$-podmnožiny z $2k-1$ barev. Jedna strana použije aspoň $k$ barev, mezi nimi je celý seznam některého vrcholu druhé strany.
+
+**$\chi''\le\chi'_\ell+2$:** obarvi vrcholy $k+2$ barvami ($k=\chi'_\ell$), každé hraně zůstane seznam aspoň $k$ barev.
+Q: Které tvrzení je otevřená domněnka?
+* $\chi''\le\Delta+2$
+- $\chi'_\ell=\Delta$ pro bipartitní grafy
+- $\chi'\le\Delta+1$
+W: Druhé je Galvinova věta, třetí Vizing.
+
+@@ 7.1 | Planární grafy a Eulerův vzorec
+C: V7.1, V7.3
+F: g a:0,0 b:2,0 c:1,1.6 d:1,0.6 ; ab bc ca ad bd cd : $K_4$ bez křížení: $n=4$, $m=6$, $f=4$
+L:
+**Planární** graf jde nakreslit bez křížení hran. Nakreslení rozdělí rovinu na **stěny**, počítá se i ta vnější.
+
+**Eulerův vzorec** pro souvislý: $n-m+f=2$.
+X:
+Krychle: $8-12+6=2$.
+D:
+Indukcí podle $m$. Je-li graf strom, $m=n-1$, $f=1$ a $n-(n-1)+1=2$. Jinak smažu hranu na kružnici. Ta odděluje dvě různé stěny (Jordan), takže $m$ i $f$ klesnou o 1 a $n-m+f$ se nezmění. $\qquad\blacksquare$
+Q: Souvislý rovinný graf má 6 vrcholů a 9 hran. Kolik má stěn?
+- 3
+* 5
+- 4
+W: $f=2-n+m=5$.
+
+@@ 7.2 | Kdy graf planární není
+C: D7.5, V7.2, D7.6, D7.7, V7.9
+F: complete 5 : $K_5$ || bip 3 3 : $K_{3,3}$
+L:
+Planární graf nemůže mít moc hran: $m\le 3n-6$, bez trojúhelníků $m\le 2n-4$.
+
+Dva základní viníci jsou $K_5$ a $K_{3,3}$. **Kuratowski:** graf je planární, právě když v sobě neskrývá ani jeden z nich, ani s podrozdělenými hranami.
+X:
+$K_5$: $m=10>9$. $K_{3,3}$: $m=9>8$.
+D:
+**$m\le3n-6$:** pro souvislý graf s $n\ge3$ má každá stěna aspoň 3 hrany a hrana patří nejvýše dvěma stěnám, tedy $3f\le2m$. Dosadím $f=2-n+m$. Bez trojúhelníků $4f\le2m$.
+
+**Vrchol stupně $\le5$:** kdyby $\delta\ge6$, bylo by $2m\ge6n>6n-12$. $\qquad\blacksquare$
+
+Postup „dokaž neplanaritu“: zkus nerovnost. Když nevyjde, hledej podrozdělení $K_5$ nebo $K_{3,3}$.
+Q: Graf splňuje $m\le3n-6$. Je planární?
+- Ano
+* Ne nutně
+W: $K_{3,3}$ nerovnost splňuje a planární není.
+
+@@ 7.3 | Platónská tělesa a barvení map
+C: V7.8, V7.10
+F: g a:0,0 b:2,0 c:1,1.7 d:0.7,0.7 e:1.3,0.7 f:1,0.2 ; ab bc ca de ef fd af bf ad cd be ce hl=de,ef,fd : Osmistěn nakreslený v rovině
+L:
+Pravidelných těles je právě pět. A každou mapu (planární graf) obarvíš **čtyřmi** barvami. Pro pět barev existuje krátký důkaz, pro čtyři jen počítačový.
+X:
+Thomassen: seznamově stačí 5, Voigt ukázala, že 4 nestačí.
+D:
+**Pět těles:** $k$-regulární, každá stěna má $l$ hran: $kn=2m=lf$, z Eulera $\frac1k+\frac1l=\frac12+\frac1m$. Řešení $(3,3),(3,4),(4,3),(3,5),(5,3)$.
+
+**5 barev:** vezmi vrchol $v$ stupně $\le5$, obarvi $G-v$. Problém je jen, když má 5 sousedů pěti barev, v pořadí $v_1..v_5$. Prohoď barvy 1 a 3 v Kempeho řetězci z $v_1$. Vede-li řetězec do $v_3$, uzavírá s $v$ křivku, která odděluje $v_2$ od $v_4$, a prohodím 2 a 4 od $v_2$. Tím se jedna barva pro $v$ uvolní. $\qquad\blacksquare$
+Q: Kolik barev vždy stačí na planární graf?
+* 4
+- 5 je nejlepší známá mez
+- 6
+W: Věta o čtyřech barvách (Appel, Haken).
+
+@@ 7.4 | Tloušťka, křížení a plochy
+C: V7.16, V7.18, V7.23
+L:
+Co s neplanárním grafem?
+
+- **Tloušťka:** na kolik planárních vrstev ho rozložíš.
+- **Průsečíkové číslo:** kolik křížení je nutných.
+- **Rod:** kolik „uch“ musí mít plocha, aby šel nakreslit bez křížení.
+X:
+$K_5$ má tloušťku 2, průsečíkové číslo 1 a jde nakreslit na torus.
+D:
+**Dolní odhad tloušťky:** každá vrstva pojme nejvýše $3n-6$ hran.
+
+**$\nu\ge m-k$:** rovinný podgraf má nejvýše $k$ hran, každá další aspoň jednou kříží.
+
+**Na ploše rodu $\gamma$:** Eulerův vzorec $n-m+f=2-2\gamma$ a $3f\le2m$ dávají $m\le3(n-2+2\gamma)$.
+Q: Jaký je nejmenší možný počet křížení $K_5$?
+- 0
+* 1
+- 5
+W: Není planární, ale po smazání jedné hrany už ano.
