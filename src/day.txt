@@ -1,0 +1,176 @@
+@@ A | Spočítej to dvěma způsoby | 60
+Nástroj: součet všech stupňů je $2|E|$. Proto je vrcholů lichého stupně sudý počet. Když v zadání vidíš stupně a počty, napiš tenhle součet.
+Slova: vrchol je bod, hrana čára mezi dvěma body, stupeň $\deg v$ je počet čar u bodu. $\delta$ je nejmenší a $\Delta$ největší stupeň.
+1.2|Součet je 24, šest trojek dá 18, zbylých 6 potřebuje aspoň 3 vrcholy. Odpověď 9.
+1.3|Sporem: zbude 5 vrcholů stupně 5, to je lichý počet lichých.
+1.5|Odečti od $2|E|$ sudé stupně, zbude sudé číslo, takže lichých sčítanců je sudý počet.
+1.6|Stupně 0 a $n-1$ nemohou být zároveň, takže na $n$ vrcholů je jen $n-1$ hodnot. Neexistuje.
+1.7|Použij paritu na jednu komponentu: druhý lichý vrchol musí být v ní.
+1.8|Podmínka: $r\le n-1$ a $rn$ sudé. Konstrukce: vrcholy do kruhu, spoj s nejbližšími, při lichém $r$ i s protějším.
+1.9|Hrany spočítej z obou stran: $r|X|=r|Y|$.
+1.19|$\delta\le\deg v\le\Delta$, sečti přes všechny vrcholy a vyděl $|V|$.
+1.10|Dva nesousední mají dohromady $\ge n-1$ sousedů mezi $n-2$ vrcholy, takže společného.
+1.20|Vezmi vrchol stupně $\Delta$ a souseda: bez trojúhelníku mají různé sousedy.
+1.21|Partie $a$ a $n-a$, hran nejvýš $a(n-a)\le n^2/4$.
+1.1|Každá z $nm$ možných hran je nebo není: $2^{nm}$.
+1.11|Komponenty úplné, všechny kromě jedné jednovrcholové: $\binom{n-k+1}{2}$.
+1.35|Společní sousedé dvou bodů leží na průniku dvou kružnic, a ten má nejvýš 2 body. $K_{2,3}$ by chtěl 3.
+@@ C | Rovinné grafy: jedna nerovnost | 55
+Nástroj: Eulerův vzorec $n-m+f=2$. Z něj $m\le 3n-6$, bez trojúhelníků $m\le 2n-4$. Vždy existuje vrchol stupně $\le5$. Neplanární jádro: $K_5$ a $K_{3,3}$.
+Slova: rovinný graf jde nakreslit bez křížení. $n$ vrcholy, $m$ hrany, $f$ stěny (políčka včetně vnějšího).
+7.1|$\min\{r,s\}\le2$. Od $K_{3,3}$ to nejde.
+7.2|6-souvislý má $\delta\ge6$, rovinný má vrchol stupně $\le5$. Spor.
+7.4|$\delta\ge5$, tedy $5n\le2m\le6n-12$, takže $n\ge12$.
+7.5|$r\le5$. Příklady: $K_1$, $K_2$, $C_3$, $K_4$, osmistěn, dvacetistěn.
+7.3|Z Eulera $n(k-2)=12$. Vyjde $k=3$ nebo $k=4$.
+7.6|$k\le3$. $Q_4$ má 32 hran, ale povoleno je $2\cdot16-4=28$.
+7.7|Oba rovinné by znamenalo $\binom n2\le 2(3n-6)$, pro $n\ge11$ neplatí.
+7.8|Bipartitní nemá trojúhelník, takže $m\le 2n-4$.
+7.10|Kdyby $\delta\ge4$, bylo by $m\ge2n>2n-4$. Ano, $\delta\le3$.
+7.16|$2m/n\le 6-12/n<6$.
+7.13|Tři kostry mají $3n-3$ hran, to je víc než $3n-6$.
+7.12|Triangulace má $m=3n-6$, dosaď do $\sum(6-i)n_i$.
+7.17|Doplň na triangulaci, $\sum(6-d)=12$ a jeden vrchol přispěje nejvýš 3.
+7.11|Ne: $K_{1,5}$ je rovinný, jeho hranový graf je $K_5$.
+7.14|Všechna čtyři neplatí: protipříklady $K_5$, podrozdělený $K_5$, $K_{3,3}$, $K_{3,3}$ s hranou.
+7.15|Přenes na kouli stereografickou projekcí, otoč pól do stěny $f$ a vrať zpět.
+7.9*|Sudé $n$ a $n=3$ ano (antiprizma). Lichá $n\ge5$ ne.
+@@ B | Stromy | 70
+Nástroj: strom je souvislý bez kružnic. Má $n-1$ hran, mezi dvěma vrcholy jedinou cestu a aspoň dva listy. Kostra je strom přes všechny vrcholy. Les s $c$ komponentami má $n-c$ hran.
+Slova: cesta neopakuje vrcholy, kružnice je okruh, souvislý graf drží pohromadě. Strom je souvislý bez kružnic, les je bez kružnic, list má stupeň 1.
+2.6|$2020-7=2013$.
+2.7|$5085-4998=87$.
+2.2|Les má $n-c$ hran, z $m=n-1$ vyjde $c=1$.
+2.3|V každé komponentě kostra s $n_i-1$ hranami, sečti.
+2.4|Cesta z $u$ do $v$ je jediná, takže i kružnice s hranou $uv$.
+2.14|Strom má list, takže regulární je jen $K_1$ a $K_2$.
+2.18|$2(n-1)=\binom n2$, vyjde $K_1$ a $P_4$.
+2.8|Sečti $\sum p_i=n$ a $\sum ip_i=2n-2$ a odečti dvojnásobek první.
+2.15|Dvě rovnice $p+q=n$, $p+kq=2n-2$.
+2.5|Z každého z $k$ sousedů jdi nejdál, skončíš v listu. Různé větve, různé listy.
+2.9|Indukce: odeber člen 1 a od člena $\ge2$ odečti 1, pak list přivěs.
+2.10|Sousedé $v$ padnou do různých komponent, jinak kružnice. Pozor: nutná souvislost.
+2.19|Indukce: odeber list, vlož zbytek, sousedův obraz má ještě volného souseda.
+2.1|Na 4 vrcholech 16 stromů, neizomorfní: 5 vrcholů tři, 6 vrcholů šest. Třiď podle stupňů.
+2.11|Různé váhy dají jedinou minimální kostru. Příklad: trojúhelník 1, 2, 3.
+2.12|Platí: přidej $e$ do kostry a smaž jinou hranu vzniklé kružnice.
+2.16|Neexistuje: kružnice délky $\ge3$ dá aspoň 3 kostry.
+2.13|$K_4$ jsou dvě cesty, každý nový vrchol napoj dvěma hranami.
+2.17|Kartézsky jen když má jeden graf 1 vrchol (počítej hrany). Tenzorově obecně ne.
+3.1|List kostry: po jeho smazání zbytek kostry drží.
+3.2|Kostra bez mostu by ležela v nesouvislém $G-e$.
+5.5|Párování je les, doplň ho na maximální les.
+@@ D | Eulerovské a hamiltonovské | 50
+Nástroj: eulerovský = souvislý a všechny stupně sudé. Hamiltonovský stačí podle Diraca: $n\ge3$ a $\delta\ge n/2$.
+Slova: eulerovský graf projedeš uzavřeným tahem (každou hranu jednou), hamiltonovský má okruh přes každý vrchol jednou.
+4.1|Po smazání mostu má komponenta jediný lichý vrchol. Spor.
+4.2|Nový vrchol spoj se všemi lichými.
+4.3|Zdvoj hrany (přes pomocné vrcholy), stupně jsou sudé.
+4.5|$C_3$ a $C_4$ se společným vrcholem.
+4.7|Neplatí: dvě $C_4$ se společným vrcholem, 7 vrcholů.
+4.6|$\deg(u,v)=\deg u+\deg v$: všechny stupně stejné parity.
+4.8|Stupeň v $L(G)$ je $\deg u+\deg v-2$: všechny stupně stejné parity.
+4.9|Sečti stupně modulo 4.
+4.14|Zpět: kružnice dávají sudé stupně. Tam: odeber kružnici a indukce.
+4.4|Symetrický rozdíl obou kružnic má sudé stupně, obsahuje kružnici bez $e$.
+4.10|Euler: $n$ sudé. Hamilton: $n\ge2$, spoj dvě kopie.
+4.12|V doplňku nemá nikdo 2 sousedy, takže $\delta\ge n-2$, Dirac.
+4.11|$n\ge5$: potřebuješ $2n\le\binom n2$, vezmi $C_n$ a jeho doplněk.
+4.15|Stupeň v $G^2$ je součet stupňů sousedů: sudý počet lichých sousedů.
+5.9|Dirac dá kružnici délky $2n$, ber každou druhou hranu.
+4.13*|Stačí $C_m\square C_n$: projdi mřížku hadem.
+@@ G | Barvení vrcholů | 45
+Nástroj: horní mez = ukaž obarvení. Dolní mez = klika, nebo $n/\alpha$, nebo lichá kružnice. Hladově stačí $\Delta+1$, Brooks: $\Delta$ kromě úplných grafů a lichých kružnic.
+Slova: obarvení dává sousedům různé barvy. $\chi$ je nejmenší počet barev, $\alpha$ největší skupina vrcholů bez hran, klika skupina, kde je každý s každým.
+6.1|Hvězda $K_{1,k+2}$: $\Delta$ velké, $\chi=2$.
+6.2|Nezávislá množina má $\le n-r$ vrcholů, takže $\chi\ge n/(n-r)$.
+6.3|Mezi každými dvěma barvami vede hrana.
+6.5|Obarvi podle první souřadnice.
+6.6|Obarvení je homomorfismus do $K_n$, jen jinými slovy.
+6.7|Ano: sousedé nezaberou všechny barvy, jedna zbude.
+6.8|Jednu barevnou třídu dej stranou.
+6.10|Nezávislou množinu jednou barvou, ostatní každý svou.
+6.11|$k=2$: podrozdělený graf je bipartitní.
+6.12|Bipartitní má nejvýš $k^2$ hran, takže $\chi\ge3$.
+6.4|Dolní: obsahuje kopie. Horní: barva $c_1(u)+c_2(v)$ modulo $k$.
+6.9|Podgraf má cestu délky $\delta$, takže degenerace $\le l$.
+6.13|Doplněk nemá dvě disjunktní hrany ani trojúhelník, je to hvězda.
+6.14|Tři případy: hladové barvení a Brooks.
+6.28|Indukce přes list: ve dvouprvkovém seznamu zbude barva.
+@@ H | Barvení hran a totální | 55
+Nástroj: $\chi'\ge\Delta$. Vizing: $\chi'\le\Delta+1$. König: bipartitní mají $\chi'=\Delta$. Barevná třída je párování.
+Slova: barví se hrany, hrany se společným vrcholem různě. $\chi'$ je nejmenší počet barev, totální barvení barví vrcholy i hrany.
+6.17|a) ano, z definice. b) ne: $K_2$.
+6.18|Hladově: hrana sousedí s $\le 2\Delta-2$ hranami.
+6.29|Totéž jako 6.18, jen barva ze seznamu.
+6.16|$\Delta\le2$ bez lichých kružnic: cesty a sudé kružnice.
+6.22|Regulární a $\Delta$ barev: každá barva je perfektní párování.
+6.23|Lichý počet vrcholů nemá perfektní párování, takže $\Delta+1$.
+6.25|Jedna barva pokryje nejvýš $\lfloor n/2\rfloor$ hran, takže $\Delta$ barev na všechny hrany nestačí.
+6.26|Ukaž, že $\Delta=k$ a hran je víc než $\Delta\lfloor n/2\rfloor$, pak 6.25.
+6.27|Hran je víc než $\Delta\lfloor n/2\rfloor$, pak 6.25.
+6.19|a) $K_n$ s lichým $n\ge3$. b) bipartitní s $\Delta=2$.
+6.20|Obě kopie obarvi stejně, spojce dej chybějící barvu.
+6.24|Sporem: barvy jsou perfektní párování, lichá komponenta $G-v$ to rozbije.
+6.31|Vrcholy a hrany barvi z různých palet.
+6.32|$K_2$.
+5.6|Königovo obarvení: jedna barva pokryje všechny vrcholy stupně $\Delta$.
+6.15*|$n-1$ pro sudé, $n$ pro liché $n$.
+6.30*|$K_n$: pro liché $n$ je to $n$, pro sudé $n+1$. $C_n$: 3, když $3\mid n$, jinak 4.
+6.21*|Vizingův vějíř se středem v listu toho lesa.
+@@ J | Definice: doplněk, izomorfismus, součin, hranový graf | 55
+Nástroj: rozepiš definici. Doplněk má hrany, kde $G$ nemá. V $L(G)$ jsou vrcholy hrany $G$. V $\square$ se mění jedna souřadnice hranou, v $\times$ obě.
+Slova: izomorfní grafy jsou stejné, jen jinak nakreslené. Bipartitní graf má dvě party a hrany jen mezi nimi.
+1.25|Nesouvislý $G$: v doplňku spoj dva vrcholy přímo, nebo přes vrchol z jiné komponenty.
+3.6|$\overline{G}-v$ je doplněk nesouvislého $G-v$, tedy souvislý.
+1.23|$|E|=n(n-1)/4$ musí být celé: $n\equiv0,1\pmod4$.
+1.22|V doplňku jsou partie kliky, takže $n\le4$. Projdi malé grafy.
+1.24|Ne: izomorfismus prohodí vrcholy stupně 50 a 49 a hrana mezi nimi dá spor.
+1.13|Dvě kopie, spoj kopie vrcholů s nedostatečným stupněm, opakuj.
+1.27|Cestu skládej po souřadnicích, zpět použij projekci. Tenzorově neplatí.
+1.28|Kartézský ne (hrana spadne do bodu), tenzorový ano.
+1.34|Platí: porovnej vrcholy a hrany obou stran.
+1.33|Neplatí ($K_2\cup K_1$). Bez izolovaných vrcholů platí.
+1.31|a) $\sum\binom{d}{2}$. b) právě 2-regulární grafy.
+1.32|$\frac12\sum d(d-2)<0$. Souvislé: cesty.
+3.10|Stupeň $\ge3$: každá hrana $L(G)$ leží v trojúhelníku.
+1.4*|5 vrcholů, stupně $(3,2,2,2,1)$.
+1.12*|Havel–Hakimi: škrtni největší $d$, od $d$ dalších odečti 1.
+1.26*|Napiš bijekci prohozením nebo přezávorkováním souřadnic.
+1.30*|Opakuje se $\lfloor n/2\rfloor$, s izolovaným vrcholem $\lfloor (n-1)/2\rfloor$. Indukce po dvou.
+@@ F | Souvislost, mosty, artikulace | 45
+Nástroj: $\kappa\le\kappa'\le\delta$. Most neleží na kružnici. Na $k$-souvislost: smaž $k-1$ vrcholů a ukaž, že zbytek drží.
+Slova: $\kappa$ je kolik vrcholů a $\kappa'$ kolik hran smazat, aby se graf rozpadl. Most je taková hrana, artikulace takový vrchol.
+3.4|Vrchol stupně $<k$ by šel odříznout, takže $\delta\ge k$ a sečti stupně.
+3.7|$\delta\ge2$, sečti stupně.
+3.11|$(G-e)-v=G-v$.
+3.15|Malá strana řezu o $s$ vrcholech posílá ven aspoň $s(\delta-s+1)\ge\delta$ hran.
+3.14|Po smazání $k-1$ vrcholů mají nesousední společného souseda.
+3.16|Hrany jedné strany mostu: $ka-1=kb$, spor.
+5.10|Strana mostu má lichý počet vrcholů, někdo se páruje přes most.
+3.3|Neplatí: dvě $K_5-e$ slepené přes nový vrchol.
+3.12|Některá komponenta $G-v$ dostane z $v$ nejvýš $\lfloor r/2\rfloor$ hran.
+3.8|Artikulace zůstane artikulací v podgrafu.
+3.9|$L(G)$ má artikulaci, právě když $G$ má most s oběma konci stupně $\ge2$.
+3.5*|$\kappa\le\kappa'$ víš, obráceně: za každý vrchol řezu smaž jednu hranu.
+3.13*|Menší strana řezu je bipartitní, má $\le s^2/4$ hran. Spočítej.
+@@ E | Vezmi nejdelší cestu | 25
+Nástroj: všichni sousedé konce nejdelší cesty leží na ní, jinak by šla prodloužit.
+Slova: nejdelší cesta je cesta, která už v grafu nemá delší konkurenci.
+1.16|Konec nejdelší cesty má druhého souseda na cestě a ten uzavře kružnici.
+1.17|Konec nejdelší cesty má všech $\ge\delta$ sousedů na ní, takže cesta má délku aspoň $\delta$.
+1.15|Konec nejdelší cesty má na ní 3 sousedy. Vzniknou tři kružnice a jedna z nich je sudá.
+1.14|Sporem: spoj cesty a slep delší poloviny, vyjde delší cesta.
+1.18*|Neplatí: Petersenův graf s jedním vrcholem rozštěpeným na tři listy.
+@@ I | Párování | 40
+Nástroj: perfektní párování = partner pro každého. Hall: $|N(S)|\ge|S|$. Tutte: lichých komponent $G-S$ nejvýš $|S|$. Dvě párování porovnávej symetrickým rozdílem.
+Slova: párování jsou hrany bez společných vrcholů, perfektní pokryje všechny.
+5.1|$P_4$ a prostřední hrana.
+5.3|Symetrický rozdíl dvou perfektních párování by byla kružnice, strom ji nemá.
+5.4|Nespárovaný vrchol má všechny sousedy spárované: $2|M|\ge\delta$.
+5.11|$K_{n,n}$: $n!$. $K_{2m}$: $(2m-1)!!$.
+5.8|Řádky a sloupce jako bipartitní graf, odeber perfektní párování a opakuj.
+5.12|Stupně jsou $1,\dots,k$, takže Hall platí.
+1.29|Protilehlé rohy mají stejnou barvu: 30 proti 32 polí.
+5.2*|Tam: Tutte pro $S=\{v\}$. Zpět: spáruj $v$ se sousedem v liché komponentě.
+5.7*|Doplň na $\Delta$-regulární dvěma kopiemi a použij Halla.

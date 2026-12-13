@@ -62,7 +62,19 @@ assert not uncovered, ("kartičky mimo lekce", sorted(uncovered))
 games = json.loads((HERE / "games.json").read_text(encoding="utf-8"))
 assert all(g["lesson"] in {l["id"] for l in lessons} for g in games)
 
-data = json.dumps({"problems": problems, "theory": theory, "lessons": lessons, "games": games}, ensure_ascii=False).replace("</", "<\\/")
-html = (HERE / "template.html").read_text(encoding="utf-8").replace("/*PLAY*/", (HERE / "levels.js").read_text(encoding="utf-8") + (HERE / "help.js").read_text(encoding="utf-8") + (HERE / "play.js").read_text(encoding="utf-8")).replace("/*DATA*/null", data)
+day = []
+for blk in (HERE / "day.txt").read_text(encoding="utf-8").split("@@ ")[1:]:
+    lines = [l for l in blk.strip().split("\n")]
+    key, name, mins = [x.strip() for x in lines[0].split("|")]
+    items = []
+    for l in lines[3:]:
+        i, k = l.split("|", 1)
+        items.append({"id": i.rstrip("*"), "hard": i.endswith("*"), "k": k})
+    day.append({"key": key, "name": name, "min": int(mins), "tool": lines[1].replace("Nástroj: ", ""), "words": lines[2].replace("Slova: ", ""), "items": items})
+seen = [x["id"] for b in day for x in b["items"]]
+assert sorted(seen) == sorted(p["id"] for p in problems), ("plán nesedí", set(p["id"] for p in problems) ^ set(seen), [i for i in seen if seen.count(i) > 1])
+
+data = json.dumps({"day": day, "problems": problems, "theory": theory, "lessons": lessons, "games": games}, ensure_ascii=False).replace("</", "<\\/")
+html = (HERE / "template.html").read_text(encoding="utf-8").replace("/*PLAY*/", (HERE / "levels.js").read_text(encoding="utf-8") + (HERE / "help.js").read_text(encoding="utf-8") + (HERE / "day.js").read_text(encoding="utf-8") + (HERE / "play.js").read_text(encoding="utf-8")).replace("/*DATA*/null", data)
 OUT.write_text(html, encoding="utf-8")
 print(f"OK: {len(problems)} příkladů, {len(theory)} kartiček, {len(lessons)} lekcí, {len(html.encode()) // 1024} kB -> {OUT}")

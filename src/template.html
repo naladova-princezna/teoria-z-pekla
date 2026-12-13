@@ -184,6 +184,12 @@ svg.mini{width:100%;max-width:110px}.given svg.mini{max-width:150px}
 .conds li{display:flex;gap:8px;align-items:start;padding:3px 0;font-weight:600}
 .conds li::before{content:"○";color:var(--mut)}
 .conds li.ok{color:var(--ok)}.conds li.ok::before{content:"✓";color:var(--ok)}
+.block{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px;margin:10px 0}
+.block>summary{display:flex;flex-direction:column;gap:2px;padding:14px 0;cursor:pointer}
+.ex{border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.ex.done{opacity:.55}
+.exh{display:flex;justify-content:space-between;align-items:center}
+.ex summary{cursor:pointer;color:var(--acc);padding:8px 0}
+.ex p,.ex ul,.ex .katex-display{overflow-x:auto}
 </style>
 </head>
 <body>
@@ -206,7 +212,7 @@ const CH0 = ["Než začneš", ...["Základní pojmy","Stromy","Souvislost","Eule
 const PI = Object.fromEntries(P.map(p=>[p.id,p])), TI = Object.fromEntries(T.map(t=>[t.id,t]));
 const CH = ["Základní pojmy","Stromy","Souvislost","Eulerovské a hamiltonovské","Párování","Barvení","Planární grafy"];
 const KEY = "teoria-z-pekla-v1";
-let S = {g:{},c:{},l:{},n:0,m:{},v:0,days:[],won:{},at:{}};
+let S = {g:{},c:{},l:{},n:0,m:{},v:0,days:[],won:{},at:{},day:{}};
 try{ S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){}
 const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
 
@@ -246,7 +252,7 @@ function stopTimer(){ clearInterval(tick); tick=null; }
 function clearTimer(){ stopTimer(); timerEl.textContent=""; }
 
 /* stav */
-let view="today", cur=null, step=0, hint=false, filterCh=0, filterG="all", q="";
+let view="day", cur=null, step=0, hint=false, filterCh=0, filterG="all", q="";
 const gr = id => S.g[id] ? S.g[id].v : -1;
 const GL = {"-1":"nezkoušeno",0:"ještě ne",1:"skoro",2:"umím"};
 function stats(ids){ const c={"-1":0,0:0,1:0,2:0}; ids.forEach(p=>c[gr(p.id)]++); return c; }
@@ -355,12 +361,12 @@ function vTraps(){
   <h2 style="margin-top:24px">Postup učení</h2><p class="read">Kartičky s větami, potom losování po kapitolách, nakonec losování ze všeho. Příklad je hotový až po dvou správných řešeních v různé dny.</p>`);
 }
 
-const TABS=[["today","Dnes"],["games","Hry"],["learn","Učení"],["exam","Zkouška"],["more","Víc"]];
-const UNDER={game:"games",list:"more",cards:"more",traps:"more",done:"today",onecard:"today"};
+const TABS=[["day","1 den"],["games","Hry"],["learn","Učení"],["exam","Zkouška"],["more","Víc"]];
+const UNDER={game:"games",list:"more",cards:"more",traps:"more",done:"day",onecard:"day",today:"day"};
 function render(){
   document.getElementById("nav").innerHTML=TABS.map(([v,l])=>`<button data-v="${v}" aria-selected="${(UNDER[view]||view)===v}">${l}</button>`).join("");
   document.body.classList.toggle("focus",view==="mission");
-  ({today:vToday,games:vGames,game:vGame,mission:vMission,done:vDone,more:vMore,learn:vLearn,onecard:vOneCard,exam:vExam,list:vList,cards:vCards,traps:vTraps})[view]();
+  ({today:vToday,games:vGames,game:vGame,mission:vMission,done:vDone,more:vMore,learn:vLearn,onecard:vOneCard,day:vDay,exam:vExam,list:vList,cards:vCards,traps:vTraps})[view]();
 }
 
 /* obrázky k lekcím */
@@ -400,6 +406,7 @@ function applyUI(){
 function home(){ cur=null; view="exam"; clearTimer(); render(); window.scrollTo(0,0); }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return; const d=b.dataset;
+  if(dayClick(b)) return;
   if(playClick(b)) return;
   if(b.id==="theme"){ const k=Object.keys(THEMES); U.theme=k[(k.indexOf(U.theme)+1)%k.length]; applyUI(); }
   else if(b.id==="size"){ U.size=(U.size+1)%SIZES.length; applyUI(); }
@@ -419,7 +426,7 @@ document.addEventListener("click",e=>{
   else if(d.a==="kshow"){ kShown=true; render(); }
   else if(d.a==="kagain"){ kBuild(); render(); }
   else if(d.a==="reset"){ document.getElementById("rs").innerHTML='<button class="g0" data-a="reset2">Opravdu smazat</button>'; }
-  else if(d.a==="reset2"){ S={g:{},c:{},l:{},n:0,m:{},v:0,days:[],won:{},at:{}}; save(); cur=null; kQueue=null; view="today"; clearTimer(); render(); window.scrollTo(0,0); }
+  else if(d.a==="reset2"){ S={g:{},c:{},l:{},n:0,m:{},v:0,days:[],won:{},at:{},day:{}}; save(); cur=null; kQueue=null; view="day"; clearTimer(); render(); window.scrollTo(0,0); }
 });
 /* nově odkrytý krok posuň do zorného pole */
 function reveal(){

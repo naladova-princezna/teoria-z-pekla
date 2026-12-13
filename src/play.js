@@ -41,7 +41,7 @@ function vToday(){
   if(bye) return h(`<div class="donebox"><h2 class="big-h">V pořádku.</h2><p>Nic se ti nesmazalo a nic nedoháníš. Až se vrátíš, bude zase stačit jedno malé kolo.</p><button data-a="home0">Zpět</button></div>`);
   if(nope) return h(`<div class="donebox"><h2 class="big-h">Jasně. Zmenšíme to.</h2><p>Vyber jen jednu věc. Po ní můžeš zavřít.</p>
     <div class="stack"><button class="primary big" data-a="rnd">Jedna hra, žádná teorie</button><button data-a="onecard">Jedna kartička</button><button data-a="onepic">Jen se podívat na obrázek</button><button class="quiet" data-a="bye">Dnes opravdu ne</button></div></div>`);
-  h(`<div class="donebox">
+  h(`<div class="donebox"><button data-v="day">Mám jen jeden den: plán na všechny příklady</button>
     <h2 class="big-h">${today?"Dnešek už se počítá.":days?"Dobře, že jsi tady.":"Nemusíš to mít ráda."}</h2>
     <p>${l?`Stačí jedna úroveň, pár minut. ${S.v?"":"Začneme hrou, ne definicí."}`:"Všechny úrovně máš dobyté. Teď losuj příklady."}</p>
     <div class="stack">${l?`<button class="primary big" data-a="mission">${S.at[l.id]?"Pokračovat":"Hrát"}<small>${inline(l.title)}</small></button>`:`<button class="primary big" data-v="exam">Losovat příklad</button>`}
@@ -221,7 +221,7 @@ function figureOf(g){
 }
 function vMore(){
   dock("");
-  h(`<div class="stack left"><button data-v="list">Všech 146 příkladů</button><button data-v="cards">Kartičky definic a vět</button><button data-v="traps">Pasti a chyby v zadání</button></div>
+  h(`<div class="stack left"><button data-v="today">Dnes: jedna úroveň hry</button><button data-v="list">Všech 146 příkladů</button><button data-v="cards">Kartičky definic a vět</button><button data-v="traps">Pasti a chyby v zadání</button></div>
     <div class="stack left"><button data-a="reset">Vymazat můj postup</button><p class="legend">Smaže dobyté úrovně, hry, hodnocení příkladů a kartiček i tvůj graf. Nejde to vrátit.</p><span id="rs"></span></div>`);
 }
 
@@ -237,8 +237,8 @@ function playClick(b){
     mission:()=>{ const l=nextOpen(); if(l) startLevel(l.id); }, mnext:nextStep, tcheck:check, tshow:giveUp,
     treset:()=>{ enterStep(); render(); },
     tno:()=>{ if(task().impossible) return giveUp(); M.fails++; M.msg="Jde to. Zkus to jinak."; render(); }, mshow:()=>{ M.shown=true; render(); },
-    quit:()=>{ view="today"; nope=bye=false; render(); window.scrollTo(0,0); },
-    home0:()=>{ view="today"; nope=bye=false; render(); window.scrollTo(0,0); },
+    quit:()=>{ view="day"; nope=bye=false; render(); window.scrollTo(0,0); },
+    home0:()=>{ view="day"; nope=bye=false; render(); window.scrollTo(0,0); },
     nope:()=>{ nope=true; render(); }, bye:()=>{ bye=true; render(); },
     rnd:()=>{ nope=false; randomGame(); }, onepic:()=>{ nope=false; vPic(); }, onecard:()=>{ nope=false; openCard(); },
     nowhen:()=>{ S.when=WHEN[(WHEN.indexOf(S.when)+1)%WHEN.length]; save(); render(); },
