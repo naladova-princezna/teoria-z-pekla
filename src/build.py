@@ -74,6 +74,16 @@ for blk in (HERE / "day.txt").read_text(encoding="utf-8").split("@@ ")[1:]:
 seen = [x["id"] for b in day for x in b["items"]]
 assert sorted(seen) == sorted(p["id"] for p in problems), ("plán nesedí", set(p["id"] for p in problems) ^ set(seen), [i for i in seen if seen.count(i) > 1])
 
+detail = {}
+for path in sorted((HERE / "detail").glob("d?.txt")):
+    for chunk in re.split(r"(?m)^@@ ", path.read_text(encoding="utf-8"))[1:]:
+        ident, _, body = chunk.partition("\n")
+        detail[ident.strip()] = body.strip()
+assert set(detail) == set(seen), ("postupy nesedí", set(detail) ^ set(seen))
+for blk in day:
+    for x in blk["items"]:
+        x["d"] = detail[x["id"]]
+
 data = json.dumps({"day": day, "problems": problems, "theory": theory, "lessons": lessons, "games": games}, ensure_ascii=False).replace("</", "<\\/")
 html = (HERE / "template.html").read_text(encoding="utf-8").replace("/*PLAY*/", (HERE / "levels.js").read_text(encoding="utf-8") + (HERE / "help.js").read_text(encoding="utf-8") + (HERE / "day.js").read_text(encoding="utf-8") + (HERE / "play.js").read_text(encoding="utf-8")).replace("/*DATA*/null", data)
 OUT.write_text(html, encoding="utf-8")

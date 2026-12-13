@@ -76,11 +76,11 @@ S:
 
 **Nutnost.** Stupeň je nejvýše $n-1$ a podle V1.1 je $rn=2|E|$.
 
-**Postačitelnost.** Vrcholy ztotožněme s $\mathbb Z_n$.
-- $r$ sudé: spojme $i$ s $i\pm1,\dots,i\pm r/2$. Protože $r\le n-1$, jsou tyto vrcholy navzájem různé a různé od $i$.
-- $r$ liché: pak $n$ je sudé. Spojme $i$ s $i\pm1,\dots,i\pm\frac{r-1}{2}$ a navíc s $i+\frac n2$. Protože $\frac{r-1}{2}\le\frac n2-1$, je $i+\frac n2$ nový soused.
+**Postačitelnost.** Nechť $V=\mathbb Z_n$ a $S=\{\pm1,\dots,\pm\frac r2\}$ pro $r$ sudé, resp. $S=\{\pm1,\dots,\pm\frac{r-1}2\}\cup\{\frac n2\}$ pro $r$ liché ($n$ je pak sudé). Spojme $i,j$, je-li $j-i\in S$.
 
-Relace sousednosti je v obou případech symetrická a každý vrchol má stupeň $r$. $\qquad\blacksquare$
+Prvky $S$ jsou nenulové a po dvou nekongruentní modulo $n$: pro $r$ sudé je $-\frac r2,\dots,\frac r2$ celkem $r+1\le n$ po sobě jdoucích čísel, pro $r$ liché leží všechny posuny v $(-\frac n2,\frac n2]$, protože $\frac{r-1}2\le\frac n2-1$. Tedy $|S|=r$.
+
+Protože $S=-S$ a $0\notin S$, dostáváme jednoduchý graf a sousedé $i$ jsou právě $i+s$, $s\in S$. Každý stupeň je $r$. $\qquad\blacksquare$
 U: V1.1, D-reg
 
 @@ 1.9 | Partie regulárního bipartitního grafu

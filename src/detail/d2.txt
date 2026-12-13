@@ -1,0 +1,205 @@
+@@ 2.1
+**Nápad.** Stromy rozlišíš podle posloupnosti stupňů (součet je $2(n-1)$), u stejné posloupnosti podle tvaru.
+
+**1. Na $\{a,b,c,d\}$.** Stupně se součtem 6 jsou buď $(3,1,1,1)$, hvězda, nebo $(2,2,1,1)$, cesta. Hvězd je 4 (volba středu). Cest je $4!/2=12$ (pořadí vrcholů, obě orientace jsou tatáž cesta). Celkem $16=4^{4-2}$.
+
+**2. Pět vrcholů (součet 8), 3 stromy:**
+
+- $(2,2,2,1,1)$: $P_5$
+- $(3,2,1,1,1)$: hvězda $K_{1,3}$ s jednou prodlouženou hranou
+- $(4,1,1,1,1)$: $K_{1,4}$
+
+**3. Šest vrcholů (součet 10), 6 stromů:**
+
+- $(2,2,2,2,1,1)$: $P_6$
+- $(5,1,1,1,1,1)$: $K_{1,5}$
+- $(4,2,1,1,1,1)$: $K_{1,4}$ s prodlouženou hranou
+- $(3,3,1,1,1,1)$: dvojhvězda
+- $(3,2,2,1,1,1)$: dva stromy, větve z vrcholu stupně 3 mají délky $(3,1,1)$ nebo $(2,2,1)$
+
+**4. Proč víc nejsou:** jiné posloupnosti kladných čísel s daným součtem neexistují a u každé jsou vypsané všechny možné délky větví. $\qquad\blacksquare$
+@@ 2.2
+**Nápad.** Graf bez kružnic je les. Spočítej jeho hrany po komponentách.
+
+**1.** Komponenty $T_1,\dots,T_c$ jsou souvislé a bez kružnic, tedy stromy.
+
+**2.** Strom má $|E(T_i)|=|V(T_i)|-1$ (V 2.2).
+
+**3.** Sečtením $|E|=|V|-c$.
+
+**4.** Zadání říká $|E|=|V|-1$, takže $c=1$. Graf je souvislý a bez kružnic, je to strom. $\qquad\blacksquare$
+@@ 2.3
+**Nápad.** Každá komponenta potřebuje aspoň kostru.
+
+**1.** Komponenty mají $n_1,\dots,n_l$ vrcholů, $\sum n_i=n$.
+
+**2.** Komponenta je souvislá, má kostru (V 2.3) a ta má $n_i-1$ hran.
+
+**3.** $|E|\ge\sum_{i=1}^l(n_i-1)=n-l$. $\qquad\blacksquare$
+@@ 2.4
+**Nápad.** Nová hrana $uv$ uzavře jedinou cestu, která mezi $u$ a $v$ ve stromu byla.
+
+**1. Existence.** Ve $T$ vede z $u$ do $v$ cesta $P$. Protože $uv\notin E(T)$, má délku aspoň 2, takže $P+uv$ je kružnice.
+
+**2. Každá kružnice v $T+uv$ obsahuje $uv$,** protože ve $T$ kružnice nejsou.
+
+**3. Jednoznačnost.** Po odebrání $uv$ z takové kružnice zbude cesta z $u$ do $v$ ve $T$. Ta je jediná (V 2.2), tedy kružnice je $P+uv$. $\qquad\blacksquare$
+@@ 2.5
+**Nápad.** Z vrcholu vede $k$ větví a každá někde končí listem.
+
+**1.** $\deg v=k$, sousedé $u_1,\dots,u_k$.
+
+**2.** Pro každé $i$ vezmi nejdelší cestu začínající $v,u_i$, její konec označ $\ell_i$.
+
+**3. $\ell_i$ je list.** Kdyby měl dalšího souseda mimo cestu, cesta by šla prodloužit. Kdyby měl dalšího souseda na cestě, vznikla by kružnice.
+
+**4. Listy jsou různé.** Ve stromu leží $u_i$ a $u_j$ v různých komponentách $T-v$ (jinak by vznikla kružnice přes $v$), a $\ell_i$ leží v komponentě s $u_i$. $\qquad\blacksquare$
+@@ 2.6
+**Nápad.** Les má o tolik méně hran než vrcholů, kolik má komponent.
+
+**1.** Každá komponenta je strom s $|E(T_i)|=|V(T_i)|-1$.
+
+**2.** Sečtením přes 7 komponent: $|E|=|V|-7$.
+
+**3.** $|E|=2020-7=2013$. $\qquad\blacksquare$
+@@ 2.7
+**Nápad.** Stejný vztah jako v 2.6, jen hledáš počet komponent.
+
+**1.** V lese platí $|E|=|V|-c$, protože každý strom má o hranu méně než vrcholů.
+
+**2.** $c=|V|-|E|=5085-4998=87$. $\qquad\blacksquare$
+@@ 2.8
+**Nápad.** Máš dvě rovnice: počet vrcholů a součet stupňů. Odečti je.
+
+**1.** Strom s $n\ge2$ nemá izolovaný vrchol, takže $\sum_{i=1}^{n-1}p_i=n$.
+
+**2.** Součet stupňů: $\sum_{i=1}^{n-1}ip_i=2|E|=2(n-1)$.
+
+**3.** Od druhé rovnice odečti dvojnásobek první:
+$$\sum_{i=1}^{n-1}(i-2)p_i=2n-2-2n=-2.$$
+
+**4.** Člen $i=1$ je $-p_1$, člen $i=2$ je nula. Po vynásobení $-1$ vyjde $p_1-\sum_{i\ge3}(i-2)p_i=2$. $\qquad\blacksquare$
+@@ 2.9
+**Nápad.** Indukce: odeber jeden list, sestroj menší strom a list vrať.
+
+**1. $n=2$:** $d_1=d_2=1$, strom $K_2$.
+
+**2. $n\ge3$, některé $d_i=1$,** protože průměr $\frac{2n-2}{n}<2$.
+
+**3. Některé $d_j\ge2$,** protože samé jedničky dají součet $n<2n-2$.
+
+**4.** Vypusť $d_i$ a zmenši $d_j$ o 1. Zbude $n-1$ kladných čísel se součtem $2n-4=2(n-1)-2$.
+
+**5.** Podle indukčního předpokladu k nim existuje strom $T'$. K vrcholu se stupněm $d_j-1$ připoj nový list. Vznikne strom s požadovanými stupni. $\qquad\blacksquare$
+@@ 2.10
+**Nápad.** Ve stromu jde z $v$ do každé větve jen jedna hrana. Kružnice by dvě větve slepila.
+
+**Pozor:** graf $G$ musíš předpokládat souvislý. Bez toho ⇐ neplatí ($C_3\cup C_3$: $G-v$ má 2 komponenty a $\deg v=2$). Napiš to u zkoušky.
+
+**1. ⇒** Každá komponenta $G-v$ obsahuje souseda $v$ (souvislost).
+
+**2.** Dva sousedé $a,b$ nejsou v téže komponentě: cesta $a\to b$ v $G-v$ by s hranami $va,vb$ dala kružnici. Komponent je právě $\deg v$.
+
+**3. ⇐** Kdyby $G$ měl kružnici a $v$ na ní, dva sousedé $v$ z kružnice by v $G-v$ zůstali spojeni.
+
+**4.** Komponent by pak bylo nejvýše $\deg v-1$, spor. $G$ je souvislý bez kružnic, tedy strom. $\qquad\blacksquare$
+@@ 2.11
+**Nápad.** Když jsou všechny váhy různé, nemá algoritmus žádnou volbu.
+
+**1. Příklad:** trojúhelník s váhami $1,2,3$. Kostry mají váhy $1+2=3$, $1+3=4$, $2+3=5$. Minimální je jediná.
+
+**2. Obecný důvod (kdyby se ptali).** Nechť $T_1\ne T_2$ jsou dvě minimální kostry a váhy různé. Vezmi nejlehčí hranu $e$, která je právě v jedné z nich, řekněme v $T_1$.
+
+**3.** $T_2+e$ má kružnici a na ní hranu $f\notin T_1$. Z volby $e$ je $w(f)>w(e)$.
+
+**4.** $T_2+e-f$ je lehčí kostra než $T_2$, spor. $\qquad\blacksquare$
+@@ 2.12
+**Nápad.** Vezmi libovolnou kostru. Pokud hranu nemá, přidej ji a jinou hranu kružnice vyhoď.
+
+**1.** $G$ souvislý, $e$ jeho hrana, $T$ kostra (V 2.3). Je-li $e\in T$, hotovo.
+
+**2.** Jinak $T+e$ má kružnici (V 2.2), ta má aspoň 3 hrany. Zvol na ní $f\ne e$.
+
+**3.** $T+e-f$ je souvislý (mazal jsi hranu kružnice) a má $|V|-1$ hran, je to kostra.
+
+**4.** Obsahuje $e$. Tvrzení **platí**. $\qquad\blacksquare$
+@@ 2.13
+**Nápad.** Najdi to pro 4 vrcholy a pak přidávej vrcholy po jednom.
+
+**1. $n=4$:** $K_4$ na $a,b,c,d$. $T_1=\{ab,bc,cd\}$, $T_2=\{bd,da,ac\}$. Žádnou hranu nesdílejí.
+
+**2. Krok:** máš graf s disjunktními kostrami $T_1,T_2$. Přidej vrchol $w$ spojený se dvěma vrcholy $x\ne y$.
+
+**3.** $T_1+wx$ a $T_2+wy$ jsou kostry (připojení listu strom zachová) a hranu nesdílejí.
+
+**4.** Indukcí existuje graf pro každé $n\ge4$. $\qquad\blacksquare$
+@@ 2.14
+**Nápad.** Strom má list, takže v regulárním stromu musí mít všichni stupeň 1.
+
+**1.** Jednovrcholový strom $K_1$ je 0-regulární.
+
+**2.** Strom s aspoň 2 vrcholy má list (L 2.1). Regulární je pak 1-regulární.
+
+**3.** Souvislý 1-regulární graf je jen $K_2$.
+
+**Odpověď:** $K_1$ a $K_2$. $\qquad\blacksquare$
+@@ 2.15
+**Nápad.** Dvě neznámé (listy a vnitřní vrcholy), dvě rovnice.
+
+**1.** Nechť $p$ je počet listů, $q$ počet vnitřních vrcholů, vnitřní stupeň $k\ge2$, $n\ge3$.
+
+**2.** $p+q=n$ a $p+kq=2(n-1)$.
+
+**3.** Odečti: $(k-1)q=n-2$, tedy $q=\frac{n-2}{k-1}$.
+
+**4.** $p=n-q=\frac{(k-2)n+2}{k-1}$.
+
+**5. Existence:** právě když $(k-1)\mid(n-2)$. Vezmi cestu o $q$ vrcholech a doplň listy tak, aby každý měl stupeň $k$. $\qquad\blacksquare$
+@@ 2.16
+**Nápad.** Bez kružnice je kostra jediná. S kružnicí jsou aspoň tři.
+
+**1.** Nesouvislý graf kostru nemá. Strom má právě jednu.
+
+**2.** Jinak má graf kružnici $C$ s hranami $e_1,\dots,e_\ell$, $\ell\ge3$.
+
+**3.** $C-e_i$ je cesta. Rozšiř ji na kostru $T_i$. Ta neobsahuje $e_i$, jinak by obsahovala celou kružnici.
+
+**4.** $T_i$ obsahuje všechny $e_j$, $j\ne i$, takže kostry $T_1,\dots,T_\ell$ jsou různé. Je jich aspoň 3.
+
+**Odpověď:** graf s právě dvěma kostrami neexistuje. $\qquad\blacksquare$
+@@ 2.17
+**Nápad.** Kostra musí mít přesně $|V|-1$ hran a být souvislá. Zkontroluj to.
+
+**1.** $n_i=|V(G_i)|$. Součin má $n_1n_2$ vrcholů.
+
+**2. Kartézský.** $T_1\square T_2$ je souvislý a má $(n_1-1)n_2+n_1(n_2-1)$ hran.
+
+**3.** To je o $(n_1-1)(n_2-1)$ víc než $n_1n_2-1$. **Kostra právě když $n_1=1$ nebo $n_2=1$.**
+
+**4. Tenzorový.** Pro $n_1,n_2\ge2$ obarvi každý strom dvěma barvami $c_i$. Na hraně součinu se změní obě barvy, takže parita $c_1(u)+c_2(v)$ zůstane. Nabývá obou hodnot, součin je nesouvislý.
+
+**5.** Je-li jeden strom $K_1$, součin nemá hrany. **Kostra jen pro $n_1=n_2=1$.** $\qquad\blacksquare$
+@@ 2.18
+**Nápad.** Strom i doplněk mají po $n-1$ hranách a dohromady $\binom n2$.
+
+**1.** $2(n-1)=\frac{n(n-1)}2$, tedy $(n-1)(n-4)=0$.
+
+**2.** $n=1$: $K_1$ vyhovuje.
+
+**3.** $n=4$: stromy jsou $P_4$ a $K_{1,3}$.
+
+**4.** Doplněk $P_4$ je $P_4$, vyhovuje. Doplněk $K_{1,3}$ je $K_3\cup K_1$, to strom není.
+
+**Odpověď:** $K_1$ a $P_4$. $\qquad\blacksquare$
+@@ 2.19
+**Nápad.** Strom vkládáš po listech. Vždy zbude volný soused.
+
+**1.** Indukce podle $n$. $n=1$: stačí libovolný vrchol $G$.
+
+**2.** $n\ge2$: $\ell$ je list $T$, $p$ jeho soused. Strom $T-\ell$ má $n-1$ vrcholů a $\delta(G)\ge n-1\ge n-2$, takže ho lze vnořit zobrazením $\varphi$.
+
+**3.** $\varphi(p)$ má aspoň $n-1$ sousedů.
+
+**4.** Obraz kromě $\varphi(p)$ obsahuje jen $n-2$ vrcholů, aspoň jeden soused $w$ je volný.
+
+**5.** Polož $\varphi(\ell)=w$. $\qquad\blacksquare$

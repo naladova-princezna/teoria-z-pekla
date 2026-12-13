@@ -1,0 +1,166 @@
+@@ 7.1
+**Nápad.** Se dvěma vrcholy na jedné straně to nakreslíš, se třemi už ne.
+
+**Odpověď:** právě když $\min\{r,s\}\le2$.
+
+**1.** $\min=1$: hvězda, strom.
+
+**2.** $\min=2$: dva vrcholy dej na osu $y$ nad a pod počátek, ostatní na osu $x$, spoj úsečkami. Nic se nekříží.
+
+**3.** $r,s\ge3$: graf obsahuje $K_{3,3}$, ten není planární (D 7.6). $\qquad\blacksquare$
+@@ 7.2
+**Nápad.** 6-souvislý graf má všechny stupně aspoň 6, planární má vrchol stupně nejvýš 5.
+
+**1.** $\delta\ge\kappa\ge6$ (V 3.1).
+
+**2.** Planární graf má vrchol stupně $\le5$ (D 7.7).
+
+**3.** Spor, takový graf neexistuje. $\qquad\blacksquare$
+@@ 7.3
+**Nápad.** Dvě rovnice (Euler a regularita), pak projdi celočíselná řešení.
+
+**Odpověď:** $k=3$ nebo $k=4$.
+
+**1.** Euler: $n-m+8=2$, tedy $m=n+6$.
+
+**2.** Regularita: $m=\frac{kn}2$. Proto $n(k-2)=12$.
+
+**3.** Dvojice $(k,n)$: $(3,12),(4,6),(5,4),(6,3),(8,2),(14,1)$.
+
+**4.** Musí $k\le n-1$, zbývají $(3,12)$ a $(4,6)$.
+
+**5. Existence:** šestiboký hranol a osmistěn. Napiš je, bez příkladu je důkaz neúplný. $\qquad\blacksquare$
+@@ 7.4
+**Nápad.** Stupně aspoň 5 chtějí víc hran, než malý planární graf dovolí.
+
+**1.** $\delta\ge\kappa\ge5$, tedy $2m\ge5n$.
+
+**2.** Planarita: $2m\le6n-12$ (D 7.5).
+
+**3.** $5n\le6n-12$, tedy $n\ge12$. $\qquad\blacksquare$
+@@ 7.5
+**Nápad.** Horní mez dá D 7.7, pro každé menší $r$ ukaž příklad.
+
+**1.** Planární graf má vrchol stupně $\le5$, tedy $r\le5$.
+
+**2. Příklady:** $r=0$: $K_1$. $1$: $K_2$. $2$: $C_3$. $3$: $K_4$. $4$: osmistěn. $5$: dvacetistěn.
+
+**Odpověď:** $r\in\{0,\dots,5\}$. $\qquad\blacksquare$
+@@ 7.6
+**Nápad.** Do $Q_3$ to jde, $Q_4$ má už moc hran.
+
+**Odpověď:** právě pro $k\le3$.
+
+**1.** $Q_1,Q_2$ zřejmě. $Q_3$: čtverec ve čtverci se spojenými rohy.
+
+**2.** $Q_4$: $n=16$, $m=32$, bipartitní.
+
+**3.** Planární bipartitní musí mít $m\le2n-4=28$ (D 7.5). $32>28$, není planární.
+
+**4.** Pro $k\ge4$ obsahuje $Q_k$ kopii $Q_4$. $\qquad\blacksquare$
+@@ 7.7
+**Nápad.** Dva planární grafy dohromady neunesou všechny hrany $K_n$.
+
+**1.** Sporem: $G$ i $\overline G$ planární.
+
+**2.** $\binom n2=|E(G)|+|E(\overline G)|\le2(3n-6)$.
+
+**3.** Úprava: $n^2-13n+24\le0$.
+
+**4.** Větší kořen je $\frac{13+\sqrt{73}}2\approx10{,}8$. Pro $n\ge11$ nerovnost neplatí. $\qquad\blacksquare$
+@@ 7.8
+**Nápad.** Bez trojúhelníků má každá stěna aspoň 4 strany, to omezí počet hran.
+
+**1.** Stačí pro $n=|X|+|Y|\ge4$. Graf je bipartitní, nemá trojúhelník.
+
+**2.** Podle D 7.5 je $m\le2n-4$.
+
+**3.** Dosaď: $|E|\le2(|X|+|Y|-2)$.
+
+**Odkud D 7.5 (kdyby se ptali):** v souvislém rovinném grafu s kružnicí má každá stěna stupeň $\ge4$, tedy $4f\le2m$. S $f=2-n+m$ vyjde $m\le2n-4$. Les má $m\le n-1$. $\qquad\blacksquare$
+@@ 7.9
+**Nápad.** Pro sudé $n$ to nakreslíš jako pás trojúhelníků, pro liché se tětivy nedají rozdělit dovnitř a ven.
+
+**Odpověď:** $n=3$ a všechna sudá $n$.
+
+**1.** $C_3^2=K_3$, $C_4^2=K_4$.
+
+**2.** $n=2k\ge6$: liché vrcholy vnitřní $k$-úhelník, sudé vnější, hrany $v_iv_{i+1}$ jako cik-cak mezi nimi (antiprizma).
+
+**3.** Liché $n\ge5$, sporem. Kružnice $v_0\dots v_{n-1}$ je v nakreslení uzavřená křivka. Tětiva $t_i=v_{i-1}v_{i+1}$ je celá uvnitř, nebo vně (Jordan).
+
+**4.** Konce $t_i$ a $t_{i+1}$ se na kružnici střídají, na stejné straně by se křížily.
+
+**5.** Strany se tedy střídají pro $t_0,t_1,\dots,t_{n-1},t_0$. Na lichém cyklu to nejde. $\qquad\blacksquare$
+@@ 7.10
+**Nápad.** Stupně aspoň 4 by daly víc hran, než smí mít bipartitní planární graf.
+
+**Ano.**
+
+**1.** $n\le2$: zřejmé.
+
+**2.** $n\ge3$, sporem $\delta\ge4$: $m\ge\frac{4n}2=2n$.
+
+**3.** D 7.5: $m\le2n-4$. Spor, tedy $\delta\le3$. $\qquad\blacksquare$
+@@ 7.11
+**Nápad.** Hvězda je planární a její hranový graf je úplný.
+
+**1.** $K_{1,5}$ je strom, tedy planární.
+
+**2.** Všech 5 hran sdílí střed, takže $L(K_{1,5})=K_5$.
+
+**3.** $K_5$ není planární (V 7.2). Tvrzení neplatí. $\qquad\blacksquare$
+@@ 7.12
+**Nápad.** Triangulace má přesně $3n-6$ hran, stačí dosadit.
+
+**1.** $m=3n-6$ (D 7.5, rovnost pro triangulace).
+
+**2.** $\sum n_i=n$, $\sum i\,n_i=2m$.
+
+**3.** $\sum(6-i)n_i=6n-2m=6n-(6n-12)=12$. $\qquad\blacksquare$
+@@ 7.13
+**Nápad.** Tři kostry znamenají víc hran, než planární graf unese.
+
+**1.** Každá kostra má $n-1$ hran a hranu nesdílejí: $m=3n-3$.
+
+**2.** Planární graf má $m\le3n-6$.
+
+**3.** $3n-3>3n-6$, graf není planární. $\qquad\blacksquare$
+@@ 7.14
+**Nápad.** Všechna čtyři neplatí, ke každému dej protipříklad a zdůvodni ho.
+
+**a)** $K_5$ je neplanární, ale $K_5-e$ je planární, tedy i každý vlastní podgraf.
+
+**b)** $K_5$ s jednou podrozdělenou hranou neobsahuje $K_5$ ani $K_{3,3}$ jako podgraf, ale je neplanární (V 7.9).
+
+**c)** $K_{3,3}$: $m=9\le3\cdot6-6=12$, a planární není.
+
+**d)** $K_{3,3}$ plus hrana $a_1a_2$ uvnitř partie má trojúhelník. Podrozdělení $K_5$ potřebuje 5 vrcholů stupně $\ge4$, tady jsou 2. Graf obsahuje $K_{3,3}$, není planární. $\qquad\blacksquare$
+@@ 7.15
+**Nápad.** Na kouli není žádná stěna „vnější“. Vyber pól ve stěně $f$.
+
+**1.** Stereografickou projekcí přenes nakreslení na sféru. Hrany se nekříží a stěny se zachovají, vnější stěna obsahuje severní pól.
+
+**2.** Otoč sféru tak, aby pól ležel uvnitř stěny odpovídající $f$ (ne na hraně ani vrcholu).
+
+**3.** Promítni zpět do roviny.
+
+**4.** Stěna s pólem je neomezená, $f$ je vnější. $\qquad\blacksquare$
+@@ 7.16
+**Nápad.** Průměrný stupeň je $2m/n$ a $m$ je shora omezené.
+
+**1.** $n\le2$: stupně nejvýš 1.
+
+**2.** $n\ge3$: $m\le3n-6$ (D 7.5).
+
+**3.** $\frac{2m}n\le\frac{6n-12}n=6-\frac{12}n<6$. $\qquad\blacksquare$
+@@ 7.17
+**Nápad.** V triangulaci je součet „schodků do 6“ roven 12 a jeden vrchol dá nejvýš 3.
+
+**1.** Předpokládej $n\ge4$. Přidávej hrany, dokud je graf planární, vznikne triangulace. Stupně jen rostou, stačí tvrzení pro ni.
+
+**2.** V ní je $\delta\ge3$ a $\sum_v(6-\deg v)=12$ (př. 7.12).
+
+**3.** Kladně přispívají jen vrcholy stupně $\le5$, každý nejvýš $6-3=3$.
+
+**4.** Je jich tedy aspoň $12/3=4$. $\qquad\blacksquare$

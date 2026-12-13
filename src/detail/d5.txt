@@ -1,0 +1,123 @@
+@@ 5.1
+**Nápad.** „Maximální“ znamená, že nejde nic přidat. To ještě neznamená největší možné.
+
+**1.** Cesta $a,b,c,d$.
+
+**2.** $M=\{bc\}$ je maximální: $ab$ sdílí $b$, $cd$ sdílí $c$.
+
+**3.** $\{ab,cd\}$ má dvě hrany, takže $M$ není největší. $\qquad\blacksquare$
+@@ 5.2
+**Nápad.** Po odebrání $v$ zbude jediný lichý kus. Právě tam má $v$ partnera.
+
+**1. ⇒** Perfektní párování znamená sudé $|V|$. $T-v$ má lichý počet vrcholů, tedy aspoň jednu lichou komponentu. Podle Tutta (V 5.7, $S=\{v\}$) nejvýše jednu.
+
+**2. ⇐** $C_v$ je lichá komponenta $T-v$, $f(v)$ soused $v$ v ní. $|V|=1+$ lichá $+$ sudé, tedy sudé.
+
+**3. Ukaž $f(f(v))=v$.** Nechť $u=f(v)$. Hrana $uv$ dělí $T$ na $C_v$ (lichá, s $u$) a zbytek. Zbytek má sudý minus lichý, tedy lichý počet vrcholů.
+
+**4.** Zbytek je komponenta $T-u$ obsahující $v$. Je lichá, takže $f(u)=v$.
+
+**5.** Hrany $v\,f(v)$ tvoří perfektní párování. $\qquad\blacksquare$
+@@ 5.3
+**Nápad.** Dvě různá perfektní párování by vytvořila kružnici.
+
+**1.** Sporem: $M_1\ne M_2$ perfektní, $H$ má hrany $M_1\triangle M_2$.
+
+**2.** Každý vrchol má v $M_1$ i $M_2$ právě jednu hranu. Jsou-li různé, má v $H$ stupeň 2, jinak 0.
+
+**3.** $H$ je neprázdný a jeho neizolované vrcholy mají stupeň 2, obsahuje kružnici.
+
+**4.** Strom kružnice nemá, spor. $\qquad\blacksquare$
+@@ 5.4
+**Nápad.** Kdyby nespárovaný vrchol měl nespárovaného souseda, šla by hrana přidat.
+
+**1.** Pokrývá-li $M$ všechno, je $2|M|=|V|\ge\delta+1$.
+
+**2.** Jinak $x$ je nepokrytý. Všichni jeho sousedé jsou pokryti (maximalita).
+
+**3.** Pokrytých vrcholů je $2|M|\ge\deg x\ge\delta$.
+
+**4.** V obou případech $|M|\ge\delta/2\ge\lfloor\delta/2\rfloor$. $\qquad\blacksquare$
+@@ 5.5
+**Nápad.** Párování nemá kružnice, doplníš ho hranami, dokud to jde bez kružnice.
+
+**1.** Graf $(V,M)$ má stupně nejvýš 1, kružnici nemá.
+
+**2.** Vezmi maximální podgraf $T$ bez kružnic obsahující $M$ (graf je konečný).
+
+**3.** Kdyby $T$ nebyl souvislý, ze souvislosti $G$ vede hrana mezi dvěma jeho komponentami. Ta kružnici nevytvoří, spor s maximalitou.
+
+**4.** $T$ je kostra s $M\subseteq E(T)$. $\qquad\blacksquare$
+@@ 5.6
+**Nápad.** Hrany obarvi $\Delta$ barvami. Vrchol stupně $\Delta$ vidí každou barvu, stačí vzít jednu.
+
+**1.** Nechť $\Delta\ge1$. Bipartitní graf má $\chi'=\Delta$ (König, V 6.20).
+
+**2.** Vrchol stupně $\Delta$ má $\Delta$ hran různých barev, tedy od každé barvy jednu.
+
+**3.** Hrany barvy 1 tvoří párování, které pokrývá všechny vrcholy stupně $\Delta$. $\qquad\blacksquare$
+@@ 5.7
+**Nápad.** Doplň graf na regulární a postupně z něj odebírej perfektní párování.
+
+**1.** $G[X,Y]$, $\Delta\ge1$. Vezmi kopii $G'[X',Y']$ a každé $v$ spoj s $v'$ pomocí $\Delta-\deg v$ rovnoběžných hran. Vznikne $\Delta$-regulární bipartitní multigraf $H$ s partiemi $X\cup Y'$ a $Y\cup X'$.
+
+**2. Hallova podmínka.** Z $S$ v jedné partii vychází $\Delta|S|$ hran, končí v $N(S)$, který jich přijme nejvýš $\Delta|N(S)|$. Tedy $|N(S)|\ge|S|$.
+
+**3.** Podle V 5.2 má $H$ perfektní párování (partie jsou stejně velké).
+
+**4.** Odeber ho, graf je $(\Delta-1)$-regulární. Opakuj, dostaneš $\Delta$ perfektních párování.
+
+**5.** Jejich části ležící v $G$ jsou párování a rozkládají $E(G)$. Méně než $\Delta$ nestačí. $\qquad\blacksquare$
+@@ 5.8
+**Nápad.** Matice je bipartitní graf řádky a sloupce, permutační matice je perfektní párování.
+
+**1.** Hrana $r_is_j$ právě když $a_{ij}=1$. Graf je $k$-regulární.
+
+**2.** Indukce podle $k$. $k=0$: prázdný součet.
+
+**3.** $k\ge1$: existuje perfektní párování (D 5.4). Odpovídá permutační matici $P$ s jedničkami jen tam, kde je má $A$.
+
+**4.** $A-P$ má v každém řádku i sloupci $k-1$ jedniček, je to součet $k-1$ permutačních matic.
+
+**5.** $A$ je tedy součtem $k$. $\qquad\blacksquare$
+@@ 5.9
+**Nápad.** Dirac dá okruh přes všechny, z něj vezmeš každou druhou hranu.
+
+**1.** $n=1$: graf je $K_2$.
+
+**2.** $n\ge2$: vrcholů je $2n\ge3$ a $\delta\ge n=\frac{2n}2$.
+
+**3.** Podle D 4.7 existuje hamiltonovská kružnice délky $2n$.
+
+**4.** Každá druhá hrana dá $n$ hran bez společných vrcholů, tedy perfektní párování. $\qquad\blacksquare$
+@@ 5.10
+**Nápad.** Na každé straně mostu je lichý počet vrcholů, někdo se musí spárovat přes most.
+
+**1.** Most $e=uv$, $C$ komponenta $G-e$ s $u$.
+
+**2.** Součet stupňů v $C$ je $r|C|-1$, musí být sudý (V 1.1).
+
+**3.** $r|C|$ je liché, tedy $|C|$ je liché.
+
+**4.** Vrcholy $C$ se nemohou spárovat jen mezi sebou. Jediná hrana ven je $e$, takže $e\in M$. $\qquad\blacksquare$
+@@ 5.11
+**Nápad.** Počítej, kolik voleb má postupně každý vrchol.
+
+**1. $K_{n,n}$:** perfektní párování je bijekce mezi partiemi, je jich $n!$.
+
+**2. $K_{2m}$:** první vrchol má $2m-1$ partnerů. První z nespárovaných pak $2m-3$, dál $2m-5,\dots,1$.
+
+**3.** Každé párování tak vznikne právě jednou. Celkem
+$$(2m-1)!!=\frac{(2m)!}{2^m\,m!}.$$
+
+**Kontrola:** $K_4$ má $3\cdot1=3$. $\qquad\blacksquare$
+@@ 5.12
+**Nápad.** $k$ různých stupňů mezi 1 a $k$ musí být přesně $1,\dots,k$. Pak Hall vyjde sám.
+
+**1.** Souvislost dává stupeň aspoň 1, velikost $Y$ nejvýš $k$.
+
+**2.** Vrcholů v $X$ je $k$ a stupně různé, tedy právě $1,\dots,k$.
+
+**3.** Pro neprázdnou $S\subseteq X$ je mezi $|S|$ různými stupni některý $\ge|S|$, takže $|N(S)|\ge|S|$.
+
+**4.** Podle V 5.2 existuje párování pokrývající $X$, a protože $|X|=|Y|$, je perfektní. $\qquad\blacksquare$

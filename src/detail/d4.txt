@@ -1,0 +1,167 @@
+@@ 4.1
+**Nápad.** Po odstranění mostu by jedna strana měla jediný lichý vrchol.
+
+**1.** Sporem: $G$ eulerovský s mostem $e=uv$. Všechny stupně jsou sudé (V 4.1).
+
+**2.** V komponentě $G-e$ s vrcholem $u$ má $u$ stupeň o 1 menší, tedy lichý. Ostatní mají sudý ($v$ tam neleží).
+
+**3.** Graf s právě jedním lichým vrcholem neexistuje (př. 1.5). $\qquad\blacksquare$
+@@ 4.2
+**Nápad.** Jeden nový vrchol spraví všechny liché najednou.
+
+**1.** $L$ je množina lichých vrcholů. Je-li prázdná, $G$ už je eulerovský, $H=G$.
+
+**2.** Jinak přidej $w$ spojený právě s vrcholy z $L$.
+
+**3.** Vrcholy z $L$ teď mají sudý stupeň. $\deg w=|L|$ je sudé (př. 1.5).
+
+**4.** $H$ je souvislý, podle V 4.1 eulerovský.
+
+**5.** Nové hrany obsahují $w$, takže $H[V(G)]=G$, a $|V(H)|\le|V(G)|+1$. $\qquad\blacksquare$
+@@ 4.3
+**Nápad.** Zdvoj každou hranu, všechny stupně budou sudé a graf projdeš eulerovsky.
+
+**1.** Graf bez hran: triviální sled.
+
+**2.** Jinak nahraď každou hranu $uv$ dvěma cestami $u\,x\,v$ a $u\,y\,v$ s novými vrcholy (jednoduchý graf násobné hrany neumí).
+
+**3.** Nový graf $H$ je souvislý, nové vrcholy mají stupeň 2, staré $2\deg v$.
+
+**4.** $H$ má eulerovský tah (V 4.1).
+
+**5.** Tah projde každou cestu $u\,x\,v$ vcelku. Nahraď každý takový úsek hranou $uv$. Dostaneš uzavřený sled, který každou hranu použije dvakrát. $\qquad\blacksquare$
+@@ 4.4
+**Nápad.** Vezmi hrany, které jsou právě v jedné z obou kružnic. Společná hrana $e$ tím zmizí.
+
+**1.** $C_1\ne C_2$ obsahují $e$, $F=E(C_1)\triangle E(C_2)$. Platí $F\ne\emptyset$, $e\notin F$.
+
+**2.** Stupeň vrcholu v grafu $F$ je $\deg_{C_1}+\deg_{C_2}-2\cdot$(počet společných hran u něj), tedy sudý.
+
+**3.** Bez izolovaných vrcholů má tento graf $\delta\ge2$, obsahuje kružnici (př. 1.16).
+
+**4.** Ta kružnice je v $G$ a neobsahuje $e$. $\qquad\blacksquare$
+@@ 4.5
+**Nápad.** Stačí najít jeden příklad: dvě kružnice slepené ve vrcholu.
+
+**1.** $C_3$ a $C_4$ se společným vrcholem.
+
+**2.** Vrcholů je $3+4-1=6$ (sudé), hran $3+4=7$ (liché).
+
+**3.** Graf je souvislý, stupně $2,2,2,2,2,4$ jsou sudé, podle V 4.1 eulerovský. **Takový graf existuje.** $\qquad\blacksquare$
+@@ 4.6
+**Nápad.** Stupeň v součinu je součet dvou stupňů a musí být sudý.
+
+**Odpověď:** právě když mají všechny vrcholy $G$ stupně stejné parity.
+
+**1.** $G\square G$ je souvislý (př. 1.27).
+
+**2.** $\deg(u,v)=\deg u+\deg v$.
+
+**3.** Eulerovský právě když je to sudé pro všechny dvojice $(u,v)$ (V 4.1).
+
+**4.** To znamená $\deg u\equiv\deg v\pmod2$ pro všechna $u,v$. $\qquad\blacksquare$
+@@ 4.7
+**Nápad.** Neplatí, stačí protipříklad ze dvou čtverců.
+
+**1.** Dvě kružnice $C_4$ se společným vrcholem: $7$ vrcholů.
+
+**2.** Souvislý, stupně 2 a 4, tedy eulerovský.
+
+**3.** Má jen sudé kružnice, je bipartitní (V 1.4).
+
+**4.** Počet vrcholů je lichý, tvrzení neplatí. $\qquad\blacksquare$
+@@ 4.8
+**Nápad.** Stupeň hrany $uv$ v $L(G)$ je $\deg u+\deg v-2$.
+
+**Odpověď:** právě když mají všechny vrcholy $G$ stupně stejné parity.
+
+**1.** $L(G)$ je souvislý (př. 1.33).
+
+**2.** Eulerovský právě když je $\deg u+\deg v-2$ sudé pro každou hranu $uv$.
+
+**3.** To znamená, že sousední vrcholy mají stejnou paritu.
+
+**4.** $G$ je souvislý, parita se přenese na všechny vrcholy. Opačný směr plyne přímo z bodu 2. $\qquad\blacksquare$
+@@ 4.9
+**Nápad.** Sečti stupně modulo 4.
+
+**1.** Všechny stupně jsou sudé (V 4.1), tedy $\equiv0$ nebo $2\pmod4$.
+
+**2.** $t$ je počet vrcholů se stupněm $\equiv2$.
+
+**3.** $2|E|=\sum\deg v\equiv2t\pmod4$.
+
+**4.** Po vydělení dvěma $|E|\equiv t\pmod2$. Takže $|E|$ je sudé právě když $t$ je sudé. $\qquad\blacksquare$
+@@ 4.10
+**Nápad.** Euler rozhodne parita stupně. Hamiltonovskou kružnici slož ze dvou kopií menší krychle.
+
+**Odpověď:** eulerovský pro sudé $n$, hamiltonovský pro $n\ge2$.
+
+**1.** $Q_n$ je souvislý a $n$-regulární. Podle V 4.1 eulerovský právě když $n$ sudé.
+
+**2.** $Q_1=K_2$ kružnici nemá. $Q_2=C_4$ je sám hamiltonovská kružnice.
+
+**3. Krok.** $Q_{n+1}=Q_n\square K_2$, dvě kopie. $C$ je hamiltonovská kružnice $Q_n$, $uv$ její hrana.
+
+**4.** V obou kopiích vezmi $C-uv$ a konce spoj hranami $(u,0)(u,1)$ a $(v,0)(v,1)$. $\qquad\blacksquare$
+@@ 4.11
+**Nápad.** Potřebuješ dvě kružnice bez společné hrany, na to je třeba dost vrcholů.
+
+**Odpověď:** právě pro $n\ge5$.
+
+**1. Nutnost.** $G$ i $\overline G$ mají aspoň $n$ hran, tedy $2n\le\binom n2$, a to dává $n\ge5$.
+
+**2. $n=5$:** $G=C_5$, doplněk je opět $C_5$.
+
+**3. $n\ge6$:** $G=C_n$. Doplněk je $(n-3)$-regulární a $n-3\ge\frac n2$.
+
+**4.** Podle Diraca (D 4.7) je doplněk hamiltonovský. $\qquad\blacksquare$
+@@ 4.12
+**Nápad.** V doplňku nemá nikdo dva sousedy, takže v $G$ chybí každému nejvýš jeden.
+
+**1.** Kdyby $x$ měl v $\overline G$ sousedy $y,z$, trojice $x,y,z$ by v $G$ měla nejvýš 1 hranu.
+
+**2.** Tedy $\Delta(\overline G)\le1$ a $\delta(G)\ge n-2$.
+
+**3.** Pro $n\ge4$ je $n-2\ge\frac n2$.
+
+**4.** Podle Diraca (D 4.7) je $G$ hamiltonovský. $\qquad\blacksquare$
+@@ 4.13
+**Nápad.** Stačí projít „mřížku na pneumatice“ $C_m\square C_n$.
+
+**1.** $G$ a $H$ mají hamiltonovské kružnice délek $m,n\ge3$, takže $C_m\square C_n\subseteq G\square H$ obsahuje všechny vrcholy. Vrcholy značme $(i,j)$, $i$ modulo $m$, $j$ modulo $n$.
+
+**2. $m$ sudé** (pro sudé $n$ stejně): jdi sloupcem $j=0$ od $(0,0)$ do $(m-1,0)$. Pak hadovitě sloupce $1$ až $n-1$: řádek $m-1$ doprava, $m-2$ doleva, a dál. Protože $m$ je sudé, skončíš v $(0,1)$, který sousedí s $(0,0)$.
+
+**3. $m,n$ liché,** nechť $m\ge n$. Každý řádek projdi celý buď vpřed, nebo vzad, a přejdi o řádek dolů ve stejném sloupci.
+
+**4.** Začneš-li ve sloupci $s$, průchod vpřed skončí v $s-1$, vzad v $s+1$.
+
+**5.** Zvol $\frac{m+n}2$ řádků vpřed a $\frac{m-n}2$ vzad. Celkový posun je $-n\equiv0\pmod n$, takže skončíš ve výchozím sloupci a kružnici uzavřeš. Tvrzení **platí**. $\qquad\blacksquare$
+@@ 4.14
+**Nápad.** Kružnice dávají sudé stupně. Obráceně: odeber kružnici a stupně zůstanou sudé.
+
+**1. ⇐** Každá kružnice přidá vrcholu 0 nebo 2. Stupně jsou sudé, $G$ je souvislý, tedy eulerovský (V 4.1).
+
+**2. ⇒** Dokaž silnější tvrzení: **každý** graf se sudými stupni lze rozložit na kružnice. Indukce podle $|E|$.
+
+**3.** $E=\emptyset$: prázdný rozklad.
+
+**4.** Jinak neizolované vrcholy mají stupeň aspoň 2, existuje kružnice $C$ (př. 1.16).
+
+**5.** $G-E(C)$ má stupně sudé a méně hran, rozloží se podle předpokladu. Přidej $C$. $\qquad\blacksquare$
+
+Silnější tvrzení je potřeba, protože po odebrání $C$ může graf přestat být souvislý.
+@@ 4.15
+**Nápad.** Sousedé v $G^2$ jsou vrcholy do vzdálenosti 2, ve stromu se spočítají přesně.
+
+**Odpověď:** právě když má každý vrchol sudý počet sousedů lichého stupně.
+
+**1.** $G^2$ je souvislý, protože obsahuje $G$.
+
+**2.** Ve stromu se vrcholy ve vzdálenosti 2 přes různé sousedy neopakují:
+$$\deg_{G^2}v=\deg v+\sum_{u\in N(v)}(\deg u-1)=\sum_{u\in N(v)}\deg u.$$
+
+**3.** Součet je sudý právě když je v něm sudý počet lichých sčítanců.
+
+**4.** Použij V 4.1. $\qquad\blacksquare$

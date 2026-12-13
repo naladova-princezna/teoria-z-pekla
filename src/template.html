@@ -189,7 +189,8 @@ svg.mini{width:100%;max-width:110px}.given svg.mini{max-width:150px}
 .ex{border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.ex.done{opacity:.55}
 .exh{display:flex;justify-content:space-between;align-items:center}
 .ex summary{cursor:pointer;color:var(--acc);padding:8px 0}
-.ex p,.ex ul,.ex .katex-display{overflow-x:auto}
+.ex p,.ex ul,.ex .katex-display{overflow-x:auto;overflow-y:hidden;padding-block:2px}
+#dq{width:100%;box-sizing:border-box;padding:10px 12px;margin:0 0 14px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px}
 </style>
 </head>
 <body>
@@ -450,7 +451,7 @@ document.addEventListener("keydown",e=>{
 document.addEventListener("change",e=>{
   if(e.target.id==="ch"){ filterCh=+e.target.value; if(view==="list") fillList(); }
 });
-document.addEventListener("input",e=>{ if(e.target.id==="q"){ q=e.target.value; fillList(); } });
+document.addEventListener("input",e=>{ if(e.target.id==="q"){ q=e.target.value; fillList(); } if(e.target.id==="dq"){ dq=e.target.value; fillDay(); } });
 applyUI();
 render();
 </script>

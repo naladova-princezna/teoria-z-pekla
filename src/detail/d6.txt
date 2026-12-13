@@ -1,0 +1,324 @@
+@@ 6.1
+**Nápad.** Hvězda má obrovský střed, ale stačí jí dvě barvy.
+
+**1.** $G=K_{1,k+2}$.
+
+**2.** $\Delta=k+2$ (střed).
+
+**3.** $\chi=2$: střed jednou barvou, listy druhou.
+
+**4.** $\Delta-\chi=k$. $\qquad\blacksquare$
+@@ 6.2
+**Nápad.** Jedna barva pokryje nejvýš $n-r$ vrcholů.
+
+**1.** $S$ nezávislá a neprázdná, $v\in S$.
+
+**2.** $r$ sousedů $v$ v $S$ neleží, tedy $|S|\le n-r$.
+
+**3.** Každá barevná třída je nezávislá, takže $n\le\chi\cdot(n-r)$.
+
+**4.** $\chi\ge\frac n{n-r}$. $\qquad\blacksquare$
+@@ 6.3
+**Nápad.** Kdyby mezi dvěma barvami nebyla hrana, barvy bys sloučila.
+
+**1.** $k=\chi(G)$, barevné třídy $V_1,\dots,V_k$.
+
+**2.** Není-li hrana mezi $V_i$ a $V_j$, obarvi obě stejně. Stačilo by $k-1$ barev, spor.
+
+**3.** Každá z $\binom k2$ dvojic má hranu a tyto hrany jsou různé.
+
+**4.** $|E|\ge\frac{k(k-1)}2$. $\qquad\blacksquare$
+@@ 6.4
+**Nápad.** Barvy obou grafů sečti modulo $k$.
+
+**1.** $k=\max\{\chi(G_1),\chi(G_2)\}$.
+
+**2. Dolní odhad.** Součin obsahuje kopie $G_1$ i $G_2$, tedy $\chi\ge k$.
+
+**3. Horní odhad.** Obarvení $c_i:V(G_i)\to\mathbb Z_k$, polož $c(u,v)=c_1(u)+c_2(v)$ modulo $k$.
+
+**4.** Na hraně se mění právě jedna souřadnice, např. $u\to u'$. Rozdíl barev je $c_1(u)-c_1(u')\ne0$ modulo $k$. Obarvení je vlastní. $\qquad\blacksquare$
+@@ 6.5
+**Nápad.** Stačí obarvit podle jedné souřadnice.
+
+**1.** $c_1$ optimální obarvení $G_1$, polož $c(u,v)=c_1(u)$.
+
+**2.** Hrana $(u,v)(u',v')$ součinu znamená $uu'\in E(G_1)$, takže barvy se liší.
+
+**3.** $\chi(G_1\times G_2)\le\chi(G_1)$.
+
+**4.** Stejně pro $G_2$, tedy $\le$ minimum. $\qquad\blacksquare$
+@@ 6.6
+**Nápad.** Obarvení posílá vrcholy na barvy, sousedy na různé. To je přesně homomorfismus do $K_n$.
+
+**1. ⇒** Obarvení $c:V\to\{1,\dots,n\}$. Pro $uv\in E$ je $c(u)\ne c(v)$, v $K_n$ jsou spojené. $c$ je homomorfismus.
+
+**2. ⇐** Homomorfismus $f:G\to K_n$. Pro $uv\in E$ je $f(u)f(v)$ hrana, tedy $f(u)\ne f(v)$.
+
+**3.** $f$ je vlastní obarvení nejvýš $n$ barvami. $\qquad\blacksquare$
+@@ 6.7
+**Nápad.** Vrchol má tak málo sousedů, že pro něj vždy zbude barva.
+
+**Ano.**
+
+**1.** $\chi(G-v)\le\chi(G)$.
+
+**2.** Sporem: $\chi(G-v)\le\chi(G)-1$. Obarvi $G-v$ barvami $1,\dots,\chi(G)-1$.
+
+**3.** Sousedé $v$ zaberou nejvýš $\deg v\le\chi(G)-2$ barev.
+
+**4.** Jedna zbude pro $v$. Pak $G$ je obarven $\chi(G)-1$ barvami, spor. $\qquad\blacksquare$
+@@ 6.8
+**Nápad.** Odlož stranou jednu barevnou třídu.
+
+**1.** $k=\chi(G)$. Pro $k=1$: $V_1=V$, $V_2=\emptyset$.
+
+**2.** $k\ge2$: $V_1$ je jedna barevná třída, $V_2$ zbytek. $\chi(G[V_1])=1$.
+
+**3.** $\chi(G[V_2])\le k-1$.
+
+**4.** Kdyby $\le k-2$, s jednou barvou navíc pro $V_1$ by $\chi(G)\le k-1$. Tedy rovná se $k-1$ a součet je $k$. $\qquad\blacksquare$
+@@ 6.9
+**Nápad.** Každý podgraf má vrchol stupně nejvýš $l$, jinak by v něm byla delší cesta.
+
+**1.** $H$ indukovaný podgraf. Obsahuje cestu délky $\delta(H)$ (př. 1.17).
+
+**2.** Ta je i v $G$, takže $\delta(H)\le l$.
+
+**3.** Podle V 6.10 je $\chi\le1+\max\delta(H)\le l+1$. $\qquad\blacksquare$
+@@ 6.10
+**Nápad.** Největší nezávislou množinu obarvi jednou barvou, zbytek každý vlastní.
+
+**1.** $S$ nezávislá, $|S|=\alpha$.
+
+**2.** $S$ dostane jednu barvu, ostatních $n-\alpha$ vrcholů každý jinou.
+
+**3.** Obarvení je vlastní a má $1+n-\alpha$ barev.
+
+**4.** $\chi\le n-\alpha+1$, tedy $\chi+\alpha\le n+1$. $\qquad\blacksquare$
+@@ 6.11
+**Nápad.** Po podrozdělení všech hran je graf vždy bipartitní.
+
+**1.** $H$: partie jsou staré vrcholy a nové. Každá hrana spojuje starý s novým.
+
+**2.** $G$ má hranu, takže i $H$ ji má: $\chi(H)=2$.
+
+**3.** Z $\chi(G)=\chi(H)$ plyne $k=2$. $\qquad\blacksquare$
+@@ 6.12
+**Nápad.** Bipartitní graf tolik hran mít nemůže.
+
+**1.** Sporem $\chi\le2$, tedy $G$ je bipartitní.
+
+**2.** Pak $|E|\le\frac{(2k)^2}4=k^2$ (př. 1.21).
+
+**3.** Ale $|E|\ge k^2+1$. Spor, $\chi\ge3$. $\qquad\blacksquare$
+@@ 6.13
+**Nápad.** Podívej se do doplňku: smí tam být jen „hvězda“.
+
+**1.** $\chi=n-1<n$, tedy $G\ne K_n$ a $\overline G$ má hranu.
+
+**2.** V $\overline G$ nejsou dvě disjunktní hrany: každou dvojici bys obarvila jednou barvou, $\chi\le n-2$.
+
+**3.** V $\overline G$ není trojúhelník: ty tři vrcholy by dostaly jednu barvu, $\chi\le n-2$.
+
+**4.** Hrany, které se po dvou protínají a netvoří trojúhelník, mají společný vrchol $x$.
+
+**5.** $G-x$ je úplný graf na $n-1$ vrcholech. $\omega\ge n-1$ a $\omega\le\chi=n-1$. $\qquad\blacksquare$
+@@ 6.14
+**Nápad.** Projdi tři hodnoty $\omega$ a u každé spočítej pravou stranu.
+
+**1. $\omega=\Delta+1$:** mez je $\Delta+1$, platí podle D 6.9.
+
+**2. $\omega=\Delta$:** mez je $\lceil\Delta+\frac12\rceil=\Delta+1$, opět D 6.9.
+
+**3. $\omega=\Delta-1$:** mez je $\Delta$. Pro $\Delta\ge3$ graf nemá $K_{\Delta+1}$, takže $\chi\le\Delta$ (V 6.16).
+
+**4.** Pro $\Delta\le2$ tento případ nenastane: s hranou je $\omega\ge2$, bez hrany $\omega\ge1$, obojí je víc než $\Delta-1$. $\qquad\blacksquare$
+@@ 6.15
+**Nápad.** Lichý úplný graf nemá perfektní párování, potřebuje o barvu víc. Sudý jde rozložit kruhovou konstrukcí.
+
+**Odpověď:** $n-1$ pro sudé $n$, $n$ pro liché $n\ge3$.
+
+**1. Liché $n$.** Jedna barva má nejvýš $\frac{n-1}2$ hran, hran je $\frac{n(n-1)}2$, barev aspoň $n$. Vizing dává $\le n$.
+
+**2. Sudé $n$, dolní mez** $\Delta=n-1$.
+
+**3. Konstrukce.** Vrcholy $\mathbb Z_{n-1}\cup\{\infty\}$. Barva $i$: hrana $\infty i$ a hrany $\{i-j,i+j\}$, $j=1,\dots,\frac{n-2}2$.
+
+**4.** Každá barva je perfektní párování. Hrana $\{a,b\}$ má jedinou barvu: tu s $2i=a+b$ (dělit 2 lze, $n-1$ je liché).
+
+**Příklad:** $K_4$ má 3 barvy, tři dvojice protějších hran. $\qquad\blacksquare$
+@@ 6.16
+**Nápad.** Se dvěma barvami má každý nejvýš dvě hrany a barvy se musí střídat.
+
+**Odpověď:** komponenty jsou cesty (i jednovrcholové) a sudé kružnice.
+
+**1. Nutnost.** $\Delta\le\chi'\le2$, komponenty jsou cesty a kružnice.
+
+**2.** Na liché kružnici se barvy nemohou střídat, $\chi'=3$.
+
+**3. Postačitelnost.** Cestu i sudou kružnici obarvíš střídavě. $\qquad\blacksquare$
+@@ 6.17
+**Nápad.** a) je jen přepis definice. b) zkus na nejmenším grafu.
+
+**a) Platí.** Vrcholy $L(G)$ jsou hrany $G$ a sousedí, když hrany sdílejí vrchol. Hranové obarvení $G$ je totéž co vrcholové obarvení $L(G)$.
+
+**b) Neplatí.** $G=K_2$: $\chi(G)=2$, ale $L(G)=K_1$ a $\chi'(K_1)=0$. $\qquad\blacksquare$
+@@ 6.18
+**Nápad.** Barvi hladově. Hrana má jen omezený počet sousedů.
+
+**1. Algoritmus.** Seřaď hrany. Každé dej nejmenší barvu z $\{1,\dots,2\Delta-1\}$, kterou nemá žádná dříve obarvená sousední hrana.
+
+**2.** Hrana $uv$ sousedí nejvýš s $(\deg u-1)+(\deg v-1)\le2\Delta-2$ hranami.
+
+**3.** Z $2\Delta-1$ barev je tedy aspoň jedna volná.
+
+**4.** Sousední hrany mají různé barvy, $\chi'\le2\Delta-1$. $\qquad\blacksquare$
+@@ 6.19
+**Nápad.** Použij známé hodnoty pro obě třídy a porovnej je.
+
+**a) Úplné grafy.** $\chi(K_n)=n$. $\chi'$ je $n-1$ pro sudé, $n$ pro liché $n\ge3$ (př. 6.15). $K_1$: $1\ne0$. **Vyhovují lichá $n\ge3$.**
+
+**b) Bipartitní.** Bez hran: $\chi=1$, $\chi'=0$, nevyhovuje. S hranou: $\chi=2$ a $\chi'=\Delta$ (König). **Vyhovují ty s $\Delta=2$**, tedy sjednocení cest a sudých kružnic s aspoň jednou komponentou o aspoň 3 vrcholech. $\qquad\blacksquare$
+@@ 6.20
+**Nápad.** Obě kopie obarvi stejně, pak u odpovídajících vrcholů chybí stejná barva.
+
+**1.** $\Delta(G\square K_2)=\Delta(G)+1=d$, takže $\chi'\ge d$.
+
+**2.** Vizing: $G$ lze obarvit $d$ barvami. Obě kopie obarvi stejně.
+
+**3.** U $v$ je nejvýš $\Delta(G)=d-1$ barev, nějaká $c_v$ chybí, a to u obou kopií.
+
+**4.** Spojovací hraně dej $c_v$. Spojovací hrany spolu nesousedí.
+
+**5.** $\chi'=d$. $\qquad\blacksquare$
+@@ 6.21
+**Nápad.** Odeber vhodnou hranu, obarvi zbytek indukcí a hranu vrať Vizingovým vějířem.
+
+**1.** $\chi'\ge\Delta$. Dokaž: graf se stupni **nejvýš** $\Delta$, kde vrcholy stupně $\Delta$ tvoří les, jde obarvit $\Delta$ barvami. Indukce podle počtu hran.
+
+**2.** Není-li vrchol stupně $\Delta$, stačí Vizing.
+
+**3.** Jinak les má vrchol $u$ s nejvýš jedním sousedem v lese. Zvol hranu $uv_0$: je-li takový soused, je to $v_0$. **Ostatní sousedé $u$ mají stupeň $<\Delta$.**
+
+**4.** $G-uv_0$ obarvi indukcí. U $u$, u $v_0$ i u každého dalšího souseda $u$ chybí aspoň jedna barva.
+
+**5. Vějíř.** Stav sousedy $v_0,v_1,\dots,v_k$: barva hrany $uv_{i+1}$ chybí u $v_i$. Prodlužuj, dokud to jde. Nechť $\beta$ chybí u $v_k$.
+
+**6.** Chybí-li $\beta$ u $u$, posuň barvy: $uv_i$ dostane barvu $uv_{i+1}$ a $uv_k$ dostane $\beta$. Hotovo.
+
+**7.** Jinak má $\beta$ hrana $uv_j$ z vějíře ($j\ge1$), takže $\beta$ chybí u $v_{j-1}$ i u $v_k$. Nechť $\alpha$ chybí u $u$. Hrany barev $\alpha,\beta$ tvoří cesty a sudé kružnice. $u$, $v_{j-1}$, $v_k$ jsou v nich konce, takže všechny tři neleží na jedné cestě.
+
+**8.** Není-li $v_{j-1}$ na cestě z $u$: prohoď na jeho cestě $\alpha,\beta$, pak $\alpha$ chybí u $v_{j-1}$ i $u$. Posuň vějíř po $v_{j-1}$ a jemu dej $\alpha$. Jinak totéž proveď s $v_k$ po prohození na jeho cestě. $\qquad\blacksquare$
+@@ 6.22
+**Nápad.** Regulární graf s $\Delta$ barvami vidí u každého vrcholu všechny barvy.
+
+**1. ⇒** $G$ je $\Delta$-regulární a $\chi'=\Delta$. Každý vrchol má od každé barvy právě jednu hranu, barevné třídy jsou perfektní párování.
+
+**2. ⇐** Rozklad na $\Delta$ perfektních párování je obarvení $\Delta$ barvami, $\chi'\le\Delta$.
+
+**3.** Vždy $\chi'\ge\Delta$, tedy rovnost. $\qquad\blacksquare$
+@@ 6.23
+**Nápad.** Lichý počet vrcholů nejde celý spárovat.
+
+**1.** Sporem $\chi'=\Delta$.
+
+**2.** Pak se hrany rozloží na perfektní párování (př. 6.22), a $\Delta\ge1$.
+
+**3.** Graf s lichým počtem vrcholů perfektní párování nemá, spor.
+
+**4.** Vizing: $\chi'\le\Delta+1$, tedy $\chi'=\Delta+1$. $\qquad\blacksquare$
+@@ 6.24
+**Nápad.** Za artikulací je lichý kus a všechny barvy by tam z ní musely vést.
+
+**1.** Sporem: $r$-regulární graf s $\chi'=r$ a artikulací $v$. Barevné třídy jsou perfektní párování $M_1,\dots,M_r$.
+
+**2.** Komponenta $K$ s $v$ má sudý počet vrcholů, $K-v$ lichý.
+
+**3.** $K-v$ má aspoň dvě komponenty, některá $C$ je lichá.
+
+**4.** Každé $M_i$ musí z $C$ spárovat někoho ven, a ven se jde jen přes $v$.
+
+**5.** Všech $r$ hran u $v$ tedy vede do $C$. Do ostatních částí nevede nic, spor se souvislostí $K$. $\qquad\blacksquare$
+@@ 6.25
+**Nápad.** Spočítej, kolik hran $\Delta$ barev nanejvýš pokryje.
+
+**1.** Vrcholů je $2m+1$, párování má nejvýš $m$ hran.
+
+**2.** $\Delta$ barevných tříd pokryje nejvýš $m\Delta$ hran.
+
+**3.** $|E|>m\Delta$, takže $\Delta$ barev nestačí, $\chi'>\Delta$. $\qquad\blacksquare$
+@@ 6.26
+**Nápad.** Ukaž, že $\Delta$ zůstalo $k$ a hran je pořád moc, pak použij 6.25.
+
+**1.** Smazáno $t<\frac k2$ hran, dotýkají se nejvýš $2t\le k-1$ vrcholů.
+
+**2.** Vrcholů je $2m+1\ge k+1$, některý si stupeň $k$ nechal: $\Delta=k$.
+
+**3.** $|E|=\frac{k(2m+1)}2-t=km+\left(\frac k2-t\right)>km=m\Delta$.
+
+**4.** Podle 6.25 je $\chi'>\Delta$. $\qquad\blacksquare$
+@@ 6.27
+**Nápad.** Podrozdělení přidá jeden vrchol a jednu hranu, graf je „přeplněný“.
+
+**1.** Nový graf má $2m+1$ vrcholů.
+
+**2.** $\Delta=k$, nový vrchol má stupeň $2\le k$.
+
+**3.** Hran je $\frac{2mk}2+1=km+1>m\Delta$.
+
+**4.** Podle 6.25 je $\chi'>\Delta$. $\qquad\blacksquare$
+@@ 6.28
+**Nápad.** List má jen jednoho souseda, ze dvou barev mu vždy jedna zbude.
+
+**1. Dolní mez:** $\chi_\ell\ge\chi=2$.
+
+**2. Horní mez** indukcí: strom se seznamy po 2 barvách lze obarvit. Jeden vrchol: zřejmé.
+
+**3.** $\ell$ list se sousedem $p$, $T-\ell$ obarvi indukcí.
+
+**4.** V $L(\ell)$ jsou dvě barvy, zakázaná je jen barva $p$. $\qquad\blacksquare$
+@@ 6.29
+**Nápad.** Stejné hladové barvení jako v 6.18, jen barvu bereš ze seznamu.
+
+**1.** Každá hrana má seznam s aspoň $2\Delta-1$ barvami.
+
+**2.** Barvi hrany postupně, vždy barvou ze seznamu, kterou nemá obarvený soused.
+
+**3.** Sousedních hran je nejvýš $2\Delta-2$, takže barva zbude.
+
+**4.** $\chi'_\ell\le2\Delta-1$. $\qquad\blacksquare$
+@@ 6.30
+**Nápad.** Najdi dolní mez počítáním a horní mez konstrukcí.
+
+**Odpověď:** $\chi''(K_n)=n$ pro liché, $n+1$ pro sudé $n$. $\chi''(C_n)=3$ pro $3\mid n$, jinak $4$.
+
+**1. $K_n$ liché.** Mez $\Delta+1=n$. Vrcholy $\mathbb Z_n$: vrchol $i$ barva $2i$, hrana $ij$ barva $i+j$. Vrcholy se liší, hrany u $i$ se liší a žádná nemá $2i$.
+
+**2. $K_n$ sudé, horní mez:** $K_n\subseteq K_{n+1}$, tedy $\le n+1$.
+
+**3. Dolní mez:** prvků je $\frac{n(n+1)}2$, jedna barva jich má nejvýš $\frac n2$. $n$ barev dá nejvýš $\frac{n^2}2$, to nestačí.
+
+**4. $C_n$:** prvky $v_1,e_1,v_2,e_2,\dots$ do kruhu ($2n$). Konflikt je mezi prvky ve vzdálenosti 1 a 2, tedy každé tři po sobě musí mít různé barvy.
+
+**5.** Tři barvy jdou jen periodicky, právě když $3\mid2n$, tedy $3\mid n$.
+
+**6.** Jinak stačí 4: $2n=3a+4b$, poskládej bloky $123$ a $1234$. $\qquad\blacksquare$
+@@ 6.31
+**Nápad.** Na vrcholy a na hrany použij dvě oddělené palety.
+
+**1.** Vrcholy obarvi $\chi$ barvami, hrany $\chi'$ jinými barvami.
+
+**2.** Sousední vrcholy se liší, sousední hrany se liší.
+
+**3.** Vrchol a jeho hrana mají barvy z různých palet.
+
+**4.** Je to totální obarvení, $\chi''\le\chi+\chi'$. $\qquad\blacksquare$
+@@ 6.32
+**Nápad.** Stačí nejmenší graf s hranou.
+
+**1.** $G=K_2$: $\chi=2$, $\chi'=1$.
+
+**2.** Dva vrcholy a hrana se musí navzájem lišit: $\chi''=3$.
+
+**3.** $3=2+1$. $\qquad\blacksquare$

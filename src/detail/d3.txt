@@ -1,0 +1,173 @@
+@@ 3.1
+**Nápad.** Odtrhni list kostry. Zbytek kostry drží pohromadě celý zbytek grafu.
+
+**1.** Souvislý graf má kostru $T$ (V 2.3).
+
+**2.** $T$ má aspoň 2 vrcholy, tedy list $\ell$ (L 2.1).
+
+**3.** $T-\ell$ je strom přes všechny vrcholy grafu $G-\ell$.
+
+**4.** $G-\ell$ je tedy souvislý, $\ell$ není artikulace. $\qquad\blacksquare$
+@@ 3.2
+**Nápad.** Kostra bez mostu by spojovala graf i po jeho odstranění.
+
+**1.** Most $e$ (v souvislém grafu), kostra $T$, sporem $e\notin T$.
+
+**2.** Pak $T\subseteq G-e$ a $T$ obsahuje všechny vrcholy.
+
+**3.** $G-e$ je souvislý, spor s tím, že $e$ je most.
+
+**4.** V nesouvislém grafu totéž platí v každé komponentě. $\qquad\blacksquare$
+@@ 3.3
+**Nápad.** Neplatí. Slep dvě husté části v jediném vrcholu tak, aby stupně vyšly stejně.
+
+**1.** Vezmi dvě kopie $K_5-e$. V každé mají dva vrcholy stupeň 3, ostatní 4.
+
+**2.** Přidej vrchol $w$ spojený s těmito čtyřmi vrcholy.
+
+**3.** Teď mají všechny vrcholy stupeň 4, graf je souvislý.
+
+**4.** $G-w$ se rozpadne na dvě části, $w$ je artikulace. Graf není 2-souvislý. $\qquad\blacksquare$
+@@ 3.4
+**Nápad.** Vrchol s málo hranami lze snadno odříznout, takže každý má aspoň $k$ hran.
+
+**1.** Předpokládej $|V|\ge2$. Kdyby $\deg v<k$, smazáním nejvýše $k-1$ hran by se $v$ oddělil. To odporuje hranové $k$-souvislosti.
+
+**2.** Tedy $\delta\ge k$.
+
+**3.** $2|E|=\sum\deg v\ge k|V|$. $\qquad\blacksquare$
+@@ 3.5
+**Nápad.** $\kappa\le\kappa'$ znáš. Opačně: za každý vrchol minimálního řezu smažeš jednu hranu a graf se rozpadne.
+
+**1.** $\kappa\le\kappa'$ (V 3.1). Nesouvislý graf: obě jsou 0. $K_4$: obě jsou 3.
+
+**2.** Jinak vezmi nejmenší vrcholový řez $S$, $|S|=\kappa$. $H_1$ je jedna komponenta $G-S$, $H_2$ sjednocení ostatních.
+
+**3.** Z minimality má každý $v\in S$ souseda v $H_1$ i v $H_2$. Má stupeň 3, takže **na některé straně má právě jednoho**. A v $S$ má nejvýše jednoho souseda.
+
+**4. Co smazat.** Nemá-li $v$ souseda v $S$: jeho jedinou hranu na stranu s jedním sousedem. Jsou-li $u,v\in S$ sousední: každý má po jednom sousedu v $H_1$ i $H_2$, oběma smaž hranu do $H_1$. Smazáno je $\kappa$ hran.
+
+**5. Kontrola.** Cesta z $H_1$ do $H_2$ prochází úsekem v $S$, a to jedním vrcholem nebo dvojicí $u,v$. V obou případech by potřebovala smazanou hranu.
+
+**6.** Tedy $\kappa'\le\kappa$. $\qquad\blacksquare$
+@@ 3.6
+**Nápad.** Když se $G-v$ rozpadne, jeho doplněk je souvislý.
+
+**1.** $v$ je artikulace $G$, tedy $G-v$ je nesouvislý.
+
+**2.** Doplněk nesouvislého grafu je souvislý (př. 1.25).
+
+**3.** $\overline{G-v}=\overline G-v$, je tedy souvislý.
+
+**4.** $k(\overline G-v)=1\le k(\overline G)$, počet komponent nevzrostl. $v$ není artikulace $\overline G$. $\qquad\blacksquare$
+@@ 3.7
+**Nápad.** Ve 2-souvislém grafu nemá nikdo jen jednu hranu.
+
+**1.** 2-souvislý graf je souvislý a má aspoň 3 vrcholy.
+
+**2.** Kdyby $\deg v=1$ se sousedem $u$, v $G-u$ by $v$ zůstal sám a byl by tam ještě další vrchol. Graf by nebyl 2-souvislý.
+
+**3.** Tedy $\delta\ge2$, $2|E|=\sum\deg\ge2|V|$, a $|E|\ge|V|$. $\qquad\blacksquare$
+@@ 3.8
+**Nápad.** Mazáním hran se artikulace neztrácejí, jen přibývají. Strom má aspoň dva listy.
+
+**a) 1.** $e$ leží na kružnici, není most (V 3.3), $G-e$ je souvislý.
+
+**2.** Je-li $v$ artikulace $G$, je $(G-e)-v$ podgraf nesouvislého $G-v$ se stejnými vrcholy, tedy nesouvislý. Takže $v$ je artikulace i v $G-e$.
+
+**b)** Kostra $T$ vznikne mazáním hran: $T-v\subseteq G-v$, takže každá artikulace $G$ je artikulací $T$.
+
+**c)** Kostra má aspoň 2 listy (L 2.1) a list není artikulace. Proto $\mathrm{ar}(T)\le|V|-2$, a podle b) i $\mathrm{ar}(G)\le|V|-2$. $\qquad\blacksquare$
+@@ 3.9
+**Nápad.** Smazat vrchol v $L(G)$ je totéž jako smazat hranu v $G$.
+
+**Odpověď:** $L(G)$ má artikulaci právě když $G$ má most $uv$ s $\deg u\ge2$ a $\deg v\ge2$.
+
+**1.** $L(G)-v_e=L(G-e)$ (př. 1.34).
+
+**2.** Komponenty $L(\cdot)$ odpovídají komponentám s aspoň jednou hranou.
+
+**3.** $v_e$ je artikulace právě když $G-e$ má víc komponent s hranou než $G$.
+
+**4.** Není-li $e$ most, nic se nerozpadne.
+
+**5.** Je-li $e$ most, komponenta se rozpadne na dvě. Počet komponent s hranou vzroste právě když obě mají hranu, tedy $\deg u,\deg v\ge2$. $\qquad\blacksquare$
+@@ 3.10
+**Nápad.** Každá hrana $L(G)$ leží v trojúhelníku, takže existuje objížďka.
+
+**1.** Hrana $L(G)$ spojuje hrany $e,f$ se společným vrcholem $v$.
+
+**2.** $\deg v\ge3$, existuje třetí hrana $g$ u $v$.
+
+**3.** $e,f,g$ tvoří v $L(G)$ trojúhelník.
+
+**4.** Hrana na kružnici není most (V 3.3). $\qquad\blacksquare$
+@@ 3.11
+**Nápad.** Když smažeš $v$, hrana $e$ zmizí s ním, takže na ní nezáleží.
+
+**1.** $(G-e)-v=G-v$.
+
+**2.** $v$ není artikulace $G$: $k(G-v)\le k(G)$.
+
+**3.** Smazáním hrany počet komponent neklesne: $k(G)\le k(G-e)$.
+
+**4.** Dohromady $k((G-e)-v)\le k(G-e)$, takže $v$ není artikulace $G-e$. $\qquad\blacksquare$
+@@ 3.12
+**Nápad.** Artikulace rozdělí své hrany aspoň do dvou částí, do některé jde nejvýš polovina.
+
+**1.** Nesouvislý graf má $\kappa'=0$. Dál je souvislý.
+
+**2.** $v$ artikulace, $C_1,\dots,C_p$ komponenty $G-v$, $p\ge2$. $d_i$ je počet hran z $v$ do $C_i$.
+
+**3.** $\sum d_i=r$, takže nejmenší $d_i\le\lfloor r/p\rfloor\le\lfloor r/2\rfloor$.
+
+**4.** Smazáním těchto $d_i$ hran se $C_i$ oddělí. Tedy $\kappa'\le\lfloor r/2\rfloor$. $\qquad\blacksquare$
+@@ 3.13
+**Nápad.** Kdyby šel graf rozdělit méně než $\delta$ hranami, menší strana by musela mít uvnitř víc hran, než bipartitní graf dovolí.
+
+**1.** $\kappa'\le\delta$ (V 3.1). Sporem: hranový řez $F$, $|F|\le\delta-1$, menší strana $S$, $s=|S|\le n/2$.
+
+**2.** $G[S]$ je bipartitní, má nejvýš $s^2/4$ hran (př. 1.21).
+
+**3.** $\delta s\le\sum_{x\in S}\deg x=2|E(G[S])|+|F|\le\frac{s^2}2+\delta-1$.
+
+**4.** Tedy $f(s)=\delta(s-1)-\frac{s^2}2+1\le0$.
+
+**5.** $f$ je konkávní, stačí krajní body: $f(1)=\frac12>0$ a
+$$f\left(\tfrac n2\right)\ge\left(\tfrac n4+1\right)\left(\tfrac n2-1\right)-\tfrac{n^2}8+1=\tfrac n4>0.$$
+
+**6.** Na celém $[1,\frac n2]$ je $f>0$, spor. $\kappa'=\delta$. $\qquad\blacksquare$
+@@ 3.14
+**Nápad.** Po smazání $k-1$ vrcholů mají dva nesousední pořád společného souseda.
+
+**1.** $n\ge k+1$ (vyžaduje definice $k$-souvislosti).
+
+**2.** Smaž $X$, $|X|\le k-1$. Vezmi nesousední $u,v$ v $G-X$.
+
+**3.** Oba mají v $G-X$ stupeň aspoň $\delta-|X|$, dohromady aspoň $n+k-2-2|X|$.
+
+**4.** Jiných vrcholů je $n-|X|-2$. Rozdíl je $k-|X|\ge1$, takže mají společného souseda.
+
+**5.** $G-X$ je souvislý, $G$ je $k$-souvislý. $\qquad\blacksquare$
+@@ 3.15
+**Nápad.** Malá strana řezu nemůže sousedy schovat uvnitř, musí posílat hodně hran ven.
+
+**1.** $\kappa'\le\delta$. Sporem: řez $F$ s $|F|<\delta$, menší strana $S$, $s\le n/2$.
+
+**2.** Vrchol z $S$ má uvnitř $S$ nejvýš $s-1$ sousedů, ven tedy aspoň $\delta-s+1$ hran.
+
+**3.** $|F|\ge s(\delta-s+1)$.
+
+**4.** Pro $1\le s\le\delta$ je $s(\delta-s+1)-\delta=(s-1)(\delta-s)\ge0$, tedy $|F|\ge\delta$, spor.
+
+**5.** Zbývá $s\ge\delta+1>n/2$, to také nejde. $\qquad\blacksquare$
+@@ 3.16
+**Nápad.** Spočítej hrany na jedné straně mostu z obou partií, nevyjde dělitelnost.
+
+**1.** Sporem: most $e=uv$, $C$ komponenta $G-e$ obsahující $u$.
+
+**2.** $C$ je bipartitní s partiemi velikosti $a,b$, $u$ je v první.
+
+**3.** Z první partie vychází $ka-1$ hran, z druhé $kb$. Jsou to tytéž hrany.
+
+**4.** $k(a-b)=1$, takže $k\mid1$, spor s $k\ge2$. $\qquad\blacksquare$
